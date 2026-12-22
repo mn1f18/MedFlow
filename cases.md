@@ -2,7 +2,7 @@
 
 [调研首页](README.md)　·　[项目资料库](sources/README.md)　·　[停止条件](no-go.md)　·　[三张访谈卡](interviews.md)
 
-**2026-12-22 核对｜25 组案例，另附 5 个 GitLab 项目、3 个 GitHub 项目和 2 条论坛线索。** 本轮重点补查近两年的门诊项目。以中山市东升医院为重点样本，外院已实施的功能仍需向东升单独核实。
+**2026-12-22 核对｜25 组案例，另附 6 个 GitLab 项目、3 个 GitHub 项目和 2 条论坛线索。** 本轮重点补查近两年的门诊项目。以中山市东升医院为重点样本，外院已实施的功能仍需向东升单独核实。
 
 ## 如果只有十分钟，先看这三组
 
@@ -226,14 +226,17 @@
 
 <a id="code"></a>
 
-## 8 个公开项目能替我们做多少
+## 9 个公开项目能替我们做多少
 
 ### GitLab 逐项核对
 
-用公开网页和 GitLab 项目接口检索了 `patient flow`、`clinic simulation`、`hospital scheduling`、`nurse rostering`、`cohort`、`PROMs` 等关键词。下表链接固定到本次核对的默认分支提交，日期取提交记录。阅读了项目说明、部分源文件和许可证信息，未运行代码或验证部署。日期较早的仓库主要用于学习问题如何定义。
+用公开网页和 GitLab 项目接口检索了 `patient flow`、`clinic simulation`、`hospital scheduling`、`nurse rostering`、`cohort`、`PROMs` 等关键词。SimPy 固定到正式版本并标注发布日期，其余项目固定到核对时的默认分支提交并标注提交日期。阅读了项目说明、部分源文件和许可证信息，未运行第三方代码或验证部署。日期较早的仓库主要用于学习问题如何定义。
+
+**做门诊 Demo 先看 SimPy 和 Rostering Solver。** 前者模拟患者要等多久，后者演示哪些人可以上班。具体取舍见[首版演示清单](optimization.md#demo)。
 
 | 项目与固定版本 | 具体能做什么 | 医院证据及局限 | 建议取舍 |
 |---|---|---|---|
+| C · [SimPy 4.1.2](https://gitlab.com/team-simpy/simpy/-/tree/4.1.2) · [2026-05-24 发布](https://pypi.org/project/simpy/4.1.2/) · [MIT](https://gitlab.com/team-simpy/simpy/-/blob/4.1.2/LICENSE.rst) | Python 离散事件仿真库。[资源模块](https://gitlab.com/team-simpy/simpy/-/blob/4.1.2/src/simpy/resources/resource.py)可模拟有限容量、排队及优先级 | 基础库，不能自动推断医院的复诊顺序、人员资质或接诊时间分布 | 从[资源占用示例](https://simpy.readthedocs.io/en/stable/simpy_intro/shared_resources.html)入手。接诊时长不一、会发生复诊插入时再接入 |
 | A · [Roswell Park nSight](https://gitlab.com/roswell-park-it-research/nsight/-/blob/ef155c5d43cc5e10d6967fc8aae74999475769fe/readme.md) · 2026-03-25 · AGPL-3.0 | 按条件建队列，支持 Simulacrum 合成数据，先做可行性判断 | 对应 A2，有院内使用记录。没有证据说明可直接识别中文手术文书 | 学习筛选与申请数据分开，先用假数据演示 |
 | A、B · [DSDReg PROMs API](https://gitlab.com/ise-hl/dsdcare/dsdreg-proms-api/-/blob/8756fb2ceab561d3f3ba46dae741997692f4721a/README.md) · 2026-12-18 · v1.4.3 · BSD-3-Clause | 患者报告结局问卷接口，区分首次和后续问卷，可设置续填时间窗 | [研究报告](https://pmc.ncbi.nlm.nih.gov/articles/PMC11626742/)证实对应的德国登记项目有实际入组。未证实同一代码版本部署，也未验证心衰交班 | 学习同一次随访重复提交、分次填写的处理 |
 | C · [Queuing Process Simulation](https://gitlab.com/abubakrtraore/queuing-process-simulation/-/blob/73eaa7d35c0d7ea8012dcb48ef473f99dda53259/queuing%20problem.Rmd) · 2020-09-04 · 根目录未见许可文件 | R 示例模拟三名医生、随机到达和 15 至 30 分钟接诊时长，重复 1,000 次 | 诊所假设模型，未见医院验证。输入分布不可套用到东升 | 下一版演示加入波动，比较不同日期的结果，独立实现 |

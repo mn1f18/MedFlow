@@ -150,6 +150,56 @@ dialog.drawer{width:100vw}.dialogBody,.modalHead,.modalFoot{padding:14px 16px}.f
  .paper .entry .row{display:block}.paper .entry small{display:block;margin-top:3px}.paper .entry p{margin-top:5px}
  .dialogBody .plot{margin-bottom:10px}.entry .subject{font-size:14px}.stat .symbol{top:9px;right:8px}
 }
+.drGrid{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:18px}
+.drSide nav{display:block}.drHint{background:#f1f8f6;padding:15px;border-radius:10px;margin:28px 3px 0;color:#466b65;font-size:12px}
+.drHint b{display:block;font-size:13px;margin:5px 0}.drHint .link{font-size:12px}
+.drQueue{padding:18px 12px 12px}.drQueue>.row{margin:0 7px 12px}
+.slot{padding:15px 13px;display:block;width:100%;border-radius:9px;text-align:left;border:1px solid transparent}
+.slot .row{justify-content:start;gap:11px}.slot .row>span:first-child{font-weight:600;color:#517080}
+.slot .row strong{font-size:15px}.slot p{font-size:12px;margin-top:4px;color:var(--muted)}
+.slot:hover{background:#f6f9fa}.slot.active{background:#e9f7f3;color:var(--dark);border-color:#8ac5b8}
+.slot.active .row>span:first-child,.slot.active p{color:var(--teal)}
+.slot .green{margin-left:auto}.drContent{display:grid;gap:16px;min-width:0}
+.drMain{padding:22px 25px}.drAvatar{font-weight:600;background:#d6f1e9;border-radius:50%;color:#096756;display:grid;place-items:center;width:46px;height:46px;font-size:19px}
+.drTitle h2{font-size:20px}.drTitle h2 span{font-size:13px;color:#587180;font-weight:400;margin-left:7px}
+.drLine{margin-top:20px;display:grid;align-items:center;grid-template-columns:1.5fr 1fr .8fr auto;gap:8px;padding:15px 18px;background:#f2f7f8;border-radius:9px}.drLine h3{margin-top:3px}
+.drBlock{padding-top:16px}.drBlock+.drBlock{border-top:1px solid var(--line);margin-top:16px}
+.drBlock p{margin-top:4px}.drAttention{border-radius:9px;padding:13px 15px;background:#fff6e7;color:#94500d;margin-top:6px}
+.drAttention p,.drEvidence p{font-size:13px}.drEvidence{margin-top:5px}.drEvidence p{color:var(--muted)}
+.drAttention .btn{border-color:#efd0a8}.drDoc{display:flex;align-items:center;gap:16px;width:100%;border-bottom:1px solid #ecf0f2;text-align:left;padding:14px 0}
+.drDoc:last-child{border-bottom:0;padding-bottom:1px}.drDoc:hover{background:#f8fbfb}
+.drStamp{min-width:73px;align-self:flex-start;font-size:14px;font-weight:550;position:relative;padding-left:14px}
+.drStamp:before{content:'';position:absolute;background:#38a18d;height:7px;width:7px;border-radius:50%;top:8px;left:0}.drStamp small{margin-top:2px;display:block;font-weight:400}
+.drDocBody{flex:1;min-width:0}.drDocBody p{color:#526977;font-size:13px;margin-top:4px}.drDoc>.ico{color:#78909e;width:16px}
+.drSource{border:1px solid #d8e5eb;padding:16px 18px;border-radius:10px}.drSource p{margin-top:10px;font-size:15px;line-height:1.9}
+.drNums .stat:hover{box-shadow:none;border-color:var(--line)}.drTabs{display:flex;padding:2px 20px 16px}.drTabs .tabs{flex-wrap:wrap}
+.drCaseRow{padding:15px 21px;display:grid;grid-template-columns:1fr 1.6fr .85fr 1.7fr 68px;align-items:center;gap:10px;border-bottom:1px solid #ebf0f3;font-size:13px;width:100%;text-align:left}
+.drCaseRow .link{justify-self:end}.drTableHead{font-size:12px;background:#f4f8fa;color:var(--muted);padding-block:10px}
+.drTableHead span:last-child{justify-self:end}button.drCaseRow:hover{background:#f7fbfa}.drEnd{padding:17px 20px}
+.drTitle .tools{justify-content:flex-end}#copyText{line-height:1.9}
+@media screen and (max-width:1120px){.drGrid{grid-template-columns:214px minmax(0,1fr);gap:12px}.drMain{padding:16px}.drLine{grid-template-columns:1fr 1fr}.drLine .link{justify-self:start}.drQueue{padding-inline:8px}.slot{padding:12px 9px}}
+@media screen and (max-width:1040px){.drHint{display:none}.drCaseRow{grid-template-columns:1fr 1.4fr .85fr 1.5fr 55px;padding-inline:14px}}
+@media screen and (max-width:890px){.topbar .tools .btn{padding:6px 9px}.drTitle,.drAttention{flex-wrap:wrap;gap:7px}.drLine h3{font-size:14px}.drLine{padding:11px}.drMain{padding:14px}}
+@media screen and (max-width:760px){
+ .topbar .tools .btn{font-size:12px;min-height:30px;padding:3px 7px;gap:3px}.topbar .tools .btn .ico{display:none}.topbar .tools{gap:3px}
+ .drSide nav{display:grid;grid-template-columns:1fr 1fr;width:100%}.drGrid{display:block}
+ .drQueue{padding:10px;margin:0 0 12px}.drQueue>.row{margin-bottom:7px}.drQueue h2{font-size:14px}
+ .drSlots{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
+ .slot{width:auto;min-width:max-content;padding:8px 12px;background:#f5f8fa}.slot p{display:none}
+ .slot .row{gap:6px}.slot .row>span:first-child{font-size:11px}.slot .row strong{font-size:13px}.slot .ico{width:15px}
+ .drMain{padding:14px}.drTitle{gap:10px}.drTitle .tools{width:100%;justify-content:start;gap:7px}
+ .drTitle h2{font-size:18px}.drAvatar{width:37px;height:37px}.drLine{margin-top:13px}.drLine h3{font-size:13px}
+ .drBlock,.drBlock+.drBlock{padding-top:11px}.drBlock+.drBlock{margin-top:12px}.drContent{gap:12px}
+ .drDoc{gap:6px}.drStamp{padding-left:10px;font-size:13px;min-width:70px}.drStamp small{font-size:11px}.drDocBody .tools{gap:4px}
+ .drTabs{padding:0 12px 12px}.drTabs .tabs{display:grid;width:100%;grid-template-columns:repeat(3,1fr)}.drTabs .tabs button{padding-inline:3px}
+ .drCaseRow{grid-template-columns:1fr auto;padding:12px 14px;gap:5px}
+ .drCaseRow>span:nth-child(2){grid-column:1;grid-row:2;color:var(--muted);font-size:12px}
+ .drCaseRow>span:nth-child(3){grid-column:2;grid-row:1;justify-self:end}
+ .drCaseRow>span:nth-child(4){grid-column:1;grid-row:3;color:var(--muted);font-size:12px}
+ .drCaseRow>.link{grid-column:2;grid-row:2/4}.drTableHead{display:none}.drReview .tableTitle{gap:6px;flex-wrap:wrap}.drEnd{padding:12px 14px}
+}
+@media screen and (max-width:390px){.identity .ico,.drSide~.shell main .heading>.btn{display:none}.topbar .identity{font-size:13px}.topbar .area{gap:4px;padding-inline:10px}.topbar .tools{gap:2px}}
+
 @media print{
 @page{margin:16mm 15mm;size:A4}
 body,main.area,.shell,.paper{background:white!important;padding:0;margin:0;border:0;box-shadow:none;max-width:none;display:block}
@@ -193,7 +243,7 @@ const btn=(a,title,style='',ic='')=>`<button type="button" data-act="${a}" class
 const link=(a,title,right=true)=>btn(a,title+(right?icon('right'):''),'link');
 const ib=(a,title,ic,c='')=>`<button type="button" data-act="${a}" class="iconBtn ${c}" title="${title}" aria-label="${title}">${icon(ic)}</button>`;
 const states={open:'执行中',blocked:'待协调',review:'待复核',done:'已验收'};
-const pages={home:'院务总览',list:'督办台账',team:'科室反馈',metrics:'指标监测',report:'成效简报'};
+const pages={home:'院务总览',list:'督办台账',team:'科室反馈',metrics:'指标监测',report:'成效简报',doctor:'复诊准备',cases:'专科复盘'};
 const departments={'门诊部':'王蕾','放射科':'郭宁','财务科':'林思敏','医技部':'周林','药学部':'邓欣','护理部':'黄莉','检验科':'刘晓宇','后勤保障部':'李源','信息科':'孙昊','患者服务中心':'周颖','康复科':'陈佳','病案室':'梁文'};
 const pad=x=>String(x).padStart(2,'0');
 const iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
@@ -291,10 +341,228 @@ const byDate=(a,b)=>a.due.localeCompare(b.due);
 const byPriority=(a,b)=>(+isLate(b)- +isLate(a))||(['blocked','review','open','done'].indexOf(a.state)-['blocked','review','open','done'].indexOf(b.state))||byDate(a,b);
 const task=id=>tasks.find(t=>t.id===+id);
 let page='home',filter='all',query='',dept='',queueTab='blocked',trendId=tasks.find(t=>t.readings.length)?.id;
+// 专科工作区只读入虚构的结构化文书，沿用同一份记录做复诊与复盘。
+const clinicKey='medflow.hand.1';
+const clinicPages=['doctor','cases'];
+const atClinic=()=>clinicPages.includes(page);
+const initialClinic=()=>({asOf:today(),read:[],linked:false,actions:[],window:14});
+function readClinic(){
+ try{
+  const state=JSON.parse(localStorage.getItem(clinicKey));
+  if(state&&Array.isArray(state.read)&&Array.isArray(state.actions)&&[7,14,30].includes(state.window))return state;
+ }catch{persistent=false}
+ return initialClinic();
+}
+let clinic=readClinic(),patientId='A03',caseFilter='all';
+function saveClinic(){
+ try{localStorage.setItem(clinicKey,JSON.stringify(clinic))}catch{persistent=false}
+}
+saveClinic();
+const people=[
+ // 编号、时段、姓名、性别、年龄、部位、距手术日天数、上次复诊、病历摘录、评估记录
+ ['A03','08:10','林某','男',36,'右手示指',131,81,'患者自述右手示指屈曲受限，精细捏持时不便。',[]],
+ ['A05','08:25','何某','女',44,'左手环指',126,92,'患者自述左手环指活动较前灵活，仍有指端麻木。',[[79,11],[99,14]]],
+ ['A04','08:40','周某','男',51,'左手中指',140,87,'患者自述左手中指晨起僵硬，活动后缓解。',[[110,18]]],
+ ['A06','09:00','卢某','女',32,'右手中指',89,63,'患者自述右手抓握时中指活动受限。',[[82,13]]],
+ ['A01','09:20','苏某','男',43,'左手示指及中指',136,78,'患者自述左手示指、中指屈伸不便，已开始使用左手拿取轻物。',[[90,16]]],
+ ['A07','09:35','邱某','男',27,'右手环指',38,20,'患者自述右手环指指端感觉减退。',[]],
+ ['A02','','冯某','女',47,'右手示指',130,null,'',[]]
+].map(([id,time,name,sex,age,site,days,visit,history,records])=>({id,time,name,sex,age,site,days,visit,history,records}));
+const slots=people.filter(p=>p.time);
+const person=id=>people.find(p=>p.id===id);
+const dateAt=(p,n)=>shift(clinic.asOf,n-p.days);
+const visitTitle=p=>`${p.name}　${p.id} · ${p.sex} · ${p.age} 岁`;
+const sourceCode=(p,d)=>`${p.id}-${d.key.toUpperCase()}`;
+function documents(p){
+ const op='OP-'+p.id;
+ const make=(key,day,title,dept,text,attrs={})=>({key,day,title,dept,text,date:dateAt(p,day),op,...attrs});
+ if(p.id==='A02')return [make('plan',0,'术前讨论记录','外三科',`原拟行${p.site}断指再植术，后取消。`,{op:null})];
+ const rows=[
+  make('op',0,'手术记录','外三科',`已完成${p.site}断指再植术。${p.id==='A01'?'本次再植两指。':''}`,{actual:true}),
+  make('visit',p.visit,'门诊复诊记录','外三科',p.history)
+ ];
+ for(const [n,kg] of p.records){
+  rows.push(make('ev'+n,n,'手功能评估表','康复科',`${p.site}术后手功能评估已完成。患侧握力 ${kg} kg。`,{kind:'form',kg}));
+ }
+ if(p.id==='A04'){
+  rows.push(make('other',91,'手功能评估表','康复科','右手拇指术后评估，右手握力 19 kg。关联另一手术记录。',{kind:'form',kg:19,op:'OP-A04-R',other:true}));
+ }
+ if(p.id==='A03'){
+  rows.push(make('book',86,'康复预约单','康复科','已登记手功能评估预约。此单无评估结果。',{kind:'booking'}));
+  rows.push(make('scan',92,'手功能评估表 · 扫描件','康复科',`病案号 A03。手术日期 ${dateAt(p,0)}，右手示指断指再植术后。已完成右手功能评估，右手握力 12 kg。`,{kind:'form',kg:12,op:clinic.linked?op:null,scan:true}));
+ }
+ return rows.sort((a,b)=>b.day-a.day);
+}
+function evidence(p){
+ const docs=documents(p);
+ const surgery=docs.find(d=>d.actual);
+ const forms=docs.filter(d=>surgery&&d.kind==='form'&&d.op===surgery.op);
+ const candidate=docs.find(d=>d.kind==='form'&&!d.op);
+ const [lo,hi]=[90-clinic.window,90+clinic.window];
+ const eligible=forms.filter(d=>d.day>=lo&&d.day<=hi).reverse();
+ let key='found',reason=eligible.map(d=>'第 '+d.day+' 天').join('、');
+ if(!surgery){key='excluded';reason='原计划已取消'}
+ else if(p.days<=hi){key='early';reason=`术后第 ${p.days} 天，观察中`}
+ else if(!eligible.length){
+  key='missing';
+  reason=candidate?'扫描件待核对':forms.length?`第 ${forms[0].day} 天，超出观察窗`:docs.some(d=>d.kind==='booking')?'仅有预约记录':'未检出评估表';
+ }
+ return {p,docs,surgery,forms,candidate,eligible,key,reason,lo,hi};
+}
+const bucketNames={all:'全部',missing:'待核对',found:'有记录',early:'观察中',excluded:'已排除'};
+const badgeMap={missing:'blocked',found:'done',early:'review',excluded:'open'};
+const caseBadge=e=>`<span class="chip ${badgeMap[e.key]}">${bucketNames[e.key]}</span>`;
+const seen=p=>clinic.read.includes(p.id);
+function clinicHead(){
+ const nav=(p,ic)=>`<button type="button" data-act="go:${p}" class="nav ${page===p?'sel':''}" title="${pages[p]}" aria-label="${pages[p]}" ${page===p?'aria-current="page"':''}>${icon(ic)}<span>${pages[p]}</span></button>`;
+ const rail=$('#sidebar');
+ rail.classList.add('drSide');
+ rail.querySelector('nav').innerHTML=`<div class="group">外三科</div>${nav('doctor','user')}${nav('cases','book')}
+ <div class="drHint"><span>手功能评估统计窗</span><b>术后第 ${90-clinic.window}–${90+clinic.window} 天</b>${link('caseRule','查看统计口径')}</div>`;
+ rail.querySelector('.workspace').innerHTML='<div class="avatar">陈</div><div><b>陈文</b><small>外三科 · 医师</small></div>';
+ $('#top .identity .muted').textContent='手外科门诊';
+ $('#top .tools').innerHTML=`<span class="sample">${persistent?'样例数据':'仅本次有效'}</span>${ib('settings','工作区设置','settings','mobile')}${btn('go:home','院务管理','','grid')}`;
+}
+function documentRow(p,d){
+ const tag=d.other?'另次手术 · 已排除':d.scan&&!d.op?'待关联':d.kind==='booking'?'预约':d.scan?'已关联':'';
+ return `<button class="drDoc" data-act="source:${p.id}:${d.key}">
+ <div class="drStamp">${md(d.date)}<small>${d.day?'术后 '+d.day+' 天':d.actual?'手术当日':'术前'}</small></div>
+ <div class="drDocBody"><div class="tools"><strong>${d.title}</strong><small>${d.dept}</small>${tag?`<span class="chip ${tag==='待关联'?'blocked':'open'}">${tag}</span>`:''}</div>
+ <p>${d.text}</p></div>${icon('right')}</button>`;
+}
+function reviewBox(e){
+ const {p,candidate,forms}=e,d=forms[0];
+ if(candidate)return `<div class="drAttention row"><div><strong>康复科有一份待关联的评估表</strong><p>${md(candidate.date)} 的扫描件尚未计入。预约单无评估结果。</p></div>${btn('source:'+p.id+':scan','核对扫描件','','doc')}</div>`;
+ return `<div class="row drEvidence"><div><strong>${d?`${md(d.date)}　患侧握力 ${d.kg} kg`:'暂无已关联的手功能评估表'}</strong>
+ <p>${d?`术后第 ${d.day} 天 · 康复科${forms[1]?`　｜　上次 ${md(forms[1].date)}　${forms[1].kg} kg`:''}`:'当前资料仅含手术与门诊记录。'}</p></div>
+ ${d?link(`source:${p.id}:${d.key}`,'查看原文'):''}</div>`;
+}
+function doctor(){
+ const p=person(patientId),e=evidence(p),v=e.docs.find(d=>d.key==='visit');
+ const pending=slots.filter(s=>!seen(s));
+ return `<div class="row heading"><div><h1>复诊准备</h1><p>外三科 · 手外科门诊　${pretty(clinic.asOf)} 上午</p></div>${btn('go:cases','专科复盘','','chart')}</div>
+ <div class="drGrid"><section class="panel drQueue"><div class="row"><h2>复诊名单</h2><span class="count">已阅 ${slots.length-pending.length} / ${slots.length}</span></div>
+ <div class="drSlots">${slots.map(s=>`<button class="slot ${s.id===patientId?'active':''}" data-act="patient:${s.id}" aria-pressed="${s.id===patientId}">
+ <div class="row"><span>${s.time}</span><strong>${s.name}</strong><small>${s.id}</small>${seen(s)?`<span class="green" aria-label="已阅">${icon('check')}</span>`:''}</div>
+ <p>${s.site} · 术后 ${s.days} 天</p></button>`).join('')}</div></section>
+ <div class="drContent"><section class="panel drMain">
+ <div class="row drTitle"><div class="flex"><span class="drAvatar">${p.name[0]}</span><div><h2>${p.name} <span>${p.sex}　${p.age} 岁</span></h2><p class="muted sm">${p.id}　·　${p.time} 复诊</p></div></div>
+ <div class="tools">${btn('history:'+p.id,'病史摘录','','doc')}${seen(p)?btn('unread:'+p.id,'撤销已阅'):btn('read:'+p.id,pending.length>1?'已阅，下一位':'标记已阅','primary','check')}</div></div>
+ <div class="drLine"><div><small>既往手术</small><h3>${p.site}断指再植术</h3></div><div><small>手术日期</small><h3>${e.surgery.date}</h3></div><div><small>距手术</small><h3>${p.days} 天</h3></div>${link('source:'+p.id+':op','手术记录')}</div>
+ <div class="drBlock row"><div><small>上次复诊　${v.date}</small><p>${v.text}</p></div>${link('source:'+p.id+':visit','门诊记录')}</div>
+ <div class="drBlock"><small>手功能评估</small>${reviewBox(e)}</div>
+ </section><section class="panel drMain"><div class="row"><h2>相关文书</h2><small>共 ${e.docs.length} 份 · 按日期倒序</small></div>
+ ${e.docs.map(d=>documentRow(p,d)).join('')}</section></div></div>`;
+}
+function caseInfo(){
+ const all=people.map(evidence).sort((a,b)=>a.p.id.localeCompare(b.p.id)),count=k=>all.filter(r=>r.key===k).length;
+ const found=count('found'),due=found+count('missing'),ratio=due?+(found*100/due).toFixed(1)+'%':'—';
+ return {all,count,found,due,ratio,window:`术后第 ${90-clinic.window}–${90+clinic.window} 天`};
+}
+function cases(){
+ const info=caseInfo(),{all,count,found,due,ratio}=info;
+ const filteredCases=all.filter(e=>caseFilter==='all'||e.key===caseFilter);
+ const nums=[['实际完成再植',all.length-count('excluded'),'人',`候选 ${all.length} 人，排除 ${count('excluded')} 人`],['已过观察窗',due,'人',`另有 ${count('early')} 人仍在观察`],['有评估记录',found,'人',`${count('missing')} 人待核对`],['评估记录覆盖率',ratio,'',`${found} / ${due} 人`]];
+ return `<div class="row heading"><div><h1>专科复盘</h1><p>外三科 · 断指再植术后手功能评估　截至 ${clinic.asOf}</p></div>
+ <div class="tools">${btn('caseCSV','导出当前清单','','download')}${btn('caseMemo','科会小结','primary','doc')}</div></div>
+ <div class="cards drNums">${nums.map(([k,v,u,title],i)=>`<div class="panel stat ${i===3?'total':''}">${i===3?art:''}<span>${k}</span><strong>${v}<em>${u}</em></strong><small>${title}</small></div>`).join('')}</div>
+ <section class="panel drReview"><div class="row tableTitle"><h2>病例核对</h2><div class="tools"><select class="slim" id="caseWindow" aria-label="观察窗">${options([7,14,30].map(n=>[n,`术后第 ${90-n}–${90+n} 天`]),clinic.window)}</select>${link('caseRule','统计口径',false)}</div></div>
+ <div class="drTabs">${tabs(Object.keys(bucketNames).map(k=>[k,bucketNames[k]+' '+(k==='all'?all.length:count(k))]),caseFilter,'bucket')}</div>
+ <div class="drCaseRow drTableHead"><span>病例</span><span>手术记录</span><span>核对结果</span><span>评估依据</span><span>操作</span></div>
+ ${filteredCases.map(e=>`<button class="drCaseRow" data-act="case:${e.p.id}"><span><b>${e.p.id}</b>　${e.p.name}</span><span>${e.surgery?e.p.site+' · '+md(e.surgery.date):'仅有术前计划'}</span>${caseBadge(e)}<span>${e.reason}</span><span class="link">核对${icon('right')}</span></button>`).join('')||empty('当前分类没有病例')}
+ <p class="muted sm drEnd">按患者去重。观察窗结束后，未找到匹配评估表的患者仍计入分母。</p></section>`;
+}
+function inspectDocument(p,key){
+ const e=evidence(p),d=e.docs.find(d=>d.key===key);
+ const action=d.scan?btn(`bind:${p.id}`,d.op?'撤销关联':'确认关联',d.op?'':'primary'):'';
+ const ref=d.scan||d.other?`<div class="box"><b>手术记录　${e.surgery.date}</b><p>${e.surgery.text}</p><small>${sourceCode(p,e.surgery)}　·　${p.id}　·　${p.site}</small></div>`:'';
+ show(d.scan?'核对手术与评估记录':d.title,`<div class="stack"><b>${visitTitle(p)}</b>${ref}
+ <div class="drSource"><small>${d.title}　·　${d.dept}<br>${d.date}　·　${sourceCode(p,d)}</small><p>${d.text}</p></div>
+ ${d.other?'<div class="box blocked">本表属右手拇指手术，与本次左手中指再植记录不符，未计入本次评估。</div>':''}
+ ${d.scan?`<div class="box ${d.op?'done':'blocked'}">${d.op?'已关联 '+e.surgery.op+'，撤销后将重新统计。':'未关联。核对编号、手术日与部位后，可将本表纳入本次手术记录。'}${clinic.actions.length?`<p class="sm">最近操作　${clinic.actions.at(-1)}</p>`:''}</div>`:''}
+ </div>`,btn(page==='cases'?'case:'+p.id:'close',page==='cases'?'返回病例':'关闭')+action);
+}
+function caseDetail(p){
+ const e=evidence(p);
+ show('病例核对',`<div class="row"><h2>${visitTitle(p)}</h2>${caseBadge(e)}</div>
+ <div class="box ${badgeMap[e.key]}" style="margin:16px 0"><b>${e.reason}</b>
+ <p>${!e.surgery?'无已执行手术记录，本期排除。':`观察窗 ${dateAt(p,e.lo)} 至 ${dateAt(p,e.hi)}。`+(e.key==='early'?'窗口尚未结束，暂不计入分母。':e.key==='found'?'有符合条件的评估记录，按一人计。':'未匹配到窗内评估表，仅计入分母。')}</p></div>
+ ${e.docs.map(d=>documentRow(p,d)).join('')}`,btn('close','关闭')+(e.candidate?btn(`source:${p.id}:scan`,'核对扫描件','primary'):''));
+}
+function historyText(p){
+ const e=evidence(p);
+ const entries=e.docs.filter(d=>d.actual||d.key==='visit'||e.forms.includes(d)).reverse();
+ return ['既往记录摘录 · 样例数据　'+p.id,...entries.map(d=>d.date+' '+d.title+'　'+d.text),
+ ...(e.candidate?['另有待核对扫描件，未纳入摘录。']:[])].join('\n');
+}
+function meetingText(){
+ const {all,found,due,count,window,ratio}=caseInfo();
+ return [`外三科 · 再植术后评估记录核对（样例数据）　${clinic.asOf}`,
+ `${all.length} 人中，${count('excluded')} 人无实际手术记录，${count('early')} 人尚未过观察窗。`,
+ `按患者去重，${window}（含首尾）。已过观察窗 ${due} 人，${found} 人查到窗内评估表，记录覆盖率 ${ratio}。`,
+ ...all.filter(e=>e.key==='missing').map(e=>'待核对 1 人，'+e.reason+'。'),
+ '统计只反映记录覆盖情况，不评价恢复效果。'].join('\n');
+}
+function copyDialog(name,content){
+ show(name,`<textarea id="copyText" rows="8" aria-label="${name}" readonly>${esc(content)}</textarea><p class="sm muted" id="copyMsg" role="status" style="margin-top:12px"></p>`,btn('close','关闭')+btn('copy','复制文本','primary','doc'));
+}
+async function copyContent(){
+ const field=$('#copyText'),msg=$('#copyMsg');
+ try{await navigator.clipboard.writeText(field.value);msg.textContent='已复制'}
+ catch{
+  field.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}
+  msg.textContent=ok?'已复制':'已选中文本，请使用系统复制。';
+ }
+}
+function exportCases(){
+ const {all,window}=caseInfo(),rows=all.filter(e=>caseFilter==='all'||caseFilter===e.key);
+ if(!rows.length){toast('当前分类没有病例');return}
+ const data=[['样例编号','统计日期','观察窗','手术日期','纳入分母','纳入分子','状态','说明','窗内评估日','已关联评估来源'],
+ ...rows.map(e=>[e.p.id,clinic.asOf,window,e.surgery?.date||'',['found','missing'].includes(e.key)?1:0,e.key==='found'?1:0,bucketNames[e.key],e.reason,
+ e.key==='found'?e.eligible.map(d=>d.date).join('、'):'',e.forms.map(d=>sourceCode(e.p,d)).join('、')])];
+ const csv=data.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.download=`评估记录-${bucketNames[caseFilter]}-${clinic.asOf}.csv`;
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function doctorAction(a,id,key){
+ const p=person(id);
+ switch(a){
+  case 'patient':patientId=id;render();break;
+  case 'read':case 'unread':{
+   if(a==='unread')clinic.read=clinic.read.filter(v=>v!==id);
+   else{
+    if(!seen(p))clinic.read.push(id);
+    const start=slots.indexOf(p)+1;
+    const next=slots.slice(start).concat(slots.slice(0,start)).find(v=>!seen(v));
+    if(next)patientId=next.id;
+   }
+   saveClinic();render();break;
+  }
+  case 'bucket':caseFilter=id;render();break;
+  case 'case':caseDetail(p);break;
+  case 'source':inspectDocument(p,key);break;
+  case 'bind':{
+   if(!documents(p).some(d=>d.scan))break;
+   clinic.linked=!clinic.linked;
+   clinic.actions.push(today()+'　陈文 · '+(clinic.linked?'确认关联':'撤销关联'));
+   saveClinic();modal.close();render();
+   toast((clinic.linked?'已关联':'已撤销关联')+' · 当前覆盖率 '+caseInfo().ratio);
+   break;
+  }
+  case 'caseRule':show('统计口径',`<div class="stack"><b>断指再植术后手功能评估记录覆盖率</b><p>本批次按患者编号统计，取每人首台已完成的再植手术。两指同台计一人，取消的手术不计。</p><p>分母为已过${caseInfo().window}观察窗的患者人数。观察窗含首尾，最后一天结束后计入。</p><p>分子为上述人群中有至少一份已关联、在窗内完成的手功能评估表的人数。预约单、其他手术的评估、窗外评估和未核对的扫描件不计。</p><small>时间范围为科室统计设置，非诊疗要求。</small></div>`,btn('close','关闭'));break;
+  case 'history':copyDialog('病史摘录',historyText(p));break;
+  case 'caseMemo':copyDialog('科会小结',meetingText());break;
+  case 'copy':copyContent();break;
+  case 'caseCSV':exportCases();break;
+ }
+}
+
 const options=(rows,value)=>rows.map(([id,label])=>`<option value="${esc(id)}"${String(id)===String(value)?' selected':''}>${esc(label)}</option>`).join('');
 const empty=label=>`<p class="empty">${label}</p>`;
 const tabs=(entries,current,prefix)=>`<div class="tabs">${entries.map(([id,label])=>`<button data-act="${prefix}:${id}" class="${current===id?'sel':''}" aria-pressed="${current===id}">${label}</button>`).join('')}</div>`;
 function chrome(){
+ $('#sidebar').classList.remove('drSide');
  const nav=(k,g,num)=>`<button data-act="go:${k}" class="nav ${k===page?'sel':''}" ${k===page?'aria-current="page"':''} title="${pages[k]}" aria-label="${pages[k]}">${icon(g)}<span>${pages[k]}</span>${num?`<b>${num}</b>`:''}</button>`;
  $('#sidebar').innerHTML=`<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#007869"/><path d="M8 18h6V9h8v9h6" stroke="#88e3c5" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 18h6v9h8v-9h6" stroke="white" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>MedFlow</span></div>
  <nav aria-label="主导航"><div class="group">院务管理</div>${nav('home','grid')}${nav('list','book')}${nav('team','inbox',ofState('open').length)}
@@ -304,7 +572,8 @@ function chrome(){
  const n=subset('late').length;
  $('#top').innerHTML=`<div class="area row"><div class="identity flex">${icon('hospital')}<b>澄湾市人民医院</b><span class="vr"></span><span class="muted sm">门诊服务专项</span></div>
  <div class="tools"><span class="sample">${persistent?'样例数据':'仅本次有效'}</span><span class="vr desktop"></span><span class="desktop sm muted line">${icon('calendar')}${pretty(today())}</span>
- ${ib('alerts',n?'逾期提醒 '+n+' 项':'通知','bell',n?'bell':'')}${ib('settings','工作区设置','settings','mobile')}</div></div>`;
+ ${btn('go:doctor','医生工作台','','user')}${ib('alerts',n?'逾期提醒 '+n+' 项':'通知','bell',n?'bell':'')}${ib('settings','工作区设置','settings','mobile')}</div></div>`;
+ if(atClinic())clinicHead();
  document.title=pages[page]+' · MedFlow';
 }
 const heading=(sub,buttons)=>`<div class="row heading"><div><h1>${pages[page]}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="tools">${buttons}</div></div>`;
@@ -498,10 +767,17 @@ function report(){
 }
 function render(){
  chrome();
- main.innerHTML=({home:dashboard,list:register,team:register,metrics,report})[page]();
+ main.innerHTML=({home:dashboard,list:register,team:register,metrics,report,doctor,cases})[page]();
  drawPlots();
+ if(page==='doctor'){
+  const slot=$('.slot.active'),list=$('.drSlots');
+  if(slot&&list)list.scrollLeft=slot.getBoundingClientRect().left-list.getBoundingClientRect().left-6;
+ }
 }
 function navigate(next,s='all'){
+ if(next==='cases'&&page!=='cases')caseFilter='all';
+ const hash=clinicPages.includes(next)?'#'+next:'';
+ if(location.hash!==hash){try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch{/* 本地文件也可通过导航切换 */}}
  page=next;filter=next==='team'?'open':s;dept='';query='';
  render();window.scrollTo(0,0);
 }
@@ -615,8 +891,8 @@ function record(t,back){
  };
 }
 function settings(){
- show('工作区设置',`<div class="stack"><h3>澄湾市人民医院　·　门诊服务专项</h3><p>周岚　院长办公室</p><div class="box">数据来源　样例数据<p>保存位置　${persistent?'此浏览器的本地存储':'浏览器未启用本地存储，仅本次有效'}</p></div><p class="muted">仅限虚构数据，请勿录入真实患者或员工资料。</p></div>`,
- btn('reset','恢复初始数据')+btn('close','完成','primary'));
+ show('工作区设置',`<div class="stack"><h3>澄湾市人民医院　·　${atClinic()?'手外科门诊':'门诊服务专项'}</h3><p>${atClinic()?'陈文　外三科':'周岚　院长办公室'}</p><div class="box">数据来源　样例数据<p>保存位置　${persistent?'此浏览器的本地存储':'浏览器未启用本地存储，仅本次有效'}</p></div><p class="muted">仅限虚构数据，请勿录入真实患者或员工资料。</p></div>`,
+ btn(atClinic()?'resetClinic':'reset','恢复初始数据')+btn('close','完成','primary'));
 }
 function alerts(){
  const late=subset('late').sort(byDate);
@@ -668,6 +944,10 @@ modal.addEventListener('submit',e=>{
  if(!act)return;
  const f=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
  for(const el of form.elements)if(el.required&&el.name&&!f[el.name])return error('请填写完整内容');
+ if(act==='resetClinic'){
+  clinic=initialClinic();saveClinic();patientId='A03';caseFilter='all';
+  modal.close();navigate('doctor');toast('医生工作台已重置');return;
+ }
  if(act==='reset'){
   reportView='brief';
   tasks=sample();save();trendId=126;queueTab='blocked';modal.close();navigate('home');toast('已恢复初始数据');return;
@@ -695,6 +975,7 @@ document.addEventListener('click',e=>{
  if(!b)return;
  const [a,id]=b.dataset.act.split(':'),t=task(id),back=modal.open&&modal.classList.contains('drawer');
  switch(a){
+  default:doctorAction(a,id,b.dataset.act.split(':')[2]);break;
   case 'go':modal.close();navigate(id);break;
   case 'list':navigate('list',id);break;
   case 'queue':queueTab=id;render();break;
@@ -703,6 +984,7 @@ document.addEventListener('click',e=>{
   case 'close':if(returnId)detail(task(returnId));else modal.close();break;
   case 'alerts':alerts();break;
   case 'settings':settings();break;
+  case 'resetClinic':editor('恢复医生工作台','<p class="full">将清除已阅标记与手工关联，恢复初始观察窗。院务记录不受影响。</p>','确认恢复','resetClinic',null,false,true);break;
   case 'reset':editor('恢复初始数据','<p class="full">将清除本机新增事项、反馈和验收记录，恢复 12 项样例数据。此操作无法撤销。</p>','确认恢复','reset',null,false,true);break;
   case 'create':newItem();break;
   case 'coordinate':case 'return':reassign(t,back,a==='coordinate');break;
@@ -723,17 +1005,25 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='dept'){dept=e.target.value;$('#results').innerHTML=table(filtered())}
+ if(e.target.id==='caseWindow'){clinic.window=+e.target.value;saveClinic();caseFilter='all';render();$('#caseWindow').focus()}
  if(e.target.id==='trend'){trendId=+e.target.value;render();$('#trend').focus()}
 });
 window.addEventListener('storage',e=>{
+ if(e.key===clinicKey&&e.newValue){clinic=readClinic();if(atClinic()){modal.close();render()}return}
  if(e.key!==storageKey||!e.newValue)return;
  tasks=loadTasks();if(!task(trendId))trendId=126;
  modal.close();render();toast('已同步本机最新记录');
 });
 let resizing;
 window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(drawPlots,100)});
-render();
-
+function route(){
+ modal.close();
+ const hash=location.hash.slice(1);
+ page=clinicPages.includes(hash)?hash:'home';
+ render();
+}
+window.addEventListener('hashchange',route);
+route();
 </script>
 </body>
 </html>

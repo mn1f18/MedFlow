@@ -200,6 +200,36 @@ dialog.drawer{width:100vw}.dialogBody,.modalHead,.modalFoot{padding:14px 16px}.f
 }
 @media screen and (max-width:390px){.identity .ico,.drSide~.shell main .heading>.btn{display:none}.topbar .identity{font-size:13px}.topbar .area{gap:4px;padding-inline:10px}.topbar .tools{gap:2px}}
 
+.paper .box .hfReport{padding-top:6px;color:#305f60}
+.hfGrid{display:grid;grid-template-columns:minmax(310px, .88fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.hfInbox{padding:15px}.hfStats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.hfStats button{padding:6px 2px 14px;text-align:center;border-bottom:3px solid transparent;color:var(--muted);font-size:13px}
+.hfStats button strong{display:block;font-size:24px;line-height:1.35;color:var(--ink)}
+.hfStats .picked,.hfStats .picked strong{color:var(--teal);font-weight:650}.hfStats .picked{border-bottom-color:var(--teal)}
+.hfHint{font-size:12px;color:var(--muted);padding:13px 8px}
+.hfList{display:grid;gap:9px}.hfItem{display:block;text-align:left;border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}
+.hfItem strong{display:block;margin:5px 0 9px}.hfItem:hover,.hfItem.highlight{background:#f0faf7;border-color:#86c3b6}
+.hfItem.highlight{background:#eaf7f3;color:#085f56;box-shadow:inset 3px 0 var(--teal)}
+.hfMain{padding:20px 24px;overflow-wrap:anywhere}.hfMain h2{font-size:20px;margin:12px 0 3px}
+.hfMain h3{font-size:16px}.hfMain>p.sm{margin:6px 0}
+.hfPeople{display:flex;align-items:center;gap:32px;margin:20px 0}.hfPeople strong{display:block;margin-top:3px;font-size:15px}
+.hfPeople .ico{color:#79939a}.hfMessage{padding:13px 16px;border-radius:9px;background:#f1f6f8}
+.hfMessage p{margin-top:4px;font-size:14px}.hfMessage small{display:block;margin-top:6px}.hfMessage.finished{background:var(--pale);color:var(--dark)}
+.hfDivider{border-top:1px solid var(--line)}.hfMain .record{margin-top:13px;padding-bottom:2px}
+.hfMain .row{flex-wrap:wrap;gap:7px}.hfButtons{margin-top:18px;justify-content:flex-end}.hfMain .drDoc{padding-block:10px}
+.hfMain .chip{white-space:normal}
+.hfMeta{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f4f8f9;border-radius:9px;padding:10px 12px;margin-top:14px}
+.hfMeta .link{flex:none}.hfMain .drDocBody p{font-size:13px}
+@media screen and (max-width:970px){.hfGrid{grid-template-columns:260px 1fr;gap:12px}.hfInbox{padding:10px}.hfMain{padding:15px}.hfPeople{gap:17px}.hfPeople strong{font-size:13px}.hfStats button{font-size:12px}.hfItem{padding:10px}.hfItem .row{flex-wrap:wrap;gap:2px}}
+@media screen and (max-width:760px){
+ .drSide nav{grid-template-columns:repeat(3,1fr)}.hfGrid{display:block}.hfInbox{margin-bottom:12px;padding-block:8px}
+ .hfList{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}.hfItem{min-width:213px;padding:9px 10px}
+ .hfStats button{padding:6px 0 11px}.hfStats button strong{display:inline-block;margin-left:6px;font-size:17px}
+ .hfHint{padding:7px 2px}.hfPeople{gap:14px;margin:13px 0}.hfMain h2{font-size:18px;margin-top:10px}
+ .hfMessage{padding:10px 11px}.hfMain .btn{padding-inline:9px}.hfMeta{flex-wrap:wrap}
+ .hfButtons{margin-top:13px}.hfItem strong{font-size:13px;margin:5px 0}
+}
+
 @media print{
 @page{margin:16mm 15mm;size:A4}
 body,main.area,.shell,.paper{background:white!important;padding:0;margin:0;border:0;box-shadow:none;max-width:none;display:block}
@@ -243,7 +273,7 @@ const btn=(a,title,style='',ic='')=>`<button type="button" data-act="${a}" class
 const link=(a,title,right=true)=>btn(a,title+(right?icon('right'):''),'link');
 const ib=(a,title,ic,c='')=>`<button type="button" data-act="${a}" class="iconBtn ${c}" title="${title}" aria-label="${title}">${icon(ic)}</button>`;
 const states={open:'执行中',blocked:'待协调',review:'待复核',done:'已验收'};
-const pages={home:'院务总览',list:'督办台账',team:'科室反馈',metrics:'指标监测',report:'成效简报',doctor:'复诊准备',cases:'专科复盘'};
+const pages={home:'院务总览',list:'督办台账',team:'科室反馈',metrics:'指标监测',report:'成效简报',doctor:'复诊准备',cases:'专科复盘',handoff:'随访交班'};
 const departments={'门诊部':'王蕾','放射科':'郭宁','财务科':'林思敏','医技部':'周林','药学部':'邓欣','护理部':'黄莉','检验科':'刘晓宇','后勤保障部':'李源','信息科':'孙昊','患者服务中心':'周颖','康复科':'陈佳','病案室':'梁文'};
 const pad=x=>String(x).padStart(2,'0');
 const iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
@@ -343,7 +373,7 @@ const task=id=>tasks.find(t=>t.id===+id);
 let page='home',filter='all',query='',dept='',queueTab='blocked',trendId=tasks.find(t=>t.readings.length)?.id;
 // 专科工作区只读入虚构的结构化文书，沿用同一份记录做复诊与复盘。
 const clinicKey='medflow.hand.1';
-const clinicPages=['doctor','cases'];
+const clinicPages=['doctor','cases','handoff'];
 const atClinic=()=>clinicPages.includes(page);
 const initialClinic=()=>({asOf:today(),read:[],linked:false,actions:[],window:14});
 function readClinic(){
@@ -366,6 +396,8 @@ const people=[
  ['A06','09:00','卢某','女',32,'右手中指',89,63,'患者自述右手抓握时中指活动受限。',[[82,13]]],
  ['A01','09:20','苏某','男',43,'左手示指及中指',136,78,'患者自述左手示指、中指屈伸不便，已开始使用左手拿取轻物。',[[90,16]]],
  ['A07','09:35','邱某','男',27,'右手环指',38,20,'患者自述右手环指指端感觉减退。',[]],
+ ['A08','','余某','男',49,'左手环指',102,74,'自述使用左手取物较前方便。',[]],
+ ['A09','','曾某','女',35,'右手小指',90,62,'上次门诊登记了资料回传渠道咨询。',[]],
  ['A02','','冯某','女',47,'右手示指',130,null,'',[]]
 ].map(([id,time,name,sex,age,site,days,visit,history,records])=>({id,time,name,sex,age,site,days,visit,history,records}));
 const slots=people.filter(p=>p.time);
@@ -387,6 +419,7 @@ function documents(p){
  if(p.id==='A04'){
   rows.push(make('other',91,'手功能评估表','康复科','右手拇指术后评估，右手握力 19 kg。关联另一手术记录。',{kind:'form',kg:19,op:'OP-A04-R',other:true}));
  }
+ if(p.id==='A08')rows.push(make('book',98,'康复预约单','康复科','预约登记已完成，未附手功能评估结果。',{kind:'booking'}));
  if(p.id==='A03'){
   rows.push(make('book',86,'康复预约单','康复科','已登记手功能评估预约。此单无评估结果。',{kind:'booking'}));
   rows.push(make('scan',92,'手功能评估表 · 扫描件','康复科',`病案号 A03。手术日期 ${dateAt(p,0)}，右手示指断指再植术后。已完成右手功能评估，右手握力 12 kg。`,{kind:'form',kg:12,op:clinic.linked?op:null,scan:true}));
@@ -407,9 +440,11 @@ function evidence(p){
   key='missing';
   reason=candidate?'扫描件待核对':forms.length?`第 ${forms[0].day} 天，超出观察窗`:docs.some(d=>d.kind==='booking')?'仅有预约记录':'未检出评估表';
  }
+ const resolved=key==='missing'&&clinic.handoffs?.find(j=>j.id===p.id&&j.kind==='records'&&j.result&&j.range===clinic.window);
+ if(resolved)reason='已核对，未检出窗内评估表';
  return {p,docs,surgery,forms,candidate,eligible,key,reason,lo,hi};
 }
-const bucketNames={all:'全部',missing:'待核对',found:'有记录',early:'观察中',excluded:'已排除'};
+const bucketNames={all:'全部',missing:'缺少记录',found:'有记录',early:'观察中',excluded:'已排除'};
 const badgeMap={missing:'blocked',found:'done',early:'review',excluded:'open'};
 const caseBadge=e=>`<span class="chip ${badgeMap[e.key]}">${bucketNames[e.key]}</span>`;
 const seen=p=>clinic.read.includes(p.id);
@@ -417,9 +452,10 @@ function clinicHead(){
  const nav=(p,ic)=>`<button type="button" data-act="go:${p}" class="nav ${page===p?'sel':''}" title="${pages[p]}" aria-label="${pages[p]}" ${page===p?'aria-current="page"':''}>${icon(ic)}<span>${pages[p]}</span></button>`;
  const rail=$('#sidebar');
  rail.classList.add('drSide');
- rail.querySelector('nav').innerHTML=`<div class="group">外三科</div>${nav('doctor','user')}${nav('cases','book')}
+ rail.querySelector('nav').innerHTML=`<div class="group">外三科</div>${nav('doctor','user')}${nav('handoff','inbox')}${nav('cases','book')}
  <div class="drHint"><span>手功能评估统计窗</span><b>术后第 ${90-clinic.window}–${90+clinic.window} 天</b>${link('caseRule','查看统计口径')}</div>`;
  rail.querySelector('.workspace').innerHTML='<div class="avatar">陈</div><div><b>陈文</b><small>外三科 · 医师</small></div>';
+ if(page==='handoff')rail.querySelector('.workspace').innerHTML=`<div class="avatar">${duty[acting][0]}</div><div><b>${duty[acting]}</b><small>${units[acting]} · 当班</small></div>`;
  $('#top .identity .muted').textContent='手外科门诊';
  $('#top .tools').innerHTML=`<span class="sample">${persistent?'样例数据':'仅本次有效'}</span>${ib('settings','工作区设置','settings','mobile')}${btn('go:home','院务管理','','grid')}`;
 }
@@ -451,6 +487,7 @@ function doctor(){
  <div class="drLine"><div><small>既往手术</small><h3>${p.site}断指再植术</h3></div><div><small>手术日期</small><h3>${e.surgery.date}</h3></div><div><small>距手术</small><h3>${p.days} 天</h3></div>${link('source:'+p.id+':op','手术记录')}</div>
  <div class="drBlock row"><div><small>上次复诊　${v.date}</small><p>${v.text}</p></div>${link('source:'+p.id+':visit','门诊记录')}</div>
  <div class="drBlock"><small>手功能评估</small>${reviewBox(e)}</div>
+ <div class="hfMeta"><span class="sm muted">${follow(p.id)?(follow(p.id).result?'资料核对已归档':follow(p.id).title+' · '+staff(follow(p.id).owner)+' 负责'):'暂无交班记录'}</span>${followCTA(p)}</div>
  </section><section class="panel drMain"><div class="row"><h2>相关文书</h2><small>共 ${e.docs.length} 份 · 按日期倒序</small></div>
  ${e.docs.map(d=>documentRow(p,d)).join('')}</section></div></div>`;
 }
@@ -462,7 +499,7 @@ function caseInfo(){
 function cases(){
  const info=caseInfo(),{all,count,found,due,ratio}=info;
  const filteredCases=all.filter(e=>caseFilter==='all'||e.key===caseFilter);
- const nums=[['实际完成再植',all.length-count('excluded'),'人',`候选 ${all.length} 人，排除 ${count('excluded')} 人`],['已过观察窗',due,'人',`另有 ${count('early')} 人仍在观察`],['有评估记录',found,'人',`${count('missing')} 人待核对`],['评估记录覆盖率',ratio,'',`${found} / ${due} 人`]];
+ const nums=[['实际完成再植',all.length-count('excluded'),'人',`候选 ${all.length} 人，排除 ${count('excluded')} 人`],['已过观察窗',due,'人',`另有 ${count('early')} 人仍在观察`],['有评估记录',found,'人',`${count('missing')} 人缺窗内记录`],['评估记录覆盖率',ratio,'',`${found} / ${due} 人`]];
  return `<div class="row heading"><div><h1>专科复盘</h1><p>外三科 · 断指再植术后手功能评估　截至 ${clinic.asOf}</p></div>
  <div class="tools">${btn('caseCSV','导出当前清单','','download')}${btn('caseMemo','科会小结','primary','doc')}</div></div>
  <div class="cards drNums">${nums.map(([k,v,u,title],i)=>`<div class="panel stat ${i===3?'total':''}">${i===3?art:''}<span>${k}</span><strong>${v}<em>${u}</em></strong><small>${title}</small></div>`).join('')}</div>
@@ -474,12 +511,14 @@ function cases(){
 }
 function inspectDocument(p,key){
  const e=evidence(p),d=e.docs.find(d=>d.key===key);
- const action=d.scan?btn(`bind:${p.id}`,d.op?'撤销关联':'确认关联',d.op?'':'primary'):'';
+ const job=follow(p.id);
+ const allowed=job&&canBind(job);
+ const action=d.scan&&allowed?btn(`bind:${p.id}`,d.op?'撤销关联':job?.to?'接手并确认关联':'确认关联',d.op?'':'primary'):'';
  const ref=d.scan||d.other?`<div class="box"><b>手术记录　${e.surgery.date}</b><p>${e.surgery.text}</p><small>${sourceCode(p,e.surgery)}　·　${p.id}　·　${p.site}</small></div>`:'';
  show(d.scan?'核对手术与评估记录':d.title,`<div class="stack"><b>${visitTitle(p)}</b>${ref}
  <div class="drSource"><small>${d.title}　·　${d.dept}<br>${d.date}　·　${sourceCode(p,d)}</small><p>${d.text}</p></div>
  ${d.other?'<div class="box blocked">本表属右手拇指手术，与本次左手中指再植记录不符，未计入本次评估。</div>':''}
- ${d.scan?`<div class="box ${d.op?'done':'blocked'}">${d.op?'已关联 '+e.surgery.op+'，撤销后将重新统计。':'未关联。核对编号、手术日与部位后，可将本表纳入本次手术记录。'}${clinic.actions.length?`<p class="sm">最近操作　${clinic.actions.at(-1)}</p>`:''}</div>`:''}
+ ${d.scan?`<div class="box ${d.op?'done':'blocked'}">${d.op?'已关联 '+e.surgery.op+'，撤销后将重新统计。':allowed?'未关联。核对编号、手术日与部位后，可将本表纳入本次手术记录。':'等待外三科医师接手后核对关联。'}${clinic.actions.length?`<p class="sm">最近操作　${clinic.actions.at(-1)}</p>`:''}</div>`:''}
  </div>`,btn(page==='cases'?'case:'+p.id:'close',page==='cases'?'返回病例':'关闭')+action);
 }
 function caseDetail(p){
@@ -487,7 +526,7 @@ function caseDetail(p){
  show('病例核对',`<div class="row"><h2>${visitTitle(p)}</h2>${caseBadge(e)}</div>
  <div class="box ${badgeMap[e.key]}" style="margin:16px 0"><b>${e.reason}</b>
  <p>${!e.surgery?'无已执行手术记录，本期排除。':`观察窗 ${dateAt(p,e.lo)} 至 ${dateAt(p,e.hi)}。`+(e.key==='early'?'窗口尚未结束，暂不计入分母。':e.key==='found'?'有符合条件的评估记录，按一人计。':'未匹配到窗内评估表，仅计入分母。')}</p></div>
- ${e.docs.map(d=>documentRow(p,d)).join('')}`,btn('close','关闭')+(e.candidate?btn(`source:${p.id}:scan`,'核对扫描件','primary'):''));
+ ${e.docs.map(d=>documentRow(p,d)).join('')}`,btn('close','关闭')+followCTA(p)+(e.candidate?btn(`source:${p.id}:scan`,'核对扫描件','primary'):''));
 }
 function historyText(p){
  const e=evidence(p);
@@ -500,7 +539,7 @@ function meetingText(){
  return [`外三科 · 再植术后评估记录核对（样例数据）　${clinic.asOf}`,
  `${all.length} 人中，${count('excluded')} 人无实际手术记录，${count('early')} 人尚未过观察窗。`,
  `按患者去重，${window}（含首尾）。已过观察窗 ${due} 人，${found} 人查到窗内评估表，记录覆盖率 ${ratio}。`,
- ...all.filter(e=>e.key==='missing').map(e=>'待核对 1 人，'+e.reason+'。'),
+ ...all.filter(e=>e.key==='missing').map(e=>'缺窗内记录 1 人，'+e.reason+'。'),
  '统计只反映记录覆盖情况，不评价恢复效果。'].join('\n');
 }
 function copyDialog(name,content){
@@ -526,6 +565,7 @@ function exportCases(){
  const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function doctorAction(a,id,key){
+ if(a.startsWith('hf-'))return handoffAction(a.slice(3),id);
  const p=person(id);
  switch(a){
   case 'patient':patientId=id;render();break;
@@ -544,7 +584,9 @@ function doctorAction(a,id,key){
   case 'source':inspectDocument(p,key);break;
   case 'bind':{
    if(!documents(p).some(d=>d.scan))break;
-   clinic.linked=!clinic.linked;
+   if(!canBind(follow(id)))return;
+   if(!clinic.linked&&follow(id).to==='doc')applyHandoff(id,'take',{},'doc');
+   clinic.linked=!clinic.linked;syncScan();
    clinic.actions.push(today()+'　陈文 · '+(clinic.linked?'确认关联':'撤销关联'));
    saveClinic();modal.close();render();
    toast((clinic.linked?'已关联':'已撤销关联')+' · 当前覆盖率 '+caseInfo().ratio);
@@ -556,6 +598,212 @@ function doctorAction(a,id,key){
   case 'copy':copyContent();break;
   case 'caseCSV':exportCases();break;
  }
+}
+
+// 随访交班：原负责人持续负责，直到下一位确认接手。任务归档独立于统计分母。
+const duty={doc:'陈文',nurse:'叶雯',rehab:'方静'};
+const units={doc:'外三科',nurse:'随访组',rehab:'康复科'};
+const staff=k=>`${units[k]} · ${duty[k]}`;
+let acting='doc',handoffFilter='active',handoffId='A03';
+function seedHandoffs(){
+ const day=n=>shift(clinic.asOf,n);
+ const seed=(id,title,owner,to,by,description,result='',kind='records')=>{
+  const trail=[{at:day(Math.min(by-1,-2)),by:owner,action:'发起核对',description}];
+  if(to)trail.push({at:day(Math.min(by,-1)),by:owner,action:'转交给'+duty[to],description:'等待接手'});
+  if(result)trail.push({at:day(-1),by:owner,action:'归档',description:result});
+  return {id,title,owner,to,by:day(by),description,result,kind,trail,range:14};
+ };
+ const rows=[
+  seed('A03','确认评估表所属手术','nurse','doc',-1,'第 92 天的扫描件没有手术关联号，请核对病案号、手术日和部位。'),
+  seed('A04','核查窗内原始评估表','rehab','',0,'第 91 天的评估表属于另一次手术，本次表在第 110 天。请核实是否还有窗内原件。'),
+  seed('A08','核实预约后的资料回传','nurse','',2,'已见康复预约单，尚未查到评估表。请核对回传进度。'),
+  seed('A09','确认资料提交渠道已答复','doc','nurse',0,'患者询问评估资料提交渠道，请随访组核实答复情况。','','reply'),
+  seed('A01','核对同台两指的评估记录','doc','',-1,'核对手术编号和手功能评估。','已找到窗内评估表 A01-EV90。'),
+  seed('A06','核实康复科评估回传','rehab','',-1,'核对康复科归档情况。','已找到评估表 A06-EV82。')
+ ];
+ const scan=rows[0];
+ if(clinic.linked){
+  scan.result='已关联评估表 A03-SCAN。';scan.to='';scan.owner='doc';
+  scan.trail.push({at:clinic.asOf,by:'doc',action:'归档',description:scan.result});
+ }
+ return rows;
+}
+function initHandoffs(){
+ if(!clinic.handoffs){clinic.handoffs=seedHandoffs();saveClinic()}
+}
+initHandoffs();
+const follow=id=>clinic.handoffs.find(j=>j.id===id);
+const overdue=j=>!j.result&&j.by<clinic.asOf;
+const myTurn=j=>!j.result&&(j.to||j.owner)===acting;
+function totals(){
+ const all=clinic.handoffs,active=all.filter(j=>!j.result);
+ return {active:active.length,transfer:active.filter(j=>j.to).length,late:active.filter(overdue).length,closed:all.length-active.length,mine:active.filter(myTurn).length};
+}
+function wardSummary(){
+ const n=totals();
+ return `外三科随访交班（${md(clinic.asOf)}）　${n.active} 项在办，其中 ${n.transfer} 项待接手，${n.late} 项逾期。另有 ${n.closed} 项已归档。`;
+}
+function shiftText(){
+ const rows=handoffRows('active');
+ return [`随访交班 · 样例数据　${clinic.asOf}`,wardSummary(),...rows.map(j=>
+ `${j.id}　${j.title}　${staff(j.owner)} 负责${j.to?'，待'+staff(j.to)+'接手':''}　${j.by} 到期${overdue(j)?'（逾期）':''}　${j.trail.at(-1).action}`)].join('\n');
+}
+function handoffRows(filter){
+ return clinic.handoffs.filter(j=>filter==='closed'?!!j.result:filter==='mine'?myTurn(j):!j.result)
+  .sort((a,b)=>a.by.localeCompare(b.by)||Number(!!b.to)-Number(!!a.to)||a.id.localeCompare(b.id));
+}
+function handoffLog(j,by,action,description){
+ j.trail.push({at:clinic.asOf,by,action,description});
+}
+function canBind(j){
+ return acting==='doc'&&((j.owner==='doc'&&!j.to)||(page!=='handoff'&&j.to==='doc'));
+}
+function syncScan(){
+ const j=follow('A03');
+ j.owner='doc';j.to='';
+ j.result=clinic.linked?'已关联评估表 A03-SCAN。':'';
+ handoffLog(j,'doc',clinic.linked?'核对并归档':'撤销关联，重新办理',j.result||'扫描件待核对。');
+ if(page==='handoff'){handoffId=j.id;handoffFilter=j.result?'closed':'active'}
+}
+function followEvidence(j){
+ const e=evidence(person(j.id)),lo=90-j.range,hi=90+j.range;
+ const matches=e.forms.filter(d=>lo<=d.day&&d.day<=hi);
+ let msg=matches.length?`匹配 ${matches.length} 份窗内评估表`:e.candidate?'评估扫描件待关联':e.forms.length?'仅有窗外评估表':e.docs.some(d=>d.kind==='booking')?'仅有预约单':'尚未查到评估表';
+ if(j.kind==='reply')msg='答复记录单独归档，不计入评估统计';
+ return {...e,matches,msg,lo,hi};
+}
+function canResolve(j){
+ const e=followEvidence(j);
+ return j.kind==='reply'||e.matches.length>0||(!e.candidate&&e.p.days>e.hi);
+}
+function applyHandoff(id,op,data={},actor=acting){
+ let j=follow(id);
+ const note=data.memo||'',to=data.target;
+ const validTarget=Object.hasOwn(duty,to)&&actor!==to;
+ const validDate=/^\d{4}-\d{2}-\d{2}$/.test(data.by)&&data.by>=clinic.asOf;
+ if(op==='new'){
+  if(j||!person(id)||!evidence(person(id)).surgery)throw Error('该病例已有任务或缺少手术记录。');
+  if(!validTarget||!validDate||!note)throw Error('请核对接手人、期限和核对事项。');
+  j={id,title:'核对手术与评估记录',owner:actor,to,by:data.by,description:note,result:'',kind:'records',trail:[],range:clinic.window};
+  handoffLog(j,actor,'发起并转交给'+duty[to],note);
+  clinic.handoffs.push(j);return j;
+ }
+ if(!j)throw Error('未找到任务。');
+ if(op==='reopen'&&j.result&&j.owner===actor&&id!=='A03'){
+  j.result='';j.by=clinic.asOf;
+  handoffLog(j,actor,'重新办理','恢复跟进，今日复核。');return j;
+ }
+ if(j.result)throw Error('此任务已归档。');
+ if(op==='take'&&j.to===actor){
+  const previous=j.owner;j.owner=actor;j.to='';
+  handoffLog(j,actor,'确认接手',`原负责人 ${staff(previous)}。`);
+ }else if(op==='decline'&&j.to===actor&&note){
+  j.to='';handoffLog(j,actor,'退回给'+duty[j.owner],note);
+ }else if(op==='withdraw'&&j.owner===actor&&j.to){
+  j.to='';handoffLog(j,actor,'撤回转交','由原负责人继续处理。');
+ }else if(j.owner===actor&&!j.to){
+  if(op==='transfer'&&validTarget&&note){
+   j.to=to;handoffLog(j,actor,'转交给'+duty[to],note);
+  }else if(op==='progress'&&note){
+   handoffLog(j,actor,'记录进展',note);
+  }else if(op==='finish'&&canResolve(j)&&data.verified){
+   const {matches}=followEvidence(j);
+   if(!matches.length&&!note)throw Error('请补充核对依据。');
+   j.result=j.kind==='reply'?'已核实答复。':matches.length?'已核对窗内记录 '+matches.map(d=>id+'-'+d.key.toUpperCase()).join('、')+'。':'已查原始资料，未找到窗内记录。';
+   handoffLog(j,actor,'归档',j.result+note);
+  }else throw Error('请核对接手人、记录及办理条件。');
+ }else throw Error('当前人员无法办理这项任务。');
+ return j;
+}
+function followBadge(j){
+ return j.result?'<span class="chip done">已归档</span>':j.to?'<span class="chip review">待接手</span>':'<span class="chip open">跟进中</span>';
+}
+function followCTA(p){
+ const j=follow(p.id);
+ if(!j)return evidence(p).surgery?btn('hf-new:'+p.id,'发起核对','','inbox'):'';
+ return btn('hf-view:'+p.id,j.result?'查看归档':'查看交班','','inbox');
+}
+function handoffButtons(j){
+ const b=(name,text,prime)=>btn('hf-'+name+':'+j.id,text,prime?'primary':'');
+ if(j.result){
+  if(j.id==='A03')return link('source:A03:scan','查看已关联原件');
+  return j.owner===acting?b('reopen','重新办理'):'';
+ }
+ if(j.to===acting)return b('decline','退回')+b('take','确认接手',true);
+ if(j.owner===acting&&j.to)return b('withdraw','撤回转交');
+ if(j.owner!==acting)return '';
+ const main=j.id==='A03'?(canBind(j)?btn('source:A03:scan','核对扫描件','primary','doc'):''):canResolve(j)?b('finish','核实归档',true):'';
+ return b('transfer','转交')+b('progress','记录进展',!main)+main;
+}
+function workDetail(j){
+ const {p,docs,msg,lo,hi,matches}=followEvidence(j);
+ const end=dateAt(p,hi),latest=j.trail.at(-1),actions=handoffButtons(j);
+ const remain=hi-p.days;
+ return `<section class="panel hfDetail">
+ <div class="hfMain"><div class="row"><div class="line">${followBadge(j)}<small>${visitTitle(p)}</small></div>
+ <small class="${overdue(j)?'red':''}">${j.result?'归档于 '+latest.at:(overdue(j)?'已逾期 · ':'')+md(j.by)+' 截止'}</small></div>
+ <h2>${j.title}</h2><p class="muted">${p.site}再植术 · 术后 ${p.days} 天</p>
+ <div class="hfPeople"><div><small>当前负责人</small><strong>${staff(j.owner)}</strong></div>${j.to?`${icon('right')}<div><small>等待接手</small><strong>${staff(j.to)}</strong></div>`:''}</div>
+ <div class="hfMessage ${j.result?'finished':''}"><b>${j.result?'归档结果':j.to?'交接事项':'跟进事项'}</b>
+ <p>${esc(j.result||j.description)}</p>${!j.result&&latest.description!==j.description&&latest.description!=='等待接手'?`<small>${esc(latest.description)}</small>`:''}</div>
+ ${actions?`<div class="tools hfButtons">${actions}</div>`:`<p class="sm muted" style="margin-top:14px">${j.result?'已停止提醒':'下一步由'+staff(j.to||j.owner)+'办理'}</p>`}</div>
+ <div class="hfMain hfDivider"><div class="row"><h3>核对依据</h3><span class="chip ${matches.length?'done':j.kind==='reply'?'open':'blocked'}">${msg}</span></div>
+ <p class="muted sm">本单统计窗　${md(dateAt(p,lo))} – ${md(end)} · 术后第 ${lo} 至 ${hi} 天${remain>=0&&p.days>=lo?'　距结束 '+remain+' 天':''}</p>
+ ${docs.filter(d=>d.key!=='visit').map(d=>documentRow(p,d)).join('')}</div>
+ <div class="hfMain hfDivider"><h3>交班记录</h3>${[...j.trail].reverse().map(l=>`<div class="record"><b>${staff(l.by)} · ${l.action}</b><small>${l.at}</small><p>${esc(l.description)}</p></div>`).join('')}</div></section>`;
+}
+function handoff(){
+ const n=totals(),rows=handoffRows(handoffFilter),selected=rows.find(j=>j.id===handoffId)||rows[0];
+ if(selected)handoffId=selected.id;
+ const cards=[['科室在办',n.active,'active'],['待我处理',n.mine,'mine'],['已归档',n.closed,'closed']];
+ return `<div class="row heading"><div><h1>随访交班</h1><p>外三科 · 术后评估资料　${pretty(clinic.asOf)}</p></div>
+ <div class="tools"><label class="line muted sm">当班人员 <select class="slim" id="duty">${options(Object.keys(duty).map(k=>[k,staff(k)]),acting)}</select></label>${btn('hf-summary','交班摘要','','doc')}</div></div>
+ <div class="hfGrid"><div class="panel hfInbox"><div class="hfStats">${cards.map(([title,count,key])=>`<button class="${key===handoffFilter?'picked':''}" aria-pressed="${key===handoffFilter}" data-act="hf-filter:${key}"><span>${title}</span><strong>${count}</strong></button>`).join('')}</div>
+ <div class="row hfHint"><span>${n.transfer} 项待接手</span><span class="${n.late?'red':''}">${n.late} 项逾期</span></div>
+ <div class="hfList">${rows.map(j=>`<button class="hfItem ${j===selected?'highlight':''}" aria-pressed="${j===selected}" data-act="hf-item:${j.id}">
+ <div class="row"><small>${j.id} · ${person(j.id).name}</small>${followBadge(j)}</div><strong>${j.title}</strong>
+ <div class="row"><small>${duty[j.owner]}${j.to?' → '+duty[j.to]:''} ${myTurn(j)?'· 待我处理':''}</small><small class="${overdue(j)?'red':''}">${j.result?'已归档':overdue(j)?md(j.by)+' 逾期':j.by===clinic.asOf?'今日到期':md(j.by)+' 到期'}</small></div>
+ </button>`).join('')||empty('当前没有待办')}</div></div>
+ ${selected?workDetail(selected):`<div class="panel empty">当前分类没有任务。${link('hf-filter:active','查看科室在办')}</div>`}</div>`;
+}
+function handoffForm(op,id){
+ const p=person(id),j=follow(id);
+ const staffList=Object.keys(duty).filter(k=>k!==acting).map(k=>[k,staff(k)]);
+ const who=select('接手人','target',staffList,staffList[0][0],true);
+ const texts={new:'发起核对',transfer:'转交核对',decline:'退回申请',progress:'记录进展',finish:'核实归档',withdraw:'撤回转交',reopen:'重新办理'};
+ const caption=`<div class="box full"><b>${visitTitle(p)}</b><p>${p.site}再植术　·　${j?j.title:'核对手术与评估记录'}</p></div>`;
+ let fields='';
+ if(op==='new')fields=who+field('反馈期限','by',`type="date" min="${clinic.asOf}"`,shift(clinic.asOf,1),true)+area('核对事项','memo','需确认的资料','请核对本次手术与康复评估表是否匹配。');
+ if(op==='transfer')fields=who+area('交接事项','memo','需要下一位核实的内容',j.description)+`<p class="muted sm full">接手前仍由 ${staff(j.owner)} 负责。原期限 ${j.by} 保持不变。</p>`;
+ if(op==='decline')fields=area('退回原因','memo','说明暂不能接手的原因');
+ if(op==='progress')fields=area('最新进展','memo','仅记录核对进度，不写入病历');
+ if(op==='finish'){
+  const {matches}=followEvidence(j),reply=j.kind==='reply';
+  const label=reply?'已核实随访组答复记录':matches.length?'已核对手术与评估记录':'已查原始资料，确无匹配的窗内记录';
+  fields=`<div class="box full">${reply?'归档本次渠道咨询，评估记录统计不变。':matches.length?'关联依据　'+matches.map(d=>sourceCode(p,d)).join('、'):'记录为未找到评估表，保留统计缺口。'}</div>`+
+   area('核对依据'+(!matches.length?'':'（选填）'),'memo',reply?'填写答复记录来源':'已检查的文书与结果','',!matches.length)+
+   `<label class="check full"><input type="checkbox" name="verified" required>${label}</label>`;
+ }
+ if(op==='withdraw'||op==='reopen')fields=`<div class="full">${op==='withdraw'?'撤回后仍由本人负责，保留原期限。':'重新进入在办清单，由本人继续跟进。'}</div>`;
+ editor(texts[op],caption+fields,'确认'+(op==='finish'?'归档':op==='new'?'发起':op==='progress'?'保存':texts[op]),'hf-'+op);
+ $('#editor').dataset.id=id;
+}
+function followThrough(op,id,data){
+ let j;
+ try{j=applyHandoff(id,op,data)}catch(e){if(modal.open)error(e.message);else toast(e.message);return}
+ saveClinic();modal.close();handoffId=id;handoffFilter=j.result?'closed':'active';navigate('handoff');
+ toast(j.result?'已归档':op==='take'?'已接手':op==='transfer'||op==='new'?'已登记转交，待接手':'已更新交班记录');
+}
+function handoffAction(op,id){
+ if(op==='summary')return copyDialog('交班摘要',shiftText());
+ if(op==='filter'){handoffFilter=id;render();return}
+ if(op==='item'){handoffId=id;render();return}
+ if(op==='view'){
+  modal.close();acting='doc';handoffId=id;handoffFilter=follow(id).result?'closed':'active';navigate('handoff');return;
+ }
+ if(op==='take')return followThrough(op,id,{});
+ if(op==='new')acting='doc';
+ handoffForm(op,id);
 }
 
 const options=(rows,value)=>rows.map(([id,label])=>`<option value="${esc(id)}"${String(id)===String(value)?' selected':''}>${esc(label)}</option>`).join('');
@@ -700,7 +948,7 @@ function summary(){
  const title='门诊服务专项督办简报',sub='澄湾市人民医院　·　院长办公室　·　'+pretty(today());
  const top=`共 ${tasks.length} 项，已验收 ${completed.length} 项，待复核 ${review.length} 项，待协调 ${b.length} 项，执行中 ${o.length} 项。在办事项中有 ${subset('late').length} 项逾期。`;
  const foot='样例数据，仅供内部预览。超时占比按当周超时量除以有效总量计算，缺批不计入成效。';
- let text=`# ${title}\n\n${sub}\n\n${top}\n`,html=`<div class="strap">澄湾市人民医院 · 院长办公室</div><h2>${title}</h2><div class="sub">截至 ${pretty(today())}　·　样例数据</div><div class="box">${top}</div>`;
+ let text=`# ${title}\n\n${sub}\n\n${top}\n\n${wardSummary()}\n`,html=`<div class="strap">澄湾市人民医院 · 院长办公室</div><h2>${title}</h2><div class="sub">截至 ${pretty(today())}　·　样例数据</div><div class="box">${top}<p class="hfReport">${wardSummary()}</p></div>`;
  for(const [s,rows] of sections){
   html+=`<h3>${s}（${rows.length} 项）</h3>`;text+=`\n## ${s}（${rows.length} 项）\n`;
   for(const t of rows){
@@ -747,8 +995,8 @@ function brief(){
   return [t,`${themes[t.key][1]}　${old?pct(old)+' → ':''}${pct(r)}（${r.n}/${r.d}）　周加班 ${r.ot} / ${t.cap} 分钟`];
  }));
  const footer='超时占比对比执行前最后一个完整周与验收周。加班时间按实际分钟数和上限列示。';
- let html=`<div class="strap">澄湾市人民医院 · 院长办公室</div><h2>${title}</h2><div class="sub">截至 ${pretty(today())}　·　样例数据</div><div class="box">${top}</div>`;
- let text=`# ${title}\n\n${subtitle}\n\n${top}\n`;
+ let html=`<div class="strap">澄湾市人民医院 · 院长办公室</div><h2>${title}</h2><div class="sub">截至 ${pretty(today())}　·　样例数据</div><div class="box">${top}<p class="hfReport">${wardSummary()}</p></div>`;
+ let text=`# ${title}\n\n${subtitle}\n\n${top}\n\n${wardSummary()}\n`;
  for(const [section,items] of notes){
   html+=`<h3>${section}（${items.length} 项）</h3>`;
   text+=`\n## ${section}（${items.length} 项）\n`;
@@ -767,8 +1015,9 @@ function report(){
 }
 function render(){
  chrome();
- main.innerHTML=({home:dashboard,list:register,team:register,metrics,report,doctor,cases})[page]();
+ main.innerHTML=({home:dashboard,list:register,team:register,metrics,report,doctor,cases,handoff})[page]();
  drawPlots();
+ if(page==='handoff')revealHandoff();
  if(page==='doctor'){
   const slot=$('.slot.active'),list=$('.drSlots');
   if(slot&&list)list.scrollLeft=slot.getBoundingClientRect().left-list.getBoundingClientRect().left-6;
@@ -776,6 +1025,7 @@ function render(){
 }
 function navigate(next,s='all'){
  if(next==='cases'&&page!=='cases')caseFilter='all';
+ if(next!=='handoff')acting='doc';
  const hash=clinicPages.includes(next)?'#'+next:'';
  if(location.hash!==hash){try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch{/* 本地文件也可通过导航切换 */}}
  page=next;filter=next==='team'?'open':s;dept='';query='';
@@ -891,7 +1141,7 @@ function record(t,back){
  };
 }
 function settings(){
- show('工作区设置',`<div class="stack"><h3>澄湾市人民医院　·　${atClinic()?'手外科门诊':'门诊服务专项'}</h3><p>${atClinic()?'陈文　外三科':'周岚　院长办公室'}</p><div class="box">数据来源　样例数据<p>保存位置　${persistent?'此浏览器的本地存储':'浏览器未启用本地存储，仅本次有效'}</p></div><p class="muted">仅限虚构数据，请勿录入真实患者或员工资料。</p></div>`,
+ show('工作区设置',`<div class="stack"><h3>澄湾市人民医院　·　${atClinic()?'手外科门诊':'门诊服务专项'}</h3><p>${atClinic()?staff(acting):'周岚　院长办公室'}</p><div class="box">数据来源　样例数据<p>保存位置　${persistent?'此浏览器的本地存储':'浏览器未启用本地存储，仅本次有效'}</p></div><p class="muted">仅限虚构数据，请勿录入真实患者或员工资料。</p></div>`,
  btn(atClinic()?'resetClinic':'reset','恢复初始数据')+btn('close','完成','primary'));
 }
 function alerts(){
@@ -944,8 +1194,9 @@ modal.addEventListener('submit',e=>{
  if(!act)return;
  const f=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
  for(const el of form.elements)if(el.required&&el.name&&!f[el.name])return error('请填写完整内容');
+ if(act.startsWith('hf-'))return followThrough(act.slice(3),form.dataset.id,f);
  if(act==='resetClinic'){
-  clinic=initialClinic();saveClinic();patientId='A03';caseFilter='all';
+  clinic=initialClinic();initHandoffs();acting='doc';handoffId='A03';handoffFilter='active';patientId='A03';caseFilter='all';
   modal.close();navigate('doctor');toast('医生工作台已重置');return;
  }
  if(act==='reset'){
@@ -984,7 +1235,7 @@ document.addEventListener('click',e=>{
   case 'close':if(returnId)detail(task(returnId));else modal.close();break;
   case 'alerts':alerts();break;
   case 'settings':settings();break;
-  case 'resetClinic':editor('恢复医生工作台','<p class="full">将清除已阅标记与手工关联，恢复初始观察窗。院务记录不受影响。</p>','确认恢复','resetClinic',null,false,true);break;
+  case 'resetClinic':editor('恢复医生工作台','<p class="full">将清除已阅标记、交班变更与手工关联，恢复初始观察窗。院务记录不受影响。</p>','确认恢复','resetClinic',null,false,true);break;
   case 'reset':editor('恢复初始数据','<p class="full">将清除本机新增事项、反馈和验收记录，恢复 12 项样例数据。此操作无法撤销。</p>','确认恢复','reset',null,false,true);break;
   case 'create':newItem();break;
   case 'coordinate':case 'return':reassign(t,back,a==='coordinate');break;
@@ -1005,20 +1256,26 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='dept'){dept=e.target.value;$('#results').innerHTML=table(filtered())}
+ if(e.target.id==='duty'){acting=e.target.value;handoffFilter='active';handoffId=handoffRows('mine')[0]?.id||'A03';render()}
  if(e.target.id==='caseWindow'){clinic.window=+e.target.value;saveClinic();caseFilter='all';render();$('#caseWindow').focus()}
  if(e.target.id==='trend'){trendId=+e.target.value;render();$('#trend').focus()}
 });
 window.addEventListener('storage',e=>{
- if(e.key===clinicKey&&e.newValue){clinic=readClinic();if(atClinic()){modal.close();render()}return}
+ if(e.key===clinicKey&&e.newValue){clinic=readClinic();initHandoffs();if(atClinic()||page==='report'){modal.close();render()}return}
  if(e.key!==storageKey||!e.newValue)return;
  tasks=loadTasks();if(!task(trendId))trendId=126;
  modal.close();render();toast('已同步本机最新记录');
 });
+function revealHandoff(){
+ const item=$('.hfItem.highlight'),list=$('.hfList');
+ if(item&&list)list.scrollLeft+=item.getBoundingClientRect().left-list.getBoundingClientRect().left;
+}
 let resizing;
-window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(drawPlots,100)});
+window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(()=>{drawPlots();revealHandoff()},100)});
 function route(){
  modal.close();
  const hash=location.hash.slice(1);
+ acting='doc';
  page=clinicPages.includes(hash)?hash:'home';
  render();
 }

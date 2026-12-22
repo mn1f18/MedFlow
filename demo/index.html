@@ -2,1285 +2,562 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07685e">
-<title>MedFlow · 院务管理</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c5047">
+<title>MedFlow · 手外科建设方案比选</title>
 <style>
-:root{--ink:#172e39;--muted:#647888;--line:#e1e8ed;--teal:#007a6c;--dark:#07594f;--pale:#e5f5f0;--blue:#3163b0;--orange:#ac560c;--red:#bd4246;--paper:#f4f7f9;--side:208px;--top:65px}
+:root{--ink:#182f2c;--sub:#596e6a;--quiet:#72827f;--border:#dde6e2;--green:#00745f;--deep:#07594e;--pale:#ecf8f3;--paper:#f3f6f5;--gold:#a55712;--red:#ae3f28}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-button,input,textarea,select{font:inherit;color:inherit}
-button{padding:0;cursor:pointer;background:none;border:0}
-button:hover{color:var(--teal)}
-button:disabled{opacity:.5;cursor:not-allowed}
-:focus-visible{outline:3px solid #46bcab;outline-offset:2px}
-h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.4;letter-spacing:.02em}h2{font-size:17px;line-height:1.45}h3{font-size:15px}
-small,.sm{font-size:12px}.muted,small{color:var(--muted)}.green{color:var(--teal)}.red{color:var(--red)}.orange{color:var(--orange)}
-.row,.flex,.btn,.link,.nav,.logo,.chip,.line,.tools,.symbol,.iconBtn{display:flex;align-items:center}
-.row{justify-content:space-between;gap:14px}.flex,.tools{gap:10px}.tools{flex-wrap:wrap}.line{gap:6px}
-.ico{width:18px;height:18px;flex:none;vertical-align:middle}
-.btn,.link,.iconBtn{gap:7px;justify-content:center;font-weight:550;white-space:nowrap}
-.btn,.iconBtn{min-height:37px;background:white;border-radius:8px;padding:7px 14px;border:1px solid #d6e0e5;box-shadow:0 1px 2px #14364005;font-size:13px}
-.iconBtn{border:0;min-width:34px;min-height:34px;padding:5px;box-shadow:none;color:var(--muted);background:transparent}
-.btn:hover,.iconBtn:hover{background:#f0f9f7}
-.link{color:var(--teal);font-size:13px;min-height:28px;gap:4px}
-.link .ico{width:15px;height:15px}
-.link:hover{color:#004239;text-decoration:underline;text-underline-offset:4px}
-.primary,.primary:hover{border-color:var(--teal);background:var(--teal);color:white}
-.primary:hover{background:#006054}.danger,.danger:hover{background:#af363b;color:white;border-color:#af363b}
-.btn .ico{width:16px;height:16px}
-.sidebar{position:fixed;inset:0 auto 0 0;background:white;border-right:1px solid var(--line);width:var(--side);display:flex;flex-direction:column;padding:0 15px 17px;z-index:5;overflow:auto}
-.logo{height:var(--top);gap:10px;padding-left:10px;font-size:22px;letter-spacing:-.7px;font-weight:750;color:#103e41;flex:none}
-.logo svg{width:34px;height:34px}
-nav{flex:1}.group{font-size:12px;color:#81929f;letter-spacing:.05em;margin:28px 13px 10px}
-.nav{gap:12px;border-radius:8px;height:44px;color:#4f6272;padding:0 14px;width:100%;text-align:left;margin-bottom:4px}
-.nav .ico{width:19px;height:19px}
-.nav:hover{background:#f4f8f9}.nav.sel{background:#e4f4f0;color:#006c5f;font-weight:650}
-.nav b{font-size:11px;min-width:20px;line-height:20px;border-radius:6px;background:#eef2f5;text-align:center;margin-left:auto}
-.nav.sel b{background:white}
-.workspace{padding:17px 6px 2px;border-top:1px solid var(--line);margin-top:13px}.workspace small{margin-top:1px;display:block}
-.avatar{width:35px;height:35px;border-radius:50%;background:#d7eee8;color:#006955;display:grid;place-items:center;font-weight:650;flex:none}
-.shell{margin-left:var(--side)}.topbar{height:var(--top);border-bottom:1px solid var(--line);background:white}
-.area{max-width:1560px;margin:0 auto;padding:0 clamp(22px,2.4vw,40px)}
-.topbar .area{height:100%}.identity{font-size:15px}.identity .ico{color:var(--teal);width:21px;height:21px}
-.vr{height:15px;border-left:1px solid #d7e1e5;margin:0 6px}
-.bell{position:relative}.bell:after{content:"";position:absolute;right:6px;top:4px;width:6px;height:6px;border:2px solid white;border-radius:50%;background:#d96849}.bell .ico{width:20px;height:20px}
-.sample{font-size:12px;color:#697e89;display:flex;align-items:center;gap:6px}
-.sample:before{content:"";width:6px;height:6px;background:#4cafa0;border-radius:50%}
-.mobile{display:none}main.area{padding-top:25px;padding-bottom:38px}
-.heading{margin-bottom:21px}.heading p{margin-top:5px;font-size:13px;color:var(--muted)}.heading .tools{justify-content:flex-end}
-.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #16334903;min-width:0}
-.cards{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
-.stat{position:relative;padding:18px 20px;overflow:hidden;text-align:left;isolation:isolate}
-.stat:hover,.metricCard:hover{box-shadow:0 3px 12px #1538470c;border-color:#9ecbc4;color:inherit}
-.stat>span{display:block;font-size:13px;color:#516776;font-weight:500}
-.stat strong{display:block;font-size:32px;letter-spacing:-.6px;line-height:1.2;margin:5px 0 8px}.stat strong em{font-size:13px;font-style:normal;font-weight:450;letter-spacing:0;margin-left:6px}
-.stat small{display:block}.stat small b{font-weight:600}
-.symbol{height:36px;width:36px;border-radius:11px;justify-content:center;flex:none}.stat .symbol{position:absolute;top:18px;right:18px}
-.symbol .ico{width:20px;height:20px}
-.chip{display:inline-flex;gap:6px;width:fit-content;font-size:12px;font-weight:550;padding:3px 9px;border-radius:6px;white-space:nowrap}
-.open{color:#50667a;background:#eef3f7}.blocked{color:var(--orange);background:#fff1df}.review{color:#3562ac;background:#eaf1ff}.done{color:#007663;background:#e2f6ed}.late{color:var(--red);background:#fcebec}
-.stat.total,.total:hover{background:linear-gradient(110deg,#07594f,#087b70);border-color:transparent;color:white}
-.total>span,.total small{color:#d6f5ef}.total .symbol{color:white;background:#ffffff19}.total small b{color:white}.art{position:absolute;right:-3px;bottom:-2px;opacity:.33;z-index:-1;width:68%;height:80%}
-.overview{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(338px,1fr);gap:18px;margin-bottom:18px}
-.pad{padding:19px 21px}.trendTop{margin:17px 0 6px;gap:14px}.trendTop strong{font-size:30px;letter-spacing:-.7px;line-height:1.2}
-.delta{color:#007762;background:#e5f6ef;border-radius:5px;padding:3px 7px;font-size:12px;white-space:nowrap}.delta.up{background:#ffedea;color:var(--red)}
-.plot{position:relative;margin-top:8px}.dialogBody .plot{margin-bottom:12px}
-.plot svg{width:100%;height:183px;display:block;overflow:visible}.plot text{font-size:11.5px;fill:#708596}
-.plot .target{fill:#a26623}.hit{outline:none}.hit circle{opacity:0}.hit:hover circle,.hit:focus circle,.hit.last circle{opacity:1}.hit rect{fill:transparent}.hit:focus rect{fill:#087b7007}
-.tip{display:none;position:absolute;z-index:2;top:0;padding:9px 13px;background:#183c43;color:white;border-radius:8px;font-size:12px;pointer-events:none;box-shadow:0 4px 16px #142b3925}
-.legend{display:inline-block;width:18px;border-top:2px dashed #d6a04b}
-.tabs{display:flex;background:#f0f4f6;border-radius:8px;gap:3px;padding:3px}
-.tabs button{flex:1;white-space:nowrap;font-size:13px;font-weight:500;color:#506676;min-height:30px;border-radius:6px;padding:4px 11px}
-.tabs .sel{background:white;color:#006d61;font-weight:650;box-shadow:0 1px 4px #234a5e19}
-.queue{display:flex;flex-direction:column}.queue .tabs{margin:14px 0 0}.task{padding:16px 0;border-bottom:1px solid #ecf0f3}
-.task:last-child{border:0;padding-bottom:0}.task .subject{font-size:15px}.subject{display:block;text-align:left;font-weight:600;overflow-wrap:anywhere}
-.task p{font-size:13px;color:#526978;margin:6px 0 9px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.task .row{gap:6px}.task .link{min-height:22px}
-.tableTitle{padding:18px 21px 15px}.count{font-size:12px;background:#eff4f6;border-radius:6px;padding:2px 7px;color:#627584}
-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
-thead th{font-size:12px;font-weight:500;padding:10px 12px;background:#f6f8fa;color:#617686;white-space:nowrap}
-td{border-top:1px solid #ebf0f3;padding:14px 12px;color:#405666}
-tr:first-child td{border-color:#f0f3f5}td:first-child,th:first-child{padding-left:21px}td:last-child,th:last-child{padding-right:21px;text-align:right}
-td .link{margin-left:auto}td .subject{font-size:14px;color:var(--ink);margin-bottom:2px}
-td .subject:hover{color:var(--teal)}td:first-child{width:29%;overflow-wrap:anywhere}td small,td strong{display:block}td .chip{vertical-align:middle}tbody tr:hover{background:#f9fcfc}
-.datagrid{overflow:hidden}.compact td{padding-block:12px}
-.filters{padding:15px 19px;border-bottom:1px solid #edf1f3}
-.filters .tabs{overflow-x:auto;max-width:100%}
-input,select,textarea{display:block;border:1px solid #d6e1e6;background:white;border-radius:8px;padding:8px 10px;min-width:0;width:100%;max-width:100%}
-select{cursor:pointer}select.slim,.search input{font-size:13px;width:auto;padding:7px 10px;max-width:100%}
-.search{position:relative}.search input{width:208px;padding-left:33px}.search .ico{position:absolute;left:10px;color:#738695;top:9px;width:16px;height:16px}
-.empty{padding:46px 8px;text-align:center;color:var(--muted)}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.metricCard{display:block;text-align:left}.metricCard h3{overflow-wrap:anywhere}.metricCard .plot svg{height:144px}.metricCard p{margin-top:7px}
-#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 19px;border-radius:9px;box-shadow:0 5px 18px #092c3730;z-index:12;background:#143943;color:white;white-space:nowrap;font-size:13px}
-dialog{position:fixed;margin:auto;inset:0;padding:0;border:0;color:inherit;width:min(570px,94vw);max-width:none;max-height:92dvh;border-radius:16px;box-shadow:0 20px 80px #092a3850;overflow:auto}
-dialog::backdrop{background:#132d3b60;backdrop-filter:blur(2px)}
-body:has(dialog[open]){overflow:hidden}
-dialog.drawer{margin:0 0 0 auto;border-radius:0;width:min(650px,98vw);height:100dvh;max-height:none}
-.dialogBody{padding:20px 24px;overflow-wrap:anywhere}
-.modalHead,.modalFoot{position:sticky;top:0;z-index:3;background:white;border-bottom:1px solid var(--line);padding:16px 24px}
-.modalFoot{top:auto;bottom:0;justify-content:flex-end;border:0;border-top:1px solid var(--line);padding-block:15px}
-.dialogBody label{display:block;font-size:13px;font-weight:550}
-.dialogBody label>input,.dialogBody label>select,.dialogBody label>textarea{margin-top:6px;font-size:14px;font-weight:400}
-textarea{resize:vertical;min-height:85px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.full{grid-column:1/-1;min-width:0}
-.box{border-radius:9px;padding:13px 15px;background:#f3f7f9;font-size:13px;overflow-wrap:anywhere}
-.box.done{background:#eaf7f3;color:#006657}.box.blocked{background:#fff6e9;color:#955112}.box p{margin-top:5px}.box b{font-weight:650}
-.check{display:flex!important;align-items:center;gap:9px}.check input{width:16px;margin:0!important;accent-color:var(--teal)}
-.detailTitle{font-size:21px;margin:6px 0}.section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.section>p{margin:6px 0;font-size:13px}
-.record{position:relative;padding:1px 0 15px 19px;border-left:1px solid #cee3e0;margin-left:5px;font-size:13px}
-.record:last-child{border-left-color:transparent;padding-bottom:2px}.record:before{content:"";position:absolute;left:-5px;top:6px;width:7px;height:7px;background:#138d7d;border:1px solid white;border-radius:50%}
-.record p{color:#526978;margin-top:4px;white-space:pre-line}.record small{margin-left:8px}
-details{margin-top:13px;font-size:13px}summary{cursor:pointer;color:#126f67}.facts{margin:10px 0}.facts td,.facts th{font-size:12px;padding:6px;text-align:center}.facts td:first-child{width:auto}
-.stack{display:grid;gap:12px}
-#formErr{padding:0 24px 12px;color:var(--red);font-size:13px}
-.paper{max-width:910px;margin:0 auto;padding:38px 52px;overflow-wrap:anywhere}
-.paper h2{text-align:center;font-size:24px;letter-spacing:2px}
-.paper .strap{text-align:center;color:#166b61;font-weight:600;margin-bottom:10px;letter-spacing:.08em}
-.paper .sub{border-bottom:2px solid var(--teal);text-align:center;color:var(--muted);font-size:13px;margin:10px 0 20px;padding-bottom:16px}
-.paper h3{font-size:16px;margin:23px 0 5px}.entry{break-inside:avoid;padding:12px 0;border-bottom:1px solid #e8eef0}.entry p{margin-top:5px;color:#435764;font-size:13px;line-height:1.7}
-@media screen and (max-width:1210px){:root{--side:176px}.sidebar{padding-inline:10px}.nav{padding-inline:10px}.stat{padding:15px}.stat .symbol{width:30px;height:30px;right:12px;top:12px}.area{padding-inline:20px}.cards{gap:12px}.pad{padding:16px}.overview{gap:14px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}td,thead th{padding-inline:8px}.filters{flex-wrap:wrap}.trendTop{flex-wrap:wrap;gap:9px}}
-@media screen and (max-width:1040px){:root{--side:75px}.nav{justify-content:center;position:relative;padding:0}.sidebar .group,.sidebar span,.workspace div:not(.avatar){display:none}.workspace{justify-content:center}.logo{padding:0;justify-content:center}nav{margin-top:18px}.nav b{position:absolute;top:0;right:1px;font-size:10px;line-height:15px;min-width:15px}}
-@media screen and (max-width:890px){.overview{grid-template-columns:1fr}.queue .task{padding:13px 0}.stat{padding:13px 11px}.stat .symbol{display:none}.cards{gap:9px}td:first-child{width:25%}.area{padding-inline:15px}.identity .vr,.identity .muted{display:none}.stat small{font-size:11px}.trendTop strong{font-size:26px}.stat strong{font-size:28px}}
-@media screen and (max-width:760px){
-:root{--side:0px;--top:52px}body{font-size:13px}h1{font-size:21px}h2{font-size:16px}
-.sidebar{width:100%;inset:auto 0 0 0;padding:6px 4px max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--line);overflow:visible}.logo,.workspace,.sidebar>.nav,.desktop{display:none!important}.mobile{display:flex}
-nav{margin:0;display:grid;grid-template-columns:repeat(5,1fr)}nav .nav{font-size:11px;gap:4px;flex-direction:column;height:48px;margin:0}nav .nav span{display:block}nav .nav.sel{background:none}nav .nav b{display:none}
-.identity{font-size:14px}.identity .ico{width:17px}.identity .muted{display:none}
-.topbar .flex{gap:6px}.topbar .tools{gap:2px}.sample{font-size:11px}.sample:before{display:none}.area{padding-inline:14px}
-main.area{padding-top:17px;padding-bottom:95px}.heading{margin-bottom:14px;gap:7px;flex-wrap:wrap}.heading .tools{gap:6px}.heading p{font-size:12px}
-.btn{padding:6px 10px;min-height:35px;gap:5px}.cards{grid-template-columns:1fr 1fr;margin-bottom:13px}.stat{padding:12px 14px}.stat .symbol{display:flex;top:12px;right:12px;height:26px;width:26px;border-radius:8px}.symbol .ico{width:16px;height:16px}.stat strong{font-size:25px;margin-block:3px}.stat>span{font-size:12px}
-.pad{padding:14px}.trendTop{margin:13px 0 6px}.plot svg{height:155px}.overview{gap:12px;margin-bottom:12px}
-.tableTitle{padding:15px}.datagrid table,.datagrid tbody{display:block}.datagrid thead{display:none}.datagrid tr{display:grid;grid-template-columns:1fr auto;gap:7px 10px;padding:14px 15px;border-top:1px solid var(--line)}
-.datagrid td{display:block;border:0;padding:0!important;text-align:left;width:auto;font-size:12px}
-.datagrid td:nth-child(1){grid-row:1;grid-column:1}
-.datagrid td:nth-child(2){grid-row:2;grid-column:1}
-.datagrid td:nth-child(3){grid-row:3;grid-column:1}
-.datagrid td:nth-child(4){grid-row:4;grid-column:1/-1}
-.datagrid td:nth-child(5){grid-column:2;grid-row:1;text-align:right}
-.datagrid td:nth-child(6){grid-column:2;grid-row:2/4;align-self:center}
-.datagrid td strong,.datagrid td small{display:inline-block;margin-right:6px}.datagrid td:first-child small{display:block}
-.filters{padding:13px;gap:10px}.filters .tools{width:100%;flex-wrap:nowrap;gap:8px}.filters select.slim{max-width:42%;min-width:90px}.search{flex:1;min-width:0}.search input{width:100%}.tabs button{padding:6px 9px;font-size:12px}
-.metrics{grid-template-columns:1fr;gap:12px}.paper{padding:18px 16px}.paper h2{font-size:20px}.paper .row{flex-wrap:wrap;gap:4px}
-dialog.drawer{width:100vw}.dialogBody,.modalHead,.modalFoot{padding:14px 16px}.fields{gap:13px}.detailTitle{font-size:19px}.dialogBody label>input,.dialogBody label>select,.dialogBody label>textarea{font-size:14px;padding:8px}.dialogBody .row{flex-wrap:wrap;gap:7px}
-#toast{max-width:94%;white-space:normal;bottom:80px}.entry strong{font-size:14px}}
-@media screen and (max-width:760px){
- .heading:has(.tabs){display:block}.heading:has(.tabs) .tools{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
- .heading .tabs{grid-column:1/-1}.filters .tabs{width:100%;flex-wrap:wrap}.filters .tabs:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(4,1fr)}.filters .tabs button{padding-inline:4px}
- .paper .entry .row{display:block}.paper .entry small{display:block;margin-top:3px}.paper .entry p{margin-top:5px}
- .dialogBody .plot{margin-bottom:10px}.entry .subject{font-size:14px}.stat .symbol{top:9px;right:8px}
-}
-.drGrid{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:18px}
-.drSide nav{display:block}.drHint{background:#f1f8f6;padding:15px;border-radius:10px;margin:28px 3px 0;color:#466b65;font-size:12px}
-.drHint b{display:block;font-size:13px;margin:5px 0}.drHint .link{font-size:12px}
-.drQueue{padding:18px 12px 12px}.drQueue>.row{margin:0 7px 12px}
-.slot{padding:15px 13px;display:block;width:100%;border-radius:9px;text-align:left;border:1px solid transparent}
-.slot .row{justify-content:start;gap:11px}.slot .row>span:first-child{font-weight:600;color:#517080}
-.slot .row strong{font-size:15px}.slot p{font-size:12px;margin-top:4px;color:var(--muted)}
-.slot:hover{background:#f6f9fa}.slot.active{background:#e9f7f3;color:var(--dark);border-color:#8ac5b8}
-.slot.active .row>span:first-child,.slot.active p{color:var(--teal)}
-.slot .green{margin-left:auto}.drContent{display:grid;gap:16px;min-width:0}
-.drMain{padding:22px 25px}.drAvatar{font-weight:600;background:#d6f1e9;border-radius:50%;color:#096756;display:grid;place-items:center;width:46px;height:46px;font-size:19px}
-.drTitle h2{font-size:20px}.drTitle h2 span{font-size:13px;color:#587180;font-weight:400;margin-left:7px}
-.drLine{margin-top:20px;display:grid;align-items:center;grid-template-columns:1.5fr 1fr .8fr auto;gap:8px;padding:15px 18px;background:#f2f7f8;border-radius:9px}.drLine h3{margin-top:3px}
-.drBlock{padding-top:16px}.drBlock+.drBlock{border-top:1px solid var(--line);margin-top:16px}
-.drBlock p{margin-top:4px}.drAttention{border-radius:9px;padding:13px 15px;background:#fff6e7;color:#94500d;margin-top:6px}
-.drAttention p,.drEvidence p{font-size:13px}.drEvidence{margin-top:5px}.drEvidence p{color:var(--muted)}
-.drAttention .btn{border-color:#efd0a8}.drDoc{display:flex;align-items:center;gap:16px;width:100%;border-bottom:1px solid #ecf0f2;text-align:left;padding:14px 0}
-.drDoc:last-child{border-bottom:0;padding-bottom:1px}.drDoc:hover{background:#f8fbfb}
-.drStamp{min-width:73px;align-self:flex-start;font-size:14px;font-weight:550;position:relative;padding-left:14px}
-.drStamp:before{content:'';position:absolute;background:#38a18d;height:7px;width:7px;border-radius:50%;top:8px;left:0}.drStamp small{margin-top:2px;display:block;font-weight:400}
-.drDocBody{flex:1;min-width:0}.drDocBody p{color:#526977;font-size:13px;margin-top:4px}.drDoc>.ico{color:#78909e;width:16px}
-.drSource{border:1px solid #d8e5eb;padding:16px 18px;border-radius:10px}.drSource p{margin-top:10px;font-size:15px;line-height:1.9}
-.drNums .stat:hover{box-shadow:none;border-color:var(--line)}.drTabs{display:flex;padding:2px 20px 16px}.drTabs .tabs{flex-wrap:wrap}
-.drCaseRow{padding:15px 21px;display:grid;grid-template-columns:1fr 1.6fr .85fr 1.7fr 68px;align-items:center;gap:10px;border-bottom:1px solid #ebf0f3;font-size:13px;width:100%;text-align:left}
-.drCaseRow .link{justify-self:end}.drTableHead{font-size:12px;background:#f4f8fa;color:var(--muted);padding-block:10px}
-.drTableHead span:last-child{justify-self:end}button.drCaseRow:hover{background:#f7fbfa}.drEnd{padding:17px 20px}
-.drTitle .tools{justify-content:flex-end}#copyText{line-height:1.9}
-@media screen and (max-width:1120px){.drGrid{grid-template-columns:214px minmax(0,1fr);gap:12px}.drMain{padding:16px}.drLine{grid-template-columns:1fr 1fr}.drLine .link{justify-self:start}.drQueue{padding-inline:8px}.slot{padding:12px 9px}}
-@media screen and (max-width:1040px){.drHint{display:none}.drCaseRow{grid-template-columns:1fr 1.4fr .85fr 1.5fr 55px;padding-inline:14px}}
-@media screen and (max-width:890px){.topbar .tools .btn{padding:6px 9px}.drTitle,.drAttention{flex-wrap:wrap;gap:7px}.drLine h3{font-size:14px}.drLine{padding:11px}.drMain{padding:14px}}
-@media screen and (max-width:760px){
- .topbar .tools .btn{font-size:12px;min-height:30px;padding:3px 7px;gap:3px}.topbar .tools .btn .ico{display:none}.topbar .tools{gap:3px}
- .drSide nav{display:grid;grid-template-columns:1fr 1fr;width:100%}.drGrid{display:block}
- .drQueue{padding:10px;margin:0 0 12px}.drQueue>.row{margin-bottom:7px}.drQueue h2{font-size:14px}
- .drSlots{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
- .slot{width:auto;min-width:max-content;padding:8px 12px;background:#f5f8fa}.slot p{display:none}
- .slot .row{gap:6px}.slot .row>span:first-child{font-size:11px}.slot .row strong{font-size:13px}.slot .ico{width:15px}
- .drMain{padding:14px}.drTitle{gap:10px}.drTitle .tools{width:100%;justify-content:start;gap:7px}
- .drTitle h2{font-size:18px}.drAvatar{width:37px;height:37px}.drLine{margin-top:13px}.drLine h3{font-size:13px}
- .drBlock,.drBlock+.drBlock{padding-top:11px}.drBlock+.drBlock{margin-top:12px}.drContent{gap:12px}
- .drDoc{gap:6px}.drStamp{padding-left:10px;font-size:13px;min-width:70px}.drStamp small{font-size:11px}.drDocBody .tools{gap:4px}
- .drTabs{padding:0 12px 12px}.drTabs .tabs{display:grid;width:100%;grid-template-columns:repeat(3,1fr)}.drTabs .tabs button{padding-inline:3px}
- .drCaseRow{grid-template-columns:1fr auto;padding:12px 14px;gap:5px}
- .drCaseRow>span:nth-child(2){grid-column:1;grid-row:2;color:var(--muted);font-size:12px}
- .drCaseRow>span:nth-child(3){grid-column:2;grid-row:1;justify-self:end}
- .drCaseRow>span:nth-child(4){grid-column:1;grid-row:3;color:var(--muted);font-size:12px}
- .drCaseRow>.link{grid-column:2;grid-row:2/4}.drTableHead{display:none}.drReview .tableTitle{gap:6px;flex-wrap:wrap}.drEnd{padding:12px 14px}
-}
-@media screen and (max-width:390px){.identity .ico,.drSide~.shell main .heading>.btn{display:none}.topbar .identity{font-size:13px}.topbar .area{gap:4px;padding-inline:10px}.topbar .tools{gap:2px}}
-
-.paper .box .hfReport{padding-top:6px;color:#305f60}
-.hfGrid{display:grid;grid-template-columns:minmax(310px, .88fr) minmax(0,1.6fr);gap:18px;align-items:start}
-.hfInbox{padding:15px}.hfStats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.hfStats button{padding:6px 2px 14px;text-align:center;border-bottom:3px solid transparent;color:var(--muted);font-size:13px}
-.hfStats button strong{display:block;font-size:24px;line-height:1.35;color:var(--ink)}
-.hfStats .picked,.hfStats .picked strong{color:var(--teal);font-weight:650}.hfStats .picked{border-bottom-color:var(--teal)}
-.hfHint{font-size:12px;color:var(--muted);padding:13px 8px}
-.hfList{display:grid;gap:9px}.hfItem{display:block;text-align:left;border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}
-.hfItem strong{display:block;margin:5px 0 9px}.hfItem:hover,.hfItem.highlight{background:#f0faf7;border-color:#86c3b6}
-.hfItem.highlight{background:#eaf7f3;color:#085f56;box-shadow:inset 3px 0 var(--teal)}
-.hfMain{padding:20px 24px;overflow-wrap:anywhere}.hfMain h2{font-size:20px;margin:12px 0 3px}
-.hfMain h3{font-size:16px}.hfMain>p.sm{margin:6px 0}
-.hfPeople{display:flex;align-items:center;gap:32px;margin:20px 0}.hfPeople strong{display:block;margin-top:3px;font-size:15px}
-.hfPeople .ico{color:#79939a}.hfMessage{padding:13px 16px;border-radius:9px;background:#f1f6f8}
-.hfMessage p{margin-top:4px;font-size:14px}.hfMessage small{display:block;margin-top:6px}.hfMessage.finished{background:var(--pale);color:var(--dark)}
-.hfDivider{border-top:1px solid var(--line)}.hfMain .record{margin-top:13px;padding-bottom:2px}
-.hfMain .row{flex-wrap:wrap;gap:7px}.hfButtons{margin-top:18px;justify-content:flex-end}.hfMain .drDoc{padding-block:10px}
-.hfMain .chip{white-space:normal}
-.hfMeta{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f4f8f9;border-radius:9px;padding:10px 12px;margin-top:14px}
-.hfMeta .link{flex:none}.hfMain .drDocBody p{font-size:13px}
-@media screen and (max-width:970px){.hfGrid{grid-template-columns:260px 1fr;gap:12px}.hfInbox{padding:10px}.hfMain{padding:15px}.hfPeople{gap:17px}.hfPeople strong{font-size:13px}.hfStats button{font-size:12px}.hfItem{padding:10px}.hfItem .row{flex-wrap:wrap;gap:2px}}
-@media screen and (max-width:760px){
- .drSide nav{grid-template-columns:repeat(3,1fr)}.hfGrid{display:block}.hfInbox{margin-bottom:12px;padding-block:8px}
- .hfList{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}.hfItem{min-width:213px;padding:9px 10px}
- .hfStats button{padding:6px 0 11px}.hfStats button strong{display:inline-block;margin-left:6px;font-size:17px}
- .hfHint{padding:7px 2px}.hfPeople{gap:14px;margin:13px 0}.hfMain h2{font-size:18px;margin-top:10px}
- .hfMessage{padding:10px 11px}.hfMain .btn{padding-inline:9px}.hfMeta{flex-wrap:wrap}
- .hfButtons{margin-top:13px}.hfItem strong{font-size:13px;margin:5px 0}
-}
-
+button,input,select{font:inherit;color:inherit}button,select,input[type=checkbox],input[type=range]{cursor:pointer;accent-color:var(--green)}button{background:none;border:0;padding:0;flex-shrink:0}a{color:var(--green)}button:hover{color:var(--green)}button:disabled{opacity:.5;cursor:default}input,select{background:white;border:1px solid #cedbd6;border-radius:7px;min-width:0}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:3px solid #42b69882;outline-offset:2px}
+svg{display:block;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:.01em;font-weight:670;line-height:1.32}h2{font-size:17px;font-weight:660}h3{font-size:15px;font-weight:650}small,.small{font-size:12px;color:var(--sub)}.sub{color:var(--sub);font-size:13px}.warn{color:var(--gold)}.danger{color:var(--red)}.teal{color:var(--green)}.row,.line,.btn,.link,.chip{display:flex;align-items:center;gap:9px}.line{justify-content:space-between}.chip{display:inline-flex;border-radius:5px;padding:3px 8px;font-size:12px;background:#edf1ef;color:var(--sub);white-space:nowrap;gap:5px}.chip.sun{background:#fbf2e5;color:#8f541e}.btn{justify-content:center;gap:7px;border-radius:8px;background:#fff;border:1px solid #d0dcd8;min-height:39px;padding:0 15px;font-weight:550;font-size:13px}.btn:hover{border-color:var(--green)}.btn.primary{background:var(--deep);border-color:var(--deep);color:white}.btn.primary:hover{background:#007561}.link{justify-content:center;color:var(--green);font-size:13px;gap:5px;font-weight:550}.link:hover{text-decoration:underline}.iconbtn{display:grid;place-items:center;color:var(--sub);height:34px;width:34px;border-radius:7px}.iconbtn:hover{background:var(--paper)}
+.wrap{max-width:1240px;width:93%;margin:auto}.top{background:white;border-bottom:1px solid var(--border)}.top .wrap{height:64px}.brand{font:700 21px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.7px}.division{margin-left:10px;border-left:1px solid var(--border);padding-left:19px;font-size:15px;font-weight:600}.hospital{font-size:13px;color:var(--sub)}.head{margin:28px 0 21px}.kicker{gap:8px;color:var(--green);font-size:13px;margin-bottom:6px;font-weight:550}.kicker i{height:3px;width:3px;border-radius:50%;background:#87a39e;margin:0 2px}.actions{gap:10px}.layout{display:grid;grid-template-columns:minmax(322px,30%) minmax(0,1fr);gap:20px;align-items:start}.card{background:white;border:1px solid var(--border);border-radius:16px;box-shadow:0 2px 4px #112c2503;min-width:0}.pad{padding:21px 23px}.cont{display:grid;gap:18px;min-width:0}
+aside hr{margin:19px 0;border:none;border-top:1px solid var(--border)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.num{display:flex;align-items:center;gap:4px;margin-top:6px;border:1px solid #d4dfdc;border-radius:8px;padding:5px 11px;background:#fff;color:var(--sub);font-size:13px;white-space:nowrap}.num:focus-within{box-shadow:0 0 0 3px #d6efe6;border-color:var(--green)}.num input{width:100%;border:0;outline:none;color:var(--ink);font-size:22px;font-weight:630;padding:0;line-height:1.55}.range{width:100%;display:block;margin:13px 0 1px;height:16px}.ends{font-size:11px;color:var(--quiet)}.opt{display:flex;gap:11px;align-items:center;cursor:pointer;position:relative;padding:12px;border:1px solid var(--border);border-radius:10px;transition:background .15s}.opt:has(input:checked){border-color:#83c1af;background:#f0faf6}.opt:hover{border-color:#72aa9d}.opt.off{opacity:.59;cursor:default}.opt input{height:17px;width:17px;margin:0;flex-shrink:0}.opt span{display:block}.opt .detail{flex:1;min-width:0}.opt b{font-size:14px;font-weight:600}.opt small{display:block;margin-top:3px}.opt strong{font-size:16px;white-space:nowrap;font-weight:620}.opt strong i{font-size:12px;font-weight:450;font-style:normal;margin-left:2px}.choices{display:grid;gap:9px;margin:14px 0}.used{font-size:13px;color:var(--sub)}.used b{font-size:15px;color:var(--ink);margin-right:2px}.ctx{margin-top:14px;display:block}.ctx select{display:block;width:100%;padding:9px 11px;font-size:14px}.ctxnote{margin-top:9px;font-size:12px;color:var(--sub);min-height:1.55em}.ctxselect{min-width:0}
+.hero{border-radius:16px;overflow:hidden;background:linear-gradient(115deg,#0b413c 3%,#09554b 57%,#13665a);position:relative;color:white;padding:23px 27px 19px}.hero>*{position:relative}.hero .waves{position:absolute;right:-14px;top:0;width:54%;height:100%;pointer-events:none}.eyebrow{font-size:12px;display:flex;align-items:center;gap:9px;color:#c2e7dd}.eyebrow b{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;font-size:12px;background:#ffffff19;color:#a8f3d6;font-weight:550;border-radius:6px}.eyebrow b.alert{background:#fdd49f20;color:#ffe3b6}.hero h2{font-size:24px;margin:11px 0 5px;letter-spacing:.01em;line-height:1.35}.hero p{font-size:13px;color:#d4e9e5}.hero .headline{align-items:center;gap:24px}.hero .result{white-space:nowrap;text-align:right;flex-shrink:0}.result strong{display:inline-block;font:560 48px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-1.5px;margin-right:6px}.result span{font-size:13px;color:#d4ece5;display:block}.reason{display:flex;align-items:flex-start;gap:9px;border-top:1px solid #ffffff30;padding-top:14px;margin-top:18px;font-size:13px;color:#e2f3ee;line-height:1.65}.reason svg{margin-top:2px;color:#b4f3d9}.reason button{color:#b1f7db;flex-shrink:0;font-size:13px;margin-left:auto}.reason button:hover{text-decoration:underline}
+.chart{padding:20px 23px 15px}.legend{display:flex;align-items:center;color:var(--sub);font-size:12px;gap:15px}.legend span{display:flex;gap:6px;align-items:center}.swatch{height:8px;width:14px;border-radius:3px;background:#c7d6d3}.swatch.green{background:#15957b}.mark{width:0;height:14px;border-left:2px dashed #b87832}.compare{margin:16px -7px 0}.compare .tr{display:grid;grid-template-columns:minmax(125px,1.3fr) 74px minmax(100px,2fr) 73px 60px;align-items:center;gap:12px;text-align:right;width:100%;padding:0 11px;font-size:13px;border:1px solid transparent}.tr>span:first-child{text-align:left;display:flex;align-items:center;gap:7px}.tr.labels{color:var(--quiet);font-size:12px;min-height:28px;margin-bottom:2px}.tr.labels span:nth-child(3){text-align:left}.tr.pl{height:43px;position:relative;border-radius:8px}.tr.pl:hover{background:var(--paper);color:inherit}.tr.pl[aria-pressed=true]{background:#eaf7f1;color:#046353;font-weight:600}.tr .bar{height:10px;background:#edf2f0;border-radius:3px;position:relative}.bar>i{display:block;height:100%;background:#c5d4d1;border-radius:3px}.bar em{position:absolute;top:-7px;height:24px;border-left:1.5px dashed #b67838}.tr .bar .max{background:#19977d}.tr .bar .manual{background:#457c85}.tr .gain{color:var(--green);font-weight:550}.tr .tag{display:inline-flex;border-radius:4px;font-size:11px;font-weight:500;color:#076a54;background:#d6efe5;padding:1px 5px;white-space:nowrap}.tr .tag.over{color:var(--gold);background:#fff2df}.tr .volume{font-weight:620;font-size:15px}.tr .label{min-width:0;line-height:1.35}.chartfooter{font-size:12px;color:var(--sub);padding-top:13px;margin-top:9px;border-top:1px solid var(--border);display:flex;align-items:center;gap:12px;justify-content:space-between}.chartfooter .link{font-size:12px}.fine{font-size:12px;color:var(--sub);margin:16px 0 30px;line-height:1.8}
+.audit{margin-top:20px;padding:21px 23px}.audit .line{align-items:start}.auditcols{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);gap:27px;margin-top:18px}.tablewrap{overflow:auto}table{font-size:13px;border-collapse:collapse;width:100%;text-align:right}th,td{padding:10px 9px;border-bottom:1px solid var(--border);white-space:nowrap}th{background:#f4f7f6;color:var(--sub);font-size:12px;font-weight:500}td:first-child,th:first-child{text-align:left}.limit{color:var(--gold);font-weight:650;background:#fcf6ed}.proof{padding-left:23px;border-left:1px solid var(--border);font-size:13px}.proof li{margin-top:8px}.proof ul, .brief ul{margin:0;padding-left:18px}.proof li::marker{color:var(--green)}.expl{margin-top:10px;line-height:1.7}details summary{cursor:pointer;font-size:13px;color:var(--green);font-weight:550;margin-top:14px}
+dialog{padding:0;max-width:min(95%,800px);width:780px;border:0;border-radius:17px;color:var(--ink);box-shadow:0 26px 120px #09332f40;max-height:92dvh}dialog::backdrop{background:#0c2c2a65;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.dialoghead,.dialogfoot{padding:15px 23px;border-bottom:1px solid var(--border);background:white;position:sticky;z-index:2;top:0}.dialogfoot{padding:16px 23px;border-top:1px solid var(--border);border-bottom:0;bottom:0;display:flex;gap:10px;justify-content:flex-end}.dialogbody{padding:20px 23px}.dialogbody h3{margin:19px 0 7px}.dialogbody h3:first-child{margin-top:0}.dialogbody p{font-size:13px;line-height:1.8}.dialogbody .fields{margin:0 0 20px}.dialogbody input[type=number]{width:76px;padding:7px 8px;text-align:right;font-size:14px}.editrow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;align-items:center;border-bottom:1px solid var(--border);padding:10px 0}.editrow label{display:flex;flex-direction:column;gap:5px;color:var(--sub);font-size:12px}.editrow label input{color:var(--ink)}.editrow small{display:block}.editrow.base{grid-template-columns:1fr 1fr 2fr}.editrow.base small{font-size:12px}.editrow b{font-size:13px;font-weight:600}.box{padding:13px 16px;background:var(--pale);color:var(--deep);border-radius:9px;font-size:13px}.brief h2{font-size:21px;margin-bottom:6px}.brief li{font-size:13px;margin:5px 0}.brief .box{margin-top:12px}.brief table{margin-top:8px}.brief .line{align-items:start}.brief .small{font-size:12px}.brief hr{border:0;border-top:1px solid var(--border);margin:17px 0}.printonly{display:none}.message{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:9px;background:#153e36;color:white;z-index:5;box-shadow:0 6px 20px #0002;max-width:90vw}.message:empty{display:none}.dialogbody .compare{margin-top:3px}
+@media(min-width:1350px){.pad{padding:24px 25px}.opt{padding:13px 14px}.tr.pl{height:47px}.hero{padding:26px 29px 20px}.chart{padding:23px 26px 19px}.chartfooter{margin-top:12px;padding-top:15px}}
+@media(max-width:1100px){.wrap{width:95%}.layout{gap:15px;grid-template-columns:306px minmax(0,1fr)}.pad,.chart,.audit{padding:18px}.hero{padding:19px}.hero .headline{gap:10px}.hero h2{font-size:21px}.opt{padding:10px 9px;gap:8px}.compare .tr{gap:7px;grid-template-columns:138px 54px minmax(70px,1fr) 54px 46px}.legend{gap:9px}.auditcols{gap:17px}.proof{padding-left:16px}.actions{gap:7px}.result strong{font-size:41px}}
+@media(max-width:900px){.layout{display:flex;flex-direction:column;align-items:stretch}.cont{display:contents}.hero{order:-1}aside.card{display:grid;grid-template-columns:1fr 1.25fr;gap:14px 24px;align-content:start}.config{grid-area:1/1}.investment{grid-area:1/2/3/3}.context{grid-area:2/1}aside hr{display:none}.context{border-top:1px solid var(--border);padding-top:15px}.auditcols{grid-template-columns:1fr}.proof{padding:0;border:none}.head{margin:20px 0 16px}.chart{padding:20px}.wrap{width:94%}.tr.pl{height:44px}.num input{font-size:20px}}
+@media(max-width:660px){.top .wrap{height:54px}.brand{font-size:19px}.brand svg{width:29px}.division,.hospital span,.wide{display:none}.head{align-items:flex-end;gap:4px;margin:19px 0 14px}.actions .btn{min-height:33px;padding:0 10px;font-size:12px}.actions .btn svg{height:15px;width:15px}.actions .btn{gap:4px}.kicker{font-size:12px;margin-bottom:4px}h1{font-size:20px}h2{font-size:16px}.layout{gap:13px}.hero{padding:17px 16px 14px}.hero h2{font-size:19px;margin:10px 0 4px}.hero .headline{gap:8px}.hero p{font-size:12px}.hero .result span{font-size:11px}.hero .result strong{font-size:33px;margin-right:2px}.hero .result{font-size:12px}.hero .waves{width:65%;opacity:.6}.reason{font-size:12px;margin-top:13px;padding-top:11px;gap:6px;flex-wrap:wrap}.reason span{flex:1;min-width:77%}.reason button{font-size:12px}.eyebrow{font-size:11px;gap:8px}.eyebrow b{font-size:11px}.card,.hero{border-radius:13px}.wrap{width:calc(100% - 28px)}aside.card{display:block}.pad,.audit,.chart{padding:16px}aside hr{display:block;margin:14px 0}.context{border:none;padding:0}.fields{margin-top:10px;gap:10px}.num{padding:3px 9px;margin-top:3px}.num input{font-size:19px}.range{margin-top:8px}.ends{font-size:10px}.choices{gap:7px;margin:10px 0}.opt{padding:9px 11px;gap:10px}.opt small{margin-top:1px}.opt b{font-size:13px}.opt strong{font-size:15px}.ctx{margin-top:9px}.ctxnote{margin-top:6px}.compare .tr{gap:5px;grid-template-columns:106px 38px minmax(27px,1fr) 39px 35px;padding:0 6px;font-size:12px}.tr.labels{font-size:11px}.tr>span:first-child{gap:3px}.tr .volume{font-size:13px}.tr .tag{padding:1px 3px;font-size:10px}.tr .bar{height:8px}.compare{margin-top:9px}.chart>.line{display:block}.legend{margin-top:7px;font-size:11px;gap:13px}.chartfooter{flex-wrap:wrap;gap:7px;font-size:12px}.audit{margin-top:13px}.auditcols{margin-top:12px}.audit .line{flex-wrap:wrap}.audit td,.audit th{padding:9px 5px;font-size:11px}.dialoghead,.dialogfoot,.dialogbody{padding:13px 14px}.dialogfoot .btn{padding:0 10px}.editrow{grid-template-columns:repeat(3,minmax(0,1fr))}.editrow.base{grid-template-columns:1fr 1fr}.editrow>div{grid-column:1/-1}.editrow small{margin-top:3px}.dialogbody input[type=number]{width:100%;font-size:16px}.editrow label{font-size:11px}.brief h2{font-size:18px}.brief td,.brief th{font-size:11px;padding:7px 4px}.fine{font-size:11px}.dialogbody .tr.pl{height:49px}}
+@media(max-width:400px){.actions .btn{padding:0 8px}.actions .btn svg{display:none}.actions{gap:5px}.hero .headline{align-items:start}.hero .result{margin-top:6px}.hero h2{font-size:18px}.hero p{max-width:205px}.chartfooter{display:block}.chartfooter .link{margin-top:8px}.tr .label{flex-wrap:wrap;row-gap:1px}.compare .tr{grid-template-columns:96px 34px minmax(22px,1fr) 39px 34px}.audit th,.audit td{padding:8px 3px}.head h1{font-size:19px}}
+.pivot{display:flex;align-items:center;gap:15px;padding:19px 23px;min-height:98px}.pivot .scope{width:41px;height:41px;border-radius:13px;background:#e8f5ef;color:var(--green);display:grid;place-items:center;flex-shrink:0}.pivot p{margin-top:4px;font-size:13px;color:var(--sub)}.pivot .link{margin-left:auto}.pivot h3{line-height:1.5}.pivot b{color:var(--green)}
+@media(max-width:1100px){.pivot{padding:15px 18px;gap:12px}.pivot p{font-size:12px}.pivot .scope{display:none}.tr .label{flex-wrap:wrap;row-gap:2px}}
+@media(max-width:660px){.pivot{display:block;padding:16px}.pivot .link{margin:9px 0 0}.hero .result{align-self:center}.reason{align-items:start}.tr.pl{min-height:46px;height:auto}.eyebrow{flex-wrap:wrap}.hero h2{font-size:18px}.opt b{font-size:13px}}
+.stressrow{display:grid;grid-template-columns:1.6fr .82fr 1.25fr .8fr 18px;gap:10px;align-items:center;width:100%;padding:12px 8px;border-bottom:1px solid var(--border);text-align:left;font-size:13px}.stressrow[aria-pressed=true]{background:var(--pale)}.stressrow.labels{margin-top:10px;font-size:12px;color:var(--sub)}.stressrow small{display:block;font-size:11px}.stressrow:hover:not(.labels){background:#f0f9f6}
+@media(max-width:660px){.stressrow{grid-template-columns:1.3fr .85fr 1.12fr .83fr;gap:5px;padding:10px 3px;font-size:12px}.stressrow svg{display:none}.stressrow.labels{font-size:11px}}
 @media print{
-@page{margin:16mm 15mm;size:A4}
-body,main.area,.shell,.paper{background:white!important;padding:0;margin:0;border:0;box-shadow:none;max-width:none;display:block}
-.sidebar,.topbar,.heading,#toast,.modalHead,.modalFoot,dialog,.screen{display:none!important}
-.paper h2{font-size:19px}.paper .subject{font-size:12px}.paper h3{color:#07594f;break-after:avoid;margin:10px 0 2px;font-size:14px}.paper .strap,.paper .sub{margin-block:4px;padding-bottom:4px}
-.paper .sub{margin-bottom:6px}.entry{padding:5px 0}.entry,.entry p,.paper small,.paper .box,.paper p{font-size:11px;line-height:1.5}.paper .box{padding:5px 0}.entry p{margin-top:3px}
+  @page{size:A4;margin:14mm}
+  body,body:has(dialog[open]){background:#fff;overflow:visible;color:#152b26}
+  body>*:not(.printonly),dialog[open]{display:none!important}dialog::backdrop{background:none}
+  .printonly{display:block}.brief h2{font-size:21px}.brief h3{margin:12px 0 4px;font-size:14px}.brief p,.brief li,.brief td,.brief th{font-size:12px;line-height:1.5}.brief th,.brief td{padding:5px}.brief .box{border:1px solid #9ab2a9;padding:8px 10px}.brief table{break-inside:avoid}.tablewrap{overflow:visible}
 }
 </style>
 </head>
 <body>
-<aside class="sidebar" id="sidebar"></aside>
-<div class="shell"><header class="topbar" id="top"></header><main class="area" id="main"></main></div>
-<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
-<div id="toast" role="status" hidden></div>
-<script>
+<header class="top"><div class="wrap line">
+  <div class="row"><div class="brand row"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#086455"/><path d="M15 7h6v8h8v6h-8v8h-6v-8H7v-6h8Z" fill="#9ce8c9"/><path d="M7 19h6l3.6-6 3.2 10 3-5H29" stroke="#fff" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/></svg>MedFlow</div><span class="division">专科建设</span></div>
+  <div class="hospital row"><span>澄湾市人民医院</span><b class="chip sun">虚构数据</b><button class="iconbtn" data-do="reset" aria-label="恢复初始数据" title="恢复初始数据" data-icon="reset"></button></div>
+</div></header>
+<main class="wrap">
+  <div class="head line">
+    <div><div class="kicker row">2027 年度<i></i>手外科<span class="wide"> · 显微修复</span></div><h1>专科建设方案比选</h1></div>
+    <div class="row actions"><button class="btn" data-do="edit" data-icon="sliders">测算依据</button><button class="btn primary" data-do="report" data-icon="file"><span><span class="wide">查看</span>决策单</span></button></div>
+  </div>
+  <div class="layout">
+    <aside class="card pad">
+      <section class="config"><div class="line"><h2>投入条件</h2><button class="link" data-do="best" data-icon="spark">采用优选组合</button></div>
+        <div class="fields"><label class="sub">预算上限<span class="num"><input id="budget" inputmode="numeric" type="number" min="0" max="9999" step="1" required>万元</span></label>
+        <label class="sub">年度能力目标<span class="num"><input id="goal" inputmode="numeric" type="number" min="1" max="9999" step="1" required>例</span></label></div>
+        <input class="range" aria-label="调整预算上限（万元）" type="range" id="slider" min="0" max="150" step="1">
+        <div class="line ends"><span>0 万</span><span id="scale"></span></div>
+      </section>
+      <hr>
+      <section class="investment"><div class="line"><h3>备选投入</h3><button class="link" data-do="clear">清空选择</button></div><div id="choices" class="choices"></div><div class="line used" id="used"></div></section>
+      <hr>
+      <section class="context"><div class="line"><h3>条件变化</h3><small id="mode"></small></div><label class="ctx"><select id="scenario" aria-label="条件变化"></select></label><p class="ctxnote" id="scenarioText"></p></section>
+    </aside>
+    <div class="cont">
+      <section class="hero" aria-label="当前方案研判"><svg class="waves" id="waves" viewBox="0 0 480 240" preserveAspectRatio="none" aria-hidden="true"></svg><div id="headline" aria-live="polite"></div></section>
+      <section class="card chart"><div class="line"><h2>各方案年度容量</h2><div class="legend"><span><i class="swatch"></i>对照方案</span><span><i class="swatch green"></i>预算内优选</span><span id="target"></span></div></div><div class="compare" id="compare"></div><div class="chartfooter"><span id="frontier"></span><button data-do="all" class="link" id="showall"></button></div></section>
+      <section class="card pivot" id="pivot"></section>
+    </div>
+  </div>
+  <section id="audit" class="card audit"></section>
+  <footer class="fine">澄湾市人民医院为虚构机构。按可用资源测算的容量上限，实际接诊受需求、急诊波动、人员资质和质量安全条件约束。院内目标仅用于方案比选。</footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div role="status" class="message" id="message"></div>
+<article class="printonly brief" id="printed"></article>
+<script id="model">
+
+
 'use strict';
-
-const $=s=>document.querySelector(s);
-const main=$('#main'), modal=$('#dialog');
-const esc=x=>String(x??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const paths={
- grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
- book:'M7 5H5a2 2 0 00-2 2v13a1 1 0 001 1h16a1 1 0 001-1V7a2 2 0 00-2-2h-2M8 3h8v4H8zM8 12h8M8 16h6',
- inbox:'M3 5h18v14H3zM3 6l9 7 9-7',
- chart:'M3 3v18h18M7 16l5-6 4 3 5-8',
- doc:'M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6M9 17h4',
- hospital:'M3 21h18M5 21V3h14v18M9 21v-6h6v6M9 9h6m-3-3v6',
- user:'M14 8a4 4 0 11-8 0 4 4 0 018 0M3 20v-1a6 5 0 016-5h2a6 5 0 016 5v1M17 5a4 4 0 010 7m1 3q4 1 4 5',
- check:'M21 12a9 9 0 11-18 0 9 9 0 1118 0M8 12l3 3 5-6',
- clock:'M21 12a9 9 0 11-18 0 9 9 0 1118 0M12 7v5l3 2',
- settings:'M4 6h5m4 0h7M4 12h11m4 0h1M4 18h2m4 0h10M13 6a2 2 0 11-4 0 2 2 0 014 0M19 12a2 2 0 11-4 0 2 2 0 014 0M10 18a2 2 0 11-4 0 2 2 0 014 0',
- plus:'M12 4v16M4 12h16',right:'M9 6l6 6-6 6',close:'M6 6l12 12M18 6L6 18',
- bell:'M5 10a7 7 0 1114 0c0 6 2 6 2 7H3c0-1 2-1 2-7M10 20a2 2 0 004 0',
- calendar:'M3 6h18v15H3zM7 3v5m10-5v5M3 11h18M8 15h3',
- search:'M17 10a7 7 0 11-14 0 7 7 0 1114 0M15 15l6 6',
- download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
- print:'M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM17 11h1'
-};
-const icon=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${paths[n]}"/></svg>`;
-const btn=(a,title,style='',ic='')=>`<button type="button" data-act="${a}" class="${style.includes('link')?'':'btn '}${style}">${ic?icon(ic):''}${title}</button>`;
-const link=(a,title,right=true)=>btn(a,title+(right?icon('right'):''),'link');
-const ib=(a,title,ic,c='')=>`<button type="button" data-act="${a}" class="iconBtn ${c}" title="${title}" aria-label="${title}">${icon(ic)}</button>`;
-const states={open:'执行中',blocked:'待协调',review:'待复核',done:'已验收'};
-const pages={home:'院务总览',list:'督办台账',team:'科室反馈',metrics:'指标监测',report:'成效简报',doctor:'复诊准备',cases:'专科复盘',handoff:'随访交班'};
-const departments={'门诊部':'王蕾','放射科':'郭宁','财务科':'林思敏','医技部':'周林','药学部':'邓欣','护理部':'黄莉','检验科':'刘晓宇','后勤保障部':'李源','信息科':'孙昊','患者服务中心':'周颖','康复科':'陈佳','病案室':'梁文'};
-const pad=x=>String(x).padStart(2,'0');
-const iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
-const shift=(s,i)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+i);return iso(d)};
-const today=()=>iso(new Date());
-const monday=d=>shift(d,-((new Date(d+'T12:00:00').getDay()+6)%7));
-const md=d=>d.slice(5).replace('-','/');
-const pretty=d=>d.replace(/(\d+)-0?(\d+)-0?(\d+)/,'$1 年 $2 月 $3 日');
-const span=s=>md(s)+' – '+md(shift(s,6));
-const newest=t=>t.readings.at(-1);
-const prior=t=>t.readings.slice().reverse().find(v=>v.full&&shift(v.week,6)<t.executed);
-const percent=r=>100*r.n/r.d;
-const pct=r=>!r||!r.full?'不完整':percent(r).toFixed(1)+'%';
-const threshold=t=>`≤ ${t.goal}%`;
-const isLate=t=>['open','blocked'].includes(t.state)&&t.due<today();
-const badge=t=>`<span class="chip ${t.state}">${states[t.state]}</span>`;
-const idLabel=t=>'MF-'+String(t.id).padStart(3,'0');
-const contact=t=>t.dept+' · '+departments[t.dept];
-const themes={
- ped:['儿科候诊','候诊超过 30 分钟占比','叫号系统','工作日 08–11 时签到的儿科普通门诊，按签到至接诊时长计算，排除急诊与重复签到。'],
- mr:['磁共振预约','等候超过 5 天占比','影像预约系统','按普通门诊预约申请至可用检查时段计算，排除主动延期。'],
- pay:['门诊缴费','排队超过 10 分钟占比','收费排队系统','人工收费窗口取号至开始办理，按有效排队号计，剔除弃号。'],
- lab:['门诊采血','等候超过 15 分钟占比','采血叫号系统','有效取号至采血开始，按有效采血号计。'],
- us:['超声预约','等候超过 3 天占比','超声预约平台','首次提交至预约检查超过 72 小时的普通门诊申请，排除急诊、主动改期，需包含上下午。'],
- drug:['药房取药','取药超过 15 分钟占比','药房发药系统','缴费至发药间隔，剔除撤销处方，按处方号去重。'],
- service:['出院结算','办理超过 30 分钟占比','住院结算系统','窗口取号至结算完成的出院人次。'],
- report:['检验报告','出具超过 60 分钟占比','检验信息系统','按普通门诊血常规样本签收至审核发出计算。'],
- rehabil:['康复治疗','预约超过 3 天占比','康复预约系统','申请后 72 小时内未排入治疗的普通预约，排除主动延期。'],
- records:['病历复印','办理超过 1 天占比','病案服务系统','按材料齐全至可领取的工作日计算。'],
- call:['热线回电','回电超过 24 小时占比','服务中心登记簿','按需回电的有效留言计，首次回复时长超过 24 小时。'],
- kiosk:['自助设备','故障超过 2 小时占比','运维工单系统','门诊服务时段的设备报修单，按派单至恢复时间计算。']
-};
-function sample(){
- const now=today(),week=shift(monday(now),-7),date=n=>shift(now,n);
- const rows=[
- // 指标、事项、牵头、协作、状态、反馈期限、目标、工时上限、八周数据、最新周加班、措施、反馈
- ['ped','儿科早高峰候诊分流','门诊部','儿科','review',-8,15,50,[[126,500],[144,600],[135,540],[144,600],[126,600],[138,600],[132,660],[98,700]],45,'将第三诊室支援时段由 9 时提前至 8 时，总工时保持不变。','第三诊室 8 时开诊，支援人员由门诊部统一调配。'],
- ['mr','周末增开磁共振检查时段','放射科','护理部','blocked',-1,12,60,[24,23,21,22,20,17,19,18],55,'周六上午加开一个检查单元，优先消化工作日积压。','周六缺 1 名支援护士，需护理部安排半天轮值。'],
- ['pay','门诊高峰增设收费窗口','财务科','信息科','blocked',1,8,45,[19,17,16,15,13,15,13,11],40,'早高峰开放 6 号窗口，分流人工缴费人群。','6 号窗口缺医保读卡器，需信息科调拨 1 台。'],
- ['lab','采血窗口早班调整','护理部','检验科','review',-7,10,60,[18,17,15,16,15,13,12,9],85,'将早班交接提前 15 分钟。','采血窗口已按新班表开放，本周有两次延时交接。'],
- ['us','超声预约午后扩容','医技部','超声科','review',-7,12,30,[18,17,19,16,14,16,15,10],25,'午后增加两个预约时段，核对全周预约数据。','新增时段已开放，下午的预约批次未同步。'],
- ['service','出院结算预审前移','财务科','住院部','open',-2,8,45,[17,19,16,18,14,12,11,10],40,'出院前一天下午核对结算材料，登记缺项。','首批两个病区已完成预审流程梳理。'],
- ['report','检验标本分批送检','检验科','门诊部','open',2,5,30,[12,10,8,10,9,7,9,7],25,'按半小时一次调整上午标本转运。','正在核对上午各批次签收时间。'],
- ['rehabil','康复治疗取消号源回补','康复科','信息科','open',4,12,30,[25,23,24,22,17,18,16,15],25,'将取消预约释放的号源按候补顺序回补。','已梳理首批候补名单。'],
- ['drug','门诊药房午间错峰交班','药学部','门诊药房','done',-9,5,35,[[100,1200],[96,1200],[90,1200],[77,1100],[60,1000],[45,1000],[40,1000],[42,1000]],30,'错开午间交接，保持取药窗口连续开放。','两组人员交接相隔 15 分钟。'],
- ['records','病历复印线上预审','病案室','信息科','done',-11,6,30,[15,14,11,12,10,8,7,5],25,'线上预核材料，统一告知缺项。','每日开窗前完成前一日材料预核。'],
- ['call','服务中心回电交接','患者服务中心','门诊部','done',-9,5,25,[12,9,11,10,8,7,6,3],20,'将未回电清单纳入每日交班。','日班与晚班逐项交接。'],
- ['kiosk','门诊自助机故障响应','信息科','后勤保障部','done',-10,8,40,[21,19,17,18,14,15,10,6],35,'将高频故障所需备件前置到门诊服务台。','服务台已配齐常用备件，维修组轮班。']
- ];
- return rows.map(([key,title,dept,partner,state,offset,goal,cap,series,ot,plan,note],i)=>{
-   const readings=series.map((x,j)=>{
-     const [n,d]=Array.isArray(x)?x:[x*(key==='us'?3:1+(i+j)%4),100*(key==='us'?3:1+(i+j)%4)];
-     return {n,d,week:shift(week,(j-7)*7),ot:j===7?ot:j===0?cap:cap-5*(j%3),full:key!=='us'||j!==7,source:themes[key][2]};
-   });
-   const created=shift(week,-16),due=['done','review'].includes(state)?shift(week,i%3):date(offset),executed=['done','review'].includes(state)?week:'';
-   const logs=[{date:created,name:'院长办公室 · 交办',text:plan}];
-   logs.push({date:executed||date(-3),name:dept+' · '+(executed?'已执行':state==='blocked'?'申请协调':'进度反馈'),text:note});
-   if(state==='done')logs.push({date:shift(week,7),name:'院长办公室 · 验收',text:'复测数据已核对，按现行方案继续执行。'});
-   return {id:126-i,key,title,dept,partner,state,goal,cap,plan,note,due,created,executed,readings,logs};
- });
+// 每个选项只改变一项资源。月度容量取各资源与当月需求的最小值。
+const resources=[
+  {name:'显微团队',short:'团队',option:'增配显微团队',unit:'小时',owner:'手外科',source:'具备资质且能成组出勤的时段，扣除值班和其他手术'},
+  {name:'手术室',short:'时段',option:'增加手术时段',unit:'小时',owner:'手术麻醉科',source:'扣除急诊预留后，含麻醉与护理支持的台时'},
+  {name:'显微镜',short:'设备',option:'增购手术显微镜',unit:'小时',owner:'设备科',source:'扣除共享占用、周转与检修后的可用机时'},
+  {name:'术后床位',short:'床位',option:'增加开放床位',unit:'床日',owner:'护理部',source:'具备护理条件且可供该术式使用的净床日'}
+];
+const scenarios=[
+  ['base','按原计划落实','按约定月份起计，新增资源不折算到此前月份。'],
+  ['delay','团队晚到岗 3 个月','只推迟团队投入，年度支出不变。'],
+  ['or','新增手术时段未获批','保留现有台时，取消增开时段的选项。'],
+  ['share','显微镜每月被借用 40 小时','仅扣减现有设备的可用机时，最低为零。'],
+  ['low','每月需求减少 20%','每月可承接需求下调两成，向下取整。']
+];
+function defaults(){
+  return {budget:80,goal:300,demand:30,scenario:'base',mask:null,
+    items:[
+      {base:80,each:4,add:32,month:4,cost:36},
+      {base:88,each:4,add:24,month:2,cost:18},
+      {base:112,each:4,add:48,month:3,cost:60},
+      {base:180,each:6,add:36,month:2,cost:12}
+    ]};
 }
-const storageKey='medflow.outpatient.2.0';
-let persistent=true;
-function loadTasks(){
- try{const s=localStorage.getItem(storageKey);if(s){const data=JSON.parse(s);if(Array.isArray(data)&&data.length>=12&&data.every(t=>Object.hasOwn(themes,t.key)&&Array.isArray(t.readings)&&Array.isArray(t.logs)))return data}}catch{persistent=false}
- return sample();
+const selected=(mask,i)=>Boolean(mask&(1<<i));
+const indices=mask=>resources.map((_,i)=>i).filter(i=>selected(mask,i));
+const planName=mask=>mask===0?'维持现状':indices(mask).map(i=>resources[i].short).join(' + ');
+function effective(s){
+  return {
+    demand:s.scenario==='low'?Math.floor(s.demand*4/5):s.demand,
+    allowed:s.scenario==='or'?13:15,
+    items:s.items.map((r,i)=>({...r,
+      month:r.month+(i===0&&s.scenario==='delay'?3:0),
+      base:Math.max(0,r.base-(i===2&&s.scenario==='share'?40:0))}))
+  };
 }
-let tasks=loadTasks();
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(tasks));persistent=true}catch{persistent=false}}
-save();
-function assess(t){
- const r=newest(t),reasons=[];
- if(!t.executed)return {ok:false,reason:'尚未确认执行日期'};
- if(!r||r.week<t.executed)return {ok:false,reason:'缺执行后完整周数据'};
- if(!r.full)reasons.push('数据不完整');
- if(r.full&&percent(r)>t.goal)reasons.push('超时占比未达标');
- if(r.ot>t.cap)reasons.push(`加班超限 ${r.ot-t.cap} 分钟`);
- return {ok:!reasons.length,reason:reasons.join('、')||'复测符合验收条件'};
-}
-function statusText(t){
- if(t.state==='review')return assess(t).reason;
- if(t.state==='done')return '已复核';
- if(t.state==='blocked')return t.note;
- return t.note||'待科室反馈';
-}
-const ofState=s=>tasks.filter(t=>t.state===s);
-function subset(s){
- if(s==='all')return tasks;
- if(s==='active')return tasks.filter(t=>t.state!=='done');
- if(s==='late')return tasks.filter(isLate);
- if(s==='feedback')return ofState('open');
- return ofState(s);
-}
-const byDate=(a,b)=>a.due.localeCompare(b.due);
-const byPriority=(a,b)=>(+isLate(b)- +isLate(a))||(['blocked','review','open','done'].indexOf(a.state)-['blocked','review','open','done'].indexOf(b.state))||byDate(a,b);
-const task=id=>tasks.find(t=>t.id===+id);
-let page='home',filter='all',query='',dept='',queueTab='blocked',trendId=tasks.find(t=>t.readings.length)?.id;
-// 专科工作区只读入虚构的结构化文书，沿用同一份记录做复诊与复盘。
-const clinicKey='medflow.hand.1';
-const clinicPages=['doctor','cases','handoff'];
-const atClinic=()=>clinicPages.includes(page);
-const initialClinic=()=>({asOf:today(),read:[],linked:false,actions:[],window:14});
-function readClinic(){
- try{
-  const state=JSON.parse(localStorage.getItem(clinicKey));
-  if(state&&Array.isArray(state.read)&&Array.isArray(state.actions)&&[7,14,30].includes(state.window))return state;
- }catch{persistent=false}
- return initialClinic();
-}
-let clinic=readClinic(),patientId='A03',caseFilter='all';
-function saveClinic(){
- try{localStorage.setItem(clinicKey,JSON.stringify(clinic))}catch{persistent=false}
-}
-saveClinic();
-const people=[
- // 编号、时段、姓名、性别、年龄、部位、距手术日天数、上次复诊、病历摘录、评估记录
- ['A03','08:10','林某','男',36,'右手示指',131,81,'患者自述右手示指屈曲受限，精细捏持时不便。',[]],
- ['A05','08:25','何某','女',44,'左手环指',126,92,'患者自述左手环指活动较前灵活，仍有指端麻木。',[[79,11],[99,14]]],
- ['A04','08:40','周某','男',51,'左手中指',140,87,'患者自述左手中指晨起僵硬，活动后缓解。',[[110,18]]],
- ['A06','09:00','卢某','女',32,'右手中指',89,63,'患者自述右手抓握时中指活动受限。',[[82,13]]],
- ['A01','09:20','苏某','男',43,'左手示指及中指',136,78,'患者自述左手示指、中指屈伸不便，已开始使用左手拿取轻物。',[[90,16]]],
- ['A07','09:35','邱某','男',27,'右手环指',38,20,'患者自述右手环指指端感觉减退。',[]],
- ['A08','','余某','男',49,'左手环指',102,74,'自述使用左手取物较前方便。',[]],
- ['A09','','曾某','女',35,'右手小指',90,62,'上次门诊登记了资料回传渠道咨询。',[]],
- ['A02','','冯某','女',47,'右手示指',130,null,'',[]]
-].map(([id,time,name,sex,age,site,days,visit,history,records])=>({id,time,name,sex,age,site,days,visit,history,records}));
-const slots=people.filter(p=>p.time);
-const person=id=>people.find(p=>p.id===id);
-const dateAt=(p,n)=>shift(clinic.asOf,n-p.days);
-const visitTitle=p=>`${p.name}　${p.id} · ${p.sex} · ${p.age} 岁`;
-const sourceCode=(p,d)=>`${p.id}-${d.key.toUpperCase()}`;
-function documents(p){
- const op='OP-'+p.id;
- const make=(key,day,title,dept,text,attrs={})=>({key,day,title,dept,text,date:dateAt(p,day),op,...attrs});
- if(p.id==='A02')return [make('plan',0,'术前讨论记录','外三科',`原拟行${p.site}断指再植术，后取消。`,{op:null})];
- const rows=[
-  make('op',0,'手术记录','外三科',`已完成${p.site}断指再植术。${p.id==='A01'?'本次再植两指。':''}`,{actual:true}),
-  make('visit',p.visit,'门诊复诊记录','外三科',p.history)
- ];
- for(const [n,kg] of p.records){
-  rows.push(make('ev'+n,n,'手功能评估表','康复科',`${p.site}术后手功能评估已完成。患侧握力 ${kg} kg。`,{kind:'form',kg}));
- }
- if(p.id==='A04'){
-  rows.push(make('other',91,'手功能评估表','康复科','右手拇指术后评估，右手握力 19 kg。关联另一手术记录。',{kind:'form',kg:19,op:'OP-A04-R',other:true}));
- }
- if(p.id==='A08')rows.push(make('book',98,'康复预约单','康复科','预约登记已完成，未附手功能评估结果。',{kind:'booking'}));
- if(p.id==='A03'){
-  rows.push(make('book',86,'康复预约单','康复科','已登记手功能评估预约。此单无评估结果。',{kind:'booking'}));
-  rows.push(make('scan',92,'手功能评估表 · 扫描件','康复科',`病案号 A03。手术日期 ${dateAt(p,0)}，右手示指断指再植术后。已完成右手功能评估，右手握力 12 kg。`,{kind:'form',kg:12,op:clinic.linked?op:null,scan:true}));
- }
- return rows.sort((a,b)=>b.day-a.day);
-}
-function evidence(p){
- const docs=documents(p);
- const surgery=docs.find(d=>d.actual);
- const forms=docs.filter(d=>surgery&&d.kind==='form'&&d.op===surgery.op);
- const candidate=docs.find(d=>d.kind==='form'&&!d.op);
- const [lo,hi]=[90-clinic.window,90+clinic.window];
- const eligible=forms.filter(d=>d.day>=lo&&d.day<=hi).reverse();
- let key='found',reason=eligible.map(d=>'第 '+d.day+' 天').join('、');
- if(!surgery){key='excluded';reason='原计划已取消'}
- else if(p.days<=hi){key='early';reason=`术后第 ${p.days} 天，观察中`}
- else if(!eligible.length){
-  key='missing';
-  reason=candidate?'扫描件待核对':forms.length?`第 ${forms[0].day} 天，超出观察窗`:docs.some(d=>d.kind==='booking')?'仅有预约记录':'未检出评估表';
- }
- const resolved=key==='missing'&&clinic.handoffs?.find(j=>j.id===p.id&&j.kind==='records'&&j.result&&j.range===clinic.window);
- if(resolved)reason='已核对，未检出窗内评估表';
- return {p,docs,surgery,forms,candidate,eligible,key,reason,lo,hi};
-}
-const bucketNames={all:'全部',missing:'缺少记录',found:'有记录',early:'观察中',excluded:'已排除'};
-const badgeMap={missing:'blocked',found:'done',early:'review',excluded:'open'};
-const caseBadge=e=>`<span class="chip ${badgeMap[e.key]}">${bucketNames[e.key]}</span>`;
-const seen=p=>clinic.read.includes(p.id);
-function clinicHead(){
- const nav=(p,ic)=>`<button type="button" data-act="go:${p}" class="nav ${page===p?'sel':''}" title="${pages[p]}" aria-label="${pages[p]}" ${page===p?'aria-current="page"':''}>${icon(ic)}<span>${pages[p]}</span></button>`;
- const rail=$('#sidebar');
- rail.classList.add('drSide');
- rail.querySelector('nav').innerHTML=`<div class="group">外三科</div>${nav('doctor','user')}${nav('handoff','inbox')}${nav('cases','book')}
- <div class="drHint"><span>手功能评估统计窗</span><b>术后第 ${90-clinic.window}–${90+clinic.window} 天</b>${link('caseRule','查看统计口径')}</div>`;
- rail.querySelector('.workspace').innerHTML='<div class="avatar">陈</div><div><b>陈文</b><small>外三科 · 医师</small></div>';
- if(page==='handoff')rail.querySelector('.workspace').innerHTML=`<div class="avatar">${duty[acting][0]}</div><div><b>${duty[acting]}</b><small>${units[acting]} · 当班</small></div>`;
- $('#top .identity .muted').textContent='手外科门诊';
- $('#top .tools').innerHTML=`<span class="sample">${persistent?'样例数据':'仅本次有效'}</span>${ib('settings','工作区设置','settings','mobile')}${btn('go:home','院务管理','','grid')}`;
-}
-function documentRow(p,d){
- const tag=d.other?'另次手术 · 已排除':d.scan&&!d.op?'待关联':d.kind==='booking'?'预约':d.scan?'已关联':'';
- return `<button class="drDoc" data-act="source:${p.id}:${d.key}">
- <div class="drStamp">${md(d.date)}<small>${d.day?'术后 '+d.day+' 天':d.actual?'手术当日':'术前'}</small></div>
- <div class="drDocBody"><div class="tools"><strong>${d.title}</strong><small>${d.dept}</small>${tag?`<span class="chip ${tag==='待关联'?'blocked':'open'}">${tag}</span>`:''}</div>
- <p>${d.text}</p></div>${icon('right')}</button>`;
-}
-function reviewBox(e){
- const {p,candidate,forms}=e,d=forms[0];
- if(candidate)return `<div class="drAttention row"><div><strong>康复科有一份待关联的评估表</strong><p>${md(candidate.date)} 的扫描件尚未计入。预约单无评估结果。</p></div>${btn('source:'+p.id+':scan','核对扫描件','','doc')}</div>`;
- return `<div class="row drEvidence"><div><strong>${d?`${md(d.date)}　患侧握力 ${d.kg} kg`:'暂无已关联的手功能评估表'}</strong>
- <p>${d?`术后第 ${d.day} 天 · 康复科${forms[1]?`　｜　上次 ${md(forms[1].date)}　${forms[1].kg} kg`:''}`:'当前资料仅含手术与门诊记录。'}</p></div>
- ${d?link(`source:${p.id}:${d.key}`,'查看原文'):''}</div>`;
-}
-function doctor(){
- const p=person(patientId),e=evidence(p),v=e.docs.find(d=>d.key==='visit');
- const pending=slots.filter(s=>!seen(s));
- return `<div class="row heading"><div><h1>复诊准备</h1><p>外三科 · 手外科门诊　${pretty(clinic.asOf)} 上午</p></div>${btn('go:cases','专科复盘','','chart')}</div>
- <div class="drGrid"><section class="panel drQueue"><div class="row"><h2>复诊名单</h2><span class="count">已阅 ${slots.length-pending.length} / ${slots.length}</span></div>
- <div class="drSlots">${slots.map(s=>`<button class="slot ${s.id===patientId?'active':''}" data-act="patient:${s.id}" aria-pressed="${s.id===patientId}">
- <div class="row"><span>${s.time}</span><strong>${s.name}</strong><small>${s.id}</small>${seen(s)?`<span class="green" aria-label="已阅">${icon('check')}</span>`:''}</div>
- <p>${s.site} · 术后 ${s.days} 天</p></button>`).join('')}</div></section>
- <div class="drContent"><section class="panel drMain">
- <div class="row drTitle"><div class="flex"><span class="drAvatar">${p.name[0]}</span><div><h2>${p.name} <span>${p.sex}　${p.age} 岁</span></h2><p class="muted sm">${p.id}　·　${p.time} 复诊</p></div></div>
- <div class="tools">${btn('history:'+p.id,'病史摘录','','doc')}${seen(p)?btn('unread:'+p.id,'撤销已阅'):btn('read:'+p.id,pending.length>1?'已阅，下一位':'标记已阅','primary','check')}</div></div>
- <div class="drLine"><div><small>既往手术</small><h3>${p.site}断指再植术</h3></div><div><small>手术日期</small><h3>${e.surgery.date}</h3></div><div><small>距手术</small><h3>${p.days} 天</h3></div>${link('source:'+p.id+':op','手术记录')}</div>
- <div class="drBlock row"><div><small>上次复诊　${v.date}</small><p>${v.text}</p></div>${link('source:'+p.id+':visit','门诊记录')}</div>
- <div class="drBlock"><small>手功能评估</small>${reviewBox(e)}</div>
- <div class="hfMeta"><span class="sm muted">${follow(p.id)?(follow(p.id).result?'资料核对已归档':follow(p.id).title+' · '+staff(follow(p.id).owner)+' 负责'):'暂无交班记录'}</span>${followCTA(p)}</div>
- </section><section class="panel drMain"><div class="row"><h2>相关文书</h2><small>共 ${e.docs.length} 份 · 按日期倒序</small></div>
- ${e.docs.map(d=>documentRow(p,d)).join('')}</section></div></div>`;
-}
-function caseInfo(){
- const all=people.map(evidence).sort((a,b)=>a.p.id.localeCompare(b.p.id)),count=k=>all.filter(r=>r.key===k).length;
- const found=count('found'),due=found+count('missing'),ratio=due?+(found*100/due).toFixed(1)+'%':'—';
- return {all,count,found,due,ratio,window:`术后第 ${90-clinic.window}–${90+clinic.window} 天`};
-}
-function cases(){
- const info=caseInfo(),{all,count,found,due,ratio}=info;
- const filteredCases=all.filter(e=>caseFilter==='all'||e.key===caseFilter);
- const nums=[['实际完成再植',all.length-count('excluded'),'人',`候选 ${all.length} 人，排除 ${count('excluded')} 人`],['已过观察窗',due,'人',`另有 ${count('early')} 人仍在观察`],['有评估记录',found,'人',`${count('missing')} 人缺窗内记录`],['评估记录覆盖率',ratio,'',`${found} / ${due} 人`]];
- return `<div class="row heading"><div><h1>专科复盘</h1><p>外三科 · 断指再植术后手功能评估　截至 ${clinic.asOf}</p></div>
- <div class="tools">${btn('caseCSV','导出当前清单','','download')}${btn('caseMemo','科会小结','primary','doc')}</div></div>
- <div class="cards drNums">${nums.map(([k,v,u,title],i)=>`<div class="panel stat ${i===3?'total':''}">${i===3?art:''}<span>${k}</span><strong>${v}<em>${u}</em></strong><small>${title}</small></div>`).join('')}</div>
- <section class="panel drReview"><div class="row tableTitle"><h2>病例核对</h2><div class="tools"><select class="slim" id="caseWindow" aria-label="观察窗">${options([7,14,30].map(n=>[n,`术后第 ${90-n}–${90+n} 天`]),clinic.window)}</select>${link('caseRule','统计口径',false)}</div></div>
- <div class="drTabs">${tabs(Object.keys(bucketNames).map(k=>[k,bucketNames[k]+' '+(k==='all'?all.length:count(k))]),caseFilter,'bucket')}</div>
- <div class="drCaseRow drTableHead"><span>病例</span><span>手术记录</span><span>核对结果</span><span>评估依据</span><span>操作</span></div>
- ${filteredCases.map(e=>`<button class="drCaseRow" data-act="case:${e.p.id}"><span><b>${e.p.id}</b>　${e.p.name}</span><span>${e.surgery?e.p.site+' · '+md(e.surgery.date):'仅有术前计划'}</span>${caseBadge(e)}<span>${e.reason}</span><span class="link">核对${icon('right')}</span></button>`).join('')||empty('当前分类没有病例')}
- <p class="muted sm drEnd">按患者去重。观察窗结束后，未找到匹配评估表的患者仍计入分母。</p></section>`;
-}
-function inspectDocument(p,key){
- const e=evidence(p),d=e.docs.find(d=>d.key===key);
- const job=follow(p.id);
- const allowed=job&&canBind(job);
- const action=d.scan&&allowed?btn(`bind:${p.id}`,d.op?'撤销关联':job?.to?'接手并确认关联':'确认关联',d.op?'':'primary'):'';
- const ref=d.scan||d.other?`<div class="box"><b>手术记录　${e.surgery.date}</b><p>${e.surgery.text}</p><small>${sourceCode(p,e.surgery)}　·　${p.id}　·　${p.site}</small></div>`:'';
- show(d.scan?'核对手术与评估记录':d.title,`<div class="stack"><b>${visitTitle(p)}</b>${ref}
- <div class="drSource"><small>${d.title}　·　${d.dept}<br>${d.date}　·　${sourceCode(p,d)}</small><p>${d.text}</p></div>
- ${d.other?'<div class="box blocked">本表属右手拇指手术，与本次左手中指再植记录不符，未计入本次评估。</div>':''}
- ${d.scan?`<div class="box ${d.op?'done':'blocked'}">${d.op?'已关联 '+e.surgery.op+'，撤销后将重新统计。':allowed?'未关联。核对编号、手术日与部位后，可将本表纳入本次手术记录。':'等待外三科医师接手后核对关联。'}${clinic.actions.length?`<p class="sm">最近操作　${clinic.actions.at(-1)}</p>`:''}</div>`:''}
- </div>`,btn(page==='cases'?'case:'+p.id:'close',page==='cases'?'返回病例':'关闭')+action);
-}
-function caseDetail(p){
- const e=evidence(p);
- show('病例核对',`<div class="row"><h2>${visitTitle(p)}</h2>${caseBadge(e)}</div>
- <div class="box ${badgeMap[e.key]}" style="margin:16px 0"><b>${e.reason}</b>
- <p>${!e.surgery?'无已执行手术记录，本期排除。':`观察窗 ${dateAt(p,e.lo)} 至 ${dateAt(p,e.hi)}。`+(e.key==='early'?'窗口尚未结束，暂不计入分母。':e.key==='found'?'有符合条件的评估记录，按一人计。':'未匹配到窗内评估表，仅计入分母。')}</p></div>
- ${e.docs.map(d=>documentRow(p,d)).join('')}`,btn('close','关闭')+followCTA(p)+(e.candidate?btn(`source:${p.id}:scan`,'核对扫描件','primary'):''));
-}
-function historyText(p){
- const e=evidence(p);
- const entries=e.docs.filter(d=>d.actual||d.key==='visit'||e.forms.includes(d)).reverse();
- return ['既往记录摘录 · 样例数据　'+p.id,...entries.map(d=>d.date+' '+d.title+'　'+d.text),
- ...(e.candidate?['另有待核对扫描件，未纳入摘录。']:[])].join('\n');
-}
-function meetingText(){
- const {all,found,due,count,window,ratio}=caseInfo();
- return [`外三科 · 再植术后评估记录核对（样例数据）　${clinic.asOf}`,
- `${all.length} 人中，${count('excluded')} 人无实际手术记录，${count('early')} 人尚未过观察窗。`,
- `按患者去重，${window}（含首尾）。已过观察窗 ${due} 人，${found} 人查到窗内评估表，记录覆盖率 ${ratio}。`,
- ...all.filter(e=>e.key==='missing').map(e=>'缺窗内记录 1 人，'+e.reason+'。'),
- '统计只反映记录覆盖情况，不评价恢复效果。'].join('\n');
-}
-function copyDialog(name,content){
- show(name,`<textarea id="copyText" rows="8" aria-label="${name}" readonly>${esc(content)}</textarea><p class="sm muted" id="copyMsg" role="status" style="margin-top:12px"></p>`,btn('close','关闭')+btn('copy','复制文本','primary','doc'));
-}
-async function copyContent(){
- const field=$('#copyText'),msg=$('#copyMsg');
- try{await navigator.clipboard.writeText(field.value);msg.textContent='已复制'}
- catch{
-  field.select();
-  let ok=false;try{ok=document.execCommand('copy')}catch{}
-  msg.textContent=ok?'已复制':'已选中文本，请使用系统复制。';
- }
-}
-function exportCases(){
- const {all,window}=caseInfo(),rows=all.filter(e=>caseFilter==='all'||caseFilter===e.key);
- if(!rows.length){toast('当前分类没有病例');return}
- const data=[['样例编号','统计日期','观察窗','手术日期','纳入分母','纳入分子','状态','说明','窗内评估日','已关联评估来源'],
- ...rows.map(e=>[e.p.id,clinic.asOf,window,e.surgery?.date||'',['found','missing'].includes(e.key)?1:0,e.key==='found'?1:0,bucketNames[e.key],e.reason,
- e.key==='found'?e.eligible.map(d=>d.date).join('、'):'',e.forms.map(d=>sourceCode(e.p,d)).join('、')])];
- const csv=data.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
- const a=document.createElement('a');a.download=`评估记录-${bucketNames[caseFilter]}-${clinic.asOf}.csv`;
- const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-function doctorAction(a,id,key){
- if(a.startsWith('hf-'))return handoffAction(a.slice(3),id);
- const p=person(id);
- switch(a){
-  case 'patient':patientId=id;render();break;
-  case 'read':case 'unread':{
-   if(a==='unread')clinic.read=clinic.read.filter(v=>v!==id);
-   else{
-    if(!seen(p))clinic.read.push(id);
-    const start=slots.indexOf(p)+1;
-    const next=slots.slice(start).concat(slots.slice(0,start)).find(v=>!seen(v));
-    if(next)patientId=next.id;
-   }
-   saveClinic();render();break;
+function evaluate(e,mask){
+  if((mask&e.allowed)!==mask||mask<0||mask>15)throw new RangeError('当前条件不允许该方案');
+  const cost=indices(mask).reduce((a,i)=>a+e.items[i].cost,0);
+  let annual=0;
+  const phases=[];
+  for(let m=1;m<=12;m++){
+    const caps=e.items.map((r,i)=>Math.floor((r.base+(selected(mask,i)&&r.month<=m?r.add:0))*10/Math.round(r.each*10)));
+    caps.push(e.demand);
+    const limit=Math.min(...caps);
+    const binds=caps.map((c,i)=>c===limit?i:-1).filter(i=>i>=0);
+    const prev=phases.at(-1);
+    if(prev&&prev.caps.every((c,i)=>c===caps[i]))prev.end=m;
+    else phases.push({start:m,end:m,caps,binds,limit});
+    annual+=limit;
   }
-  case 'bucket':caseFilter=id;render();break;
-  case 'case':caseDetail(p);break;
-  case 'source':inspectDocument(p,key);break;
-  case 'bind':{
-   if(!documents(p).some(d=>d.scan))break;
-   if(!canBind(follow(id)))return;
-   if(!clinic.linked&&follow(id).to==='doc')applyHandoff(id,'take',{},'doc');
-   clinic.linked=!clinic.linked;syncScan();
-   clinic.actions.push(today()+'　陈文 · '+(clinic.linked?'确认关联':'撤销关联'));
-   saveClinic();modal.close();render();
-   toast((clinic.linked?'已关联':'已撤销关联')+' · 当前覆盖率 '+caseInfo().ratio);
-   break;
-  }
-  case 'caseRule':show('统计口径',`<div class="stack"><b>断指再植术后手功能评估记录覆盖率</b><p>本批次按患者编号统计，取每人首台已完成的再植手术。两指同台计一人，取消的手术不计。</p><p>分母为已过${caseInfo().window}观察窗的患者人数。观察窗含首尾，最后一天结束后计入。</p><p>分子为上述人群中有至少一份已关联、在窗内完成的手功能评估表的人数。预约单、其他手术的评估、窗外评估和未核对的扫描件不计。</p><small>时间范围为科室统计设置，非诊疗要求。</small></div>`,btn('close','关闭'));break;
-  case 'history':copyDialog('病史摘录',historyText(p));break;
-  case 'caseMemo':copyDialog('科会小结',meetingText());break;
-  case 'copy':copyContent();break;
-  case 'caseCSV':exportCases();break;
- }
+  return {mask,cost,annual,phases};
 }
-
-// 随访交班：原负责人持续负责，直到下一位确认接手。任务归档独立于统计分母。
-const duty={doc:'陈文',nurse:'叶雯',rehab:'方静'};
-const units={doc:'外三科',nurse:'随访组',rehab:'康复科'};
-const staff=k=>`${units[k]} · ${duty[k]}`;
-let acting='doc',handoffFilter='active',handoffId='A03';
-function seedHandoffs(){
- const day=n=>shift(clinic.asOf,n);
- const seed=(id,title,owner,to,by,description,result='',kind='records')=>{
-  const trail=[{at:day(Math.min(by-1,-2)),by:owner,action:'发起核对',description}];
-  if(to)trail.push({at:day(Math.min(by,-1)),by:owner,action:'转交给'+duty[to],description:'等待接手'});
-  if(result)trail.push({at:day(-1),by:owner,action:'归档',description:result});
-  return {id,title,owner,to,by:day(by),description,result,kind,trail,range:14};
- };
- const rows=[
-  seed('A03','确认评估表所属手术','nurse','doc',-1,'第 92 天的扫描件没有手术关联号，请核对病案号、手术日和部位。'),
-  seed('A04','核查窗内原始评估表','rehab','',0,'第 91 天的评估表属于另一次手术，本次表在第 110 天。请核实是否还有窗内原件。'),
-  seed('A08','核实预约后的资料回传','nurse','',2,'已见康复预约单，尚未查到评估表。请核对回传进度。'),
-  seed('A09','确认资料提交渠道已答复','doc','nurse',0,'患者询问评估资料提交渠道，请随访组核实答复情况。','','reply'),
-  seed('A01','核对同台两指的评估记录','doc','',-1,'核对手术编号和手功能评估。','已找到窗内评估表 A01-EV90。'),
-  seed('A06','核实康复科评估回传','rehab','',-1,'核对康复科归档情况。','已找到评估表 A06-EV82。')
- ];
- const scan=rows[0];
- if(clinic.linked){
-  scan.result='已关联评估表 A03-SCAN。';scan.to='';scan.owner='doc';
-  scan.trail.push({at:clinic.asOf,by:'doc',action:'归档',description:scan.result});
- }
- return rows;
+function solve(s){
+  const e=effective(s);
+  const plans=[];
+  for(let mask=0;mask<=15;mask++)if((mask&e.allowed)===mask)plans.push(evaluate(e,mask));
+  const base=plans[0];
+  // 优先满足目标，达标后按投入最低排序。目标不可达时比较可获得的容量。
+  const order=(a,b)=>Math.min(b.annual,s.goal)-Math.min(a.annual,s.goal)||a.cost-b.cost||indices(a.mask).length-indices(b.mask).length||b.annual-a.annual||a.mask-b.mask;
+  plans.sort(order);
+  const best=plans.find(p=>p.cost<=s.budget);
+  const current=plans.find(p=>p.mask===s.mask)||best;
+  const enough=plans.find(p=>p.annual>=s.goal);
+  const peak=Math.max(...plans.map(p=>p.annual));
+  const next=plans.filter(p=>p.annual>best.annual).sort((a,b)=>a.cost-b.cost||b.annual-a.annual)[0];
+  return {e,plans,base,best,current,enough,peak,next};
 }
-function initHandoffs(){
- if(!clinic.handoffs){clinic.handoffs=seedHandoffs();saveClinic()}
-}
-initHandoffs();
-const follow=id=>clinic.handoffs.find(j=>j.id===id);
-const overdue=j=>!j.result&&j.by<clinic.asOf;
-const myTurn=j=>!j.result&&(j.to||j.owner)===acting;
-function totals(){
- const all=clinic.handoffs,active=all.filter(j=>!j.result);
- return {active:active.length,transfer:active.filter(j=>j.to).length,late:active.filter(overdue).length,closed:all.length-active.length,mine:active.filter(myTurn).length};
-}
-function wardSummary(){
- const n=totals();
- return `外三科随访交班（${md(clinic.asOf)}）　${n.active} 项在办，其中 ${n.transfer} 项待接手，${n.late} 项逾期。另有 ${n.closed} 项已归档。`;
-}
-function shiftText(){
- const rows=handoffRows('active');
- return [`随访交班 · 样例数据　${clinic.asOf}`,wardSummary(),...rows.map(j=>
- `${j.id}　${j.title}　${staff(j.owner)} 负责${j.to?'，待'+staff(j.to)+'接手':''}　${j.by} 到期${overdue(j)?'（逾期）':''}　${j.trail.at(-1).action}`)].join('\n');
-}
-function handoffRows(filter){
- return clinic.handoffs.filter(j=>filter==='closed'?!!j.result:filter==='mine'?myTurn(j):!j.result)
-  .sort((a,b)=>a.by.localeCompare(b.by)||Number(!!b.to)-Number(!!a.to)||a.id.localeCompare(b.id));
-}
-function handoffLog(j,by,action,description){
- j.trail.push({at:clinic.asOf,by,action,description});
-}
-function canBind(j){
- return acting==='doc'&&((j.owner==='doc'&&!j.to)||(page!=='handoff'&&j.to==='doc'));
-}
-function syncScan(){
- const j=follow('A03');
- j.owner='doc';j.to='';
- j.result=clinic.linked?'已关联评估表 A03-SCAN。':'';
- handoffLog(j,'doc',clinic.linked?'核对并归档':'撤销关联，重新办理',j.result||'扫描件待核对。');
- if(page==='handoff'){handoffId=j.id;handoffFilter=j.result?'closed':'active'}
-}
-function followEvidence(j){
- const e=evidence(person(j.id)),lo=90-j.range,hi=90+j.range;
- const matches=e.forms.filter(d=>lo<=d.day&&d.day<=hi);
- let msg=matches.length?`匹配 ${matches.length} 份窗内评估表`:e.candidate?'评估扫描件待关联':e.forms.length?'仅有窗外评估表':e.docs.some(d=>d.kind==='booking')?'仅有预约单':'尚未查到评估表';
- if(j.kind==='reply')msg='答复记录单独归档，不计入评估统计';
- return {...e,matches,msg,lo,hi};
-}
-function canResolve(j){
- const e=followEvidence(j);
- return j.kind==='reply'||e.matches.length>0||(!e.candidate&&e.p.days>e.hi);
-}
-function applyHandoff(id,op,data={},actor=acting){
- let j=follow(id);
- const note=data.memo||'',to=data.target;
- const validTarget=Object.hasOwn(duty,to)&&actor!==to;
- const validDate=/^\d{4}-\d{2}-\d{2}$/.test(data.by)&&data.by>=clinic.asOf;
- if(op==='new'){
-  if(j||!person(id)||!evidence(person(id)).surgery)throw Error('该病例已有任务或缺少手术记录。');
-  if(!validTarget||!validDate||!note)throw Error('请核对接手人、期限和核对事项。');
-  j={id,title:'核对手术与评估记录',owner:actor,to,by:data.by,description:note,result:'',kind:'records',trail:[],range:clinic.window};
-  handoffLog(j,actor,'发起并转交给'+duty[to],note);
-  clinic.handoffs.push(j);return j;
- }
- if(!j)throw Error('未找到任务。');
- if(op==='reopen'&&j.result&&j.owner===actor&&id!=='A03'){
-  j.result='';j.by=clinic.asOf;
-  handoffLog(j,actor,'重新办理','恢复跟进，今日复核。');return j;
- }
- if(j.result)throw Error('此任务已归档。');
- if(op==='take'&&j.to===actor){
-  const previous=j.owner;j.owner=actor;j.to='';
-  handoffLog(j,actor,'确认接手',`原负责人 ${staff(previous)}。`);
- }else if(op==='decline'&&j.to===actor&&note){
-  j.to='';handoffLog(j,actor,'退回给'+duty[j.owner],note);
- }else if(op==='withdraw'&&j.owner===actor&&j.to){
-  j.to='';handoffLog(j,actor,'撤回转交','由原负责人继续处理。');
- }else if(j.owner===actor&&!j.to){
-  if(op==='transfer'&&validTarget&&note){
-   j.to=to;handoffLog(j,actor,'转交给'+duty[to],note);
-  }else if(op==='progress'&&note){
-   handoffLog(j,actor,'记录进展',note);
-  }else if(op==='finish'&&canResolve(j)&&data.verified){
-   const {matches}=followEvidence(j);
-   if(!matches.length&&!note)throw Error('请补充核对依据。');
-   j.result=j.kind==='reply'?'已核实答复。':matches.length?'已核对窗内记录 '+matches.map(d=>id+'-'+d.key.toUpperCase()).join('、')+'。':'已查原始资料，未找到窗内记录。';
-   handoffLog(j,actor,'归档',j.result+note);
-  }else throw Error('请核对接手人、记录及办理条件。');
- }else throw Error('当前人员无法办理这项任务。');
- return j;
-}
-function followBadge(j){
- return j.result?'<span class="chip done">已归档</span>':j.to?'<span class="chip review">待接手</span>':'<span class="chip open">跟进中</span>';
-}
-function followCTA(p){
- const j=follow(p.id);
- if(!j)return evidence(p).surgery?btn('hf-new:'+p.id,'发起核对','','inbox'):'';
- return btn('hf-view:'+p.id,j.result?'查看归档':'查看交班','','inbox');
-}
-function handoffButtons(j){
- const b=(name,text,prime)=>btn('hf-'+name+':'+j.id,text,prime?'primary':'');
- if(j.result){
-  if(j.id==='A03')return link('source:A03:scan','查看已关联原件');
-  return j.owner===acting?b('reopen','重新办理'):'';
- }
- if(j.to===acting)return b('decline','退回')+b('take','确认接手',true);
- if(j.owner===acting&&j.to)return b('withdraw','撤回转交');
- if(j.owner!==acting)return '';
- const main=j.id==='A03'?(canBind(j)?btn('source:A03:scan','核对扫描件','primary','doc'):''):canResolve(j)?b('finish','核实归档',true):'';
- return b('transfer','转交')+b('progress','记录进展',!main)+main;
-}
-function workDetail(j){
- const {p,docs,msg,lo,hi,matches}=followEvidence(j);
- const end=dateAt(p,hi),latest=j.trail.at(-1),actions=handoffButtons(j);
- const remain=hi-p.days;
- return `<section class="panel hfDetail">
- <div class="hfMain"><div class="row"><div class="line">${followBadge(j)}<small>${visitTitle(p)}</small></div>
- <small class="${overdue(j)?'red':''}">${j.result?'归档于 '+latest.at:(overdue(j)?'已逾期 · ':'')+md(j.by)+' 截止'}</small></div>
- <h2>${j.title}</h2><p class="muted">${p.site}再植术 · 术后 ${p.days} 天</p>
- <div class="hfPeople"><div><small>当前负责人</small><strong>${staff(j.owner)}</strong></div>${j.to?`${icon('right')}<div><small>等待接手</small><strong>${staff(j.to)}</strong></div>`:''}</div>
- <div class="hfMessage ${j.result?'finished':''}"><b>${j.result?'归档结果':j.to?'交接事项':'跟进事项'}</b>
- <p>${esc(j.result||j.description)}</p>${!j.result&&latest.description!==j.description&&latest.description!=='等待接手'?`<small>${esc(latest.description)}</small>`:''}</div>
- ${actions?`<div class="tools hfButtons">${actions}</div>`:`<p class="sm muted" style="margin-top:14px">${j.result?'已停止提醒':'下一步由'+staff(j.to||j.owner)+'办理'}</p>`}</div>
- <div class="hfMain hfDivider"><div class="row"><h3>核对依据</h3><span class="chip ${matches.length?'done':j.kind==='reply'?'open':'blocked'}">${msg}</span></div>
- <p class="muted sm">本单统计窗　${md(dateAt(p,lo))} – ${md(end)} · 术后第 ${lo} 至 ${hi} 天${remain>=0&&p.days>=lo?'　距结束 '+remain+' 天':''}</p>
- ${docs.filter(d=>d.key!=='visit').map(d=>documentRow(p,d)).join('')}</div>
- <div class="hfMain hfDivider"><h3>交班记录</h3>${[...j.trail].reverse().map(l=>`<div class="record"><b>${staff(l.by)} · ${l.action}</b><small>${l.at}</small><p>${esc(l.description)}</p></div>`).join('')}</div></section>`;
-}
-function handoff(){
- const n=totals(),rows=handoffRows(handoffFilter),selected=rows.find(j=>j.id===handoffId)||rows[0];
- if(selected)handoffId=selected.id;
- const cards=[['科室在办',n.active,'active'],['待我处理',n.mine,'mine'],['已归档',n.closed,'closed']];
- return `<div class="row heading"><div><h1>随访交班</h1><p>外三科 · 术后评估资料　${pretty(clinic.asOf)}</p></div>
- <div class="tools"><label class="line muted sm">当班人员 <select class="slim" id="duty">${options(Object.keys(duty).map(k=>[k,staff(k)]),acting)}</select></label>${btn('hf-summary','交班摘要','','doc')}</div></div>
- <div class="hfGrid"><div class="panel hfInbox"><div class="hfStats">${cards.map(([title,count,key])=>`<button class="${key===handoffFilter?'picked':''}" aria-pressed="${key===handoffFilter}" data-act="hf-filter:${key}"><span>${title}</span><strong>${count}</strong></button>`).join('')}</div>
- <div class="row hfHint"><span>${n.transfer} 项待接手</span><span class="${n.late?'red':''}">${n.late} 项逾期</span></div>
- <div class="hfList">${rows.map(j=>`<button class="hfItem ${j===selected?'highlight':''}" aria-pressed="${j===selected}" data-act="hf-item:${j.id}">
- <div class="row"><small>${j.id} · ${person(j.id).name}</small>${followBadge(j)}</div><strong>${j.title}</strong>
- <div class="row"><small>${duty[j.owner]}${j.to?' → '+duty[j.to]:''} ${myTurn(j)?'· 待我处理':''}</small><small class="${overdue(j)?'red':''}">${j.result?'已归档':overdue(j)?md(j.by)+' 逾期':j.by===clinic.asOf?'今日到期':md(j.by)+' 到期'}</small></div>
- </button>`).join('')||empty('当前没有待办')}</div></div>
- ${selected?workDetail(selected):`<div class="panel empty">当前分类没有任务。${link('hf-filter:active','查看科室在办')}</div>`}</div>`;
-}
-function handoffForm(op,id){
- const p=person(id),j=follow(id);
- const staffList=Object.keys(duty).filter(k=>k!==acting).map(k=>[k,staff(k)]);
- const who=select('接手人','target',staffList,staffList[0][0],true);
- const texts={new:'发起核对',transfer:'转交核对',decline:'退回申请',progress:'记录进展',finish:'核实归档',withdraw:'撤回转交',reopen:'重新办理'};
- const caption=`<div class="box full"><b>${visitTitle(p)}</b><p>${p.site}再植术　·　${j?j.title:'核对手术与评估记录'}</p></div>`;
- let fields='';
- if(op==='new')fields=who+field('反馈期限','by',`type="date" min="${clinic.asOf}"`,shift(clinic.asOf,1),true)+area('核对事项','memo','需确认的资料','请核对本次手术与康复评估表是否匹配。');
- if(op==='transfer')fields=who+area('交接事项','memo','需要下一位核实的内容',j.description)+`<p class="muted sm full">接手前仍由 ${staff(j.owner)} 负责。原期限 ${j.by} 保持不变。</p>`;
- if(op==='decline')fields=area('退回原因','memo','说明暂不能接手的原因');
- if(op==='progress')fields=area('最新进展','memo','仅记录核对进度，不写入病历');
- if(op==='finish'){
-  const {matches}=followEvidence(j),reply=j.kind==='reply';
-  const label=reply?'已核实随访组答复记录':matches.length?'已核对手术与评估记录':'已查原始资料，确无匹配的窗内记录';
-  fields=`<div class="box full">${reply?'归档本次渠道咨询，评估记录统计不变。':matches.length?'关联依据　'+matches.map(d=>sourceCode(p,d)).join('、'):'记录为未找到评估表，保留统计缺口。'}</div>`+
-   area('核对依据'+(!matches.length?'':'（选填）'),'memo',reply?'填写答复记录来源':'已检查的文书与结果','',!matches.length)+
-   `<label class="check full"><input type="checkbox" name="verified" required>${label}</label>`;
- }
- if(op==='withdraw'||op==='reopen')fields=`<div class="full">${op==='withdraw'?'撤回后仍由本人负责，保留原期限。':'重新进入在办清单，由本人继续跟进。'}</div>`;
- editor(texts[op],caption+fields,'确认'+(op==='finish'?'归档':op==='new'?'发起':op==='progress'?'保存':texts[op]),'hf-'+op);
- $('#editor').dataset.id=id;
-}
-function followThrough(op,id,data){
- let j;
- try{j=applyHandoff(id,op,data)}catch(e){if(modal.open)error(e.message);else toast(e.message);return}
- saveClinic();modal.close();handoffId=id;handoffFilter=j.result?'closed':'active';navigate('handoff');
- toast(j.result?'已归档':op==='take'?'已接手':op==='transfer'||op==='new'?'已登记转交，待接手':'已更新交班记录');
-}
-function handoffAction(op,id){
- if(op==='summary')return copyDialog('交班摘要',shiftText());
- if(op==='filter'){handoffFilter=id;render();return}
- if(op==='item'){handoffId=id;render();return}
- if(op==='view'){
-  modal.close();acting='doc';handoffId=id;handoffFilter=follow(id).result?'closed':'active';navigate('handoff');return;
- }
- if(op==='take')return followThrough(op,id,{});
- if(op==='new')acting='doc';
- handoffForm(op,id);
-}
-
-const options=(rows,value)=>rows.map(([id,label])=>`<option value="${esc(id)}"${String(id)===String(value)?' selected':''}>${esc(label)}</option>`).join('');
-const empty=label=>`<p class="empty">${label}</p>`;
-const tabs=(entries,current,prefix)=>`<div class="tabs">${entries.map(([id,label])=>`<button data-act="${prefix}:${id}" class="${current===id?'sel':''}" aria-pressed="${current===id}">${label}</button>`).join('')}</div>`;
-function chrome(){
- $('#sidebar').classList.remove('drSide');
- const nav=(k,g,num)=>`<button data-act="go:${k}" class="nav ${k===page?'sel':''}" ${k===page?'aria-current="page"':''} title="${pages[k]}" aria-label="${pages[k]}">${icon(g)}<span>${pages[k]}</span>${num?`<b>${num}</b>`:''}</button>`;
- $('#sidebar').innerHTML=`<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#007869"/><path d="M8 18h6V9h8v9h6" stroke="#88e3c5" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 18h6v9h8v-9h6" stroke="white" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>MedFlow</span></div>
- <nav aria-label="主导航"><div class="group">院务管理</div>${nav('home','grid')}${nav('list','book')}${nav('team','inbox',ofState('open').length)}
- <div class="group">数据分析</div>${nav('metrics','chart')}${nav('report','doc')}</nav>
- <button class="nav" data-act="settings" title="工作区设置">${icon('settings')}<span>工作区设置</span></button>
- <div class="workspace flex"><div class="avatar">周</div><div><b>周岚</b><small>院长办公室</small></div></div>`;
- const n=subset('late').length;
- $('#top').innerHTML=`<div class="area row"><div class="identity flex">${icon('hospital')}<b>澄湾市人民医院</b><span class="vr"></span><span class="muted sm">门诊服务专项</span></div>
- <div class="tools"><span class="sample">${persistent?'样例数据':'仅本次有效'}</span><span class="vr desktop"></span><span class="desktop sm muted line">${icon('calendar')}${pretty(today())}</span>
- ${btn('go:doctor','医生工作台','','user')}${ib('alerts',n?'逾期提醒 '+n+' 项':'通知','bell',n?'bell':'')}${ib('settings','工作区设置','settings','mobile')}</div></div>`;
- if(atClinic())clinicHead();
- document.title=pages[page]+' · MedFlow';
-}
-const heading=(sub,buttons)=>`<div class="row heading"><div><h1>${pages[page]}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="tools">${buttons}</div></div>`;
-const createBtn=()=>btn('create','新建督办','primary','plus');
-const art=`<svg viewBox="0 0 160 100" class="art" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:19},(_,i)=>`<path d="M0 ${101+i*2} C 67 ${84+i*2}, 58 ${18+i*4}, 170 ${13+i*3}" fill="none" stroke="#90f6d9" stroke-width=".7"/>`).join('')}</svg>`;
-function stats(){
- const card=(s,title,kind,ic,sub)=>`<button class="panel stat ${s==='active'?'total':''}" data-act="list:${s}">${s==='active'?art:''}<span>${title}</span><div class="symbol ${kind}">${icon(ic)}</div><strong>${subset(s).length}<em>项</em></strong><small>${sub}</small></button>`;
- const review=ofState('review'),blocked=ofState('blocked');
- return `<div class="cards">
- ${card('active','在办事项','open','book',`其中 <b>${subset('late').length}</b> 项逾期`)}
- ${card('blocked','待院方协调','blocked','user',`涉及 ${new Set(blocked.map(t=>t.dept)).size} 个牵头科室`)}
- ${card('review','待复核','review','clock',`<b class="green">${review.filter(t=>assess(t).ok).length} 项达标</b> · ${review.filter(t=>!assess(t).ok).length} 项异常`)}
- ${card('done','已验收','done','check',`占全部督办 ${Math.round(100*ofState('done').length/tasks.length)}%`)}</div>`;
-}
-
-
-function graph(t,mini=false){
- return `<div class="plot" data-plot="${t.id}" data-mini="${mini?1:0}"></div>`;
-}
-function drawPlots(){
- document.querySelectorAll('.plot').forEach(el=>{
-  const t=task(el.dataset.plot),mini=el.dataset.mini==='1';
-  const rows=t.readings.slice(-8),w=el.clientWidth;
-  if(!w||!rows.length)return;
-  const color='#008578',H=mini?144:(innerWidth<=760?155:183),b=H-26,L=38,R=w-20;
-  const id='fill'+t.id+'-'+(el.closest('dialog')?'d':'m');
-  const data=rows.filter(r=>r.full).map(percent),min=Math.max(0,Math.floor((Math.min(...data,t.goal)-2)/5)*5);
-  const step=Math.max(1,Math.ceil((Math.max(...data,t.goal)+1-min)/4));
-  const x=j=>rows.length>1?L+(R-L)*j/(rows.length-1):(L+R)/2;
-  const y=n=>b-(n-min)*(b-13)/(4*step);
-  const marks=[];
-  let run=[];
-  function line(){
-   if(!run.length)return;
-   const points=run.map(([a,c])=>a+','+c).join(' L');
-   marks.push(`<path d="M${points} L${run.at(-1)[0]},${b} L${run[0][0]},${b}Z" fill="url(#${id})"/><path d="M${points}" stroke="${color}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`);run=[];
-  }
-  for(let i=0;i<=4;i++){
-   const n=min+i*step,yy=y(n);
-   marks.push(`<path d="M${L} ${yy}H${R}" stroke="#e5ecef" stroke-dasharray="${i===0?'none':'4 4'}"/><text x="${L-8}" y="${yy+4}" text-anchor="end">${n}%</text>`);
-  }
-  marks.push(`<path d="M${L} ${y(t.goal)}H${R}" stroke="#d49a40" stroke-width="1.5" stroke-dasharray="5 4"/>`);
-  rows.forEach((r,j)=>{if(!r.full||j&&r.week!==shift(rows[j-1].week,7))line();if(r.full)run.push([x(j),y(percent(r))])});line();
-  rows.forEach((r,j)=>{
-   const xx=x(j),yy=r.full?y(percent(r)):b-12,last=j===rows.length-1;
-   if(w>=380||last||(!(j%2)&&j<rows.length-2))marks.push(`<text x="${xx}" y="${H-4}" text-anchor="middle">${md(r.week)}</text>`);
-   if(r.full)marks.push(`<circle cx="${xx}" cy="${yy}" r="${last?4.3:3.4}" fill="${last?color:'white'}" stroke="${color}" stroke-width="2"/>`);
-   else marks.push(`<text x="${xx}" y="${yy}" text-anchor="middle" class="target">缺批</text>`);
-   const half=(R-L)/Math.max(1,rows.length-1)/2;
-   if(!mini)marks.push(`<g class="hit ${last?'last':''}" tabindex="0" data-n="${j}" aria-label="${span(r.week)}，${pct(r)}，加班 ${r.ot} 分钟"><circle cx="${xx}" cy="${yy}" r="9" fill="#00857820"/><rect x="${Math.max(0,xx-half)}" y="1" width="${Math.min(w,xx+half)-Math.max(0,xx-half)}" height="${b}"/></g>`);
-  });
-  el.innerHTML=`<svg role="img" aria-label="${themes[t.key][0]}每周超时占比" viewBox="0 0 ${w} ${H}"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#16b39a" stop-opacity=".22"/><stop offset="1" stop-color="#16b39a" stop-opacity=".015"/></linearGradient></defs>${marks.join('')}</svg><div class="tip"></div>`;
-  const tip=el.querySelector('.tip');
-  el.querySelectorAll('.hit').forEach(hit=>{
-   const j=+hit.dataset.n,r=rows[j];
-   hit.onpointerenter=hit.onfocus=()=>{
-    tip.innerHTML=`${span(r.week)}<br>${pct(r)} · ${r.n} / ${r.d}<br>加班 ${r.ot} 分钟`;
-    tip.style.display='block';tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(j)-tip.offsetWidth/2))+'px';
-   };
-   hit.onpointerleave=hit.onblur=()=>tip.style.display='none';
-  });
- });
-}
-function trendInfo(t){
- const r=newest(t),p=t.readings.at(-2),delta=p&&percent(r)-percent(p);
- return `<div class="flex trendTop"><strong>${pct(r)}</strong>${r.full&&p?.full&&shift(p.week,7)===r.week?`<span class="delta ${delta>0?'up':''}">较上周 ${delta===0?'持平':(delta<0?'↓ ':'↑ ')+Math.abs(delta).toFixed(1)+' 个百分点'}</span>`:''}
- <span class="line muted sm" style="margin-left:auto"><i class="legend"></i>目标 ${threshold(t)}</span></div>`;
-}
-function trend(){
- const t=task(trendId),list=tasks.filter(t=>t.readings.length);
- return `<section class="panel pad"><div class="row"><h2>重点指标趋势</h2><select class="slim" id="trend" aria-label="选择服务指标">${options(list.map(k=>[k.id,themes[k.key][0]+(k.id>126?' · '+idLabel(k):'')]),trendId)}</select></div>
- ${trendInfo(t)}<div class="row"><small>${themes[t.key][1]} · ${span(newest(t).week)}</small>${link('detail:'+t.id,'查看明细')}</div>${graph(t)}</section>`;
-}
-function queue(){
- const rows=ofState(queueTab).sort(byDate);
- return `<section class="panel pad queue"><div class="row"><h2>院方待办</h2>${link('list:'+queueTab,'全部')}</div>
- ${tabs(['blocked','review'].map(s=>[s,states[s]+' '+ofState(s).length]),queueTab,'queue')}
- ${rows.slice(0,2).map(t=>`<div class="task">
- <div class="row"><button class="subject" data-act="detail:${t.id}">${esc(t.title)}</button>${isLate(t)?'<span class="chip late">已逾期</span>':''}</div>
- <p title="${esc(statusText(t))}">${esc(statusText(t))}</p><div class="row"><small>${contact(t)} · ${md(t.due)} 到期</small>${actionLink(t)}</div></div>`).join('')||empty('暂无'+states[queueTab]+'事项')}</section>`;
-}
-function actionLink(t){
- if(t.state==='blocked')return link('coordinate:'+t.id,'协调批复');
- if(t.state==='open')return link('feedback:'+t.id,'填写反馈');
- return link('detail:'+t.id,t.state==='review'?'复核':'查看');
-}
-function table(rows,compact=false){
- return !rows.length?empty('暂无符合条件的事项'):`<div class="datagrid ${compact?'compact':''}"><table><thead><tr>${['督办事项','牵头科室','反馈期限','最新超时占比 / 目标','状态','操作'].map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>${rows.map(t=>{
-  const r=newest(t);
-  return `<tr><td><button class="subject" data-act="detail:${t.id}">${esc(t.title)}</button><small>${idLabel(t)}</small></td><td>${contact(t)}</td>
-  <td class="${isLate(t)?'red':''}">${md(t.due)} ${isLate(t)?'· 已逾期':''}</td>
-  <td><span class="mobile muted" style="float:left;margin-right:6px">超时占比</span><b class="${r?.full&&percent(r)>t.goal?'orange':''}">${r?pct(r):'待采集'}</b> <span class="muted">/ ${threshold(t)}</span></td>
-  <td>${badge(t)}</td><td>${actionLink(t)}</td></tr>`;
- }).join('')}</tbody></table></div>`;
-}
-function dashboard(){
- return heading('',btn('go:report','成效简报','','doc')+createBtn())+stats()+`<div class="overview">${trend()}${queue()}</div>
- <section class="panel" style="overflow:hidden"><div class="tableTitle row"><h2>重点督办</h2>${link('list:active','全部事项')}</div>${table(subset('active').sort(byPriority).slice(0,5),true)}</section>`;
-}
-function filtered(){
- const rows=page==='team'?tasks.filter(t=>t.state!=='done'):tasks;
- return rows.filter(t=>(filter==='all'||filter==='active'&&t.state!=='done'||filter==='late'&&isLate(t)||t.state===filter)
- &&(!dept||dept===t.dept)&&[t.title,t.dept,t.partner,departments[t.dept],idLabel(t)].join(' ').toLowerCase().includes(query.trim().toLowerCase())).sort(byPriority);
-}
-function register(){
- const team=page==='team';
- const choices=team?[['open','待反馈'],['blocked','待协调'],['review','已提交'],['all','全部在办']]:[['all','全部'],['active','在办'],...Object.entries(states),['late','逾期']];
- return heading(team?'各科室执行进度与协调申请':'共 '+tasks.length+' 项督办',team?'':createBtn())+`<section class="panel" style="overflow:hidden">
- <div class="row filters">${tabs(choices,filter,'filter')}<div class="tools">
- <label class="search">${icon('search')}<input type="search" id="search" placeholder="事项、编号或负责人" aria-label="搜索事项" value="${esc(query)}"></label>
- <select class="slim" aria-label="牵头科室" id="dept">${options([['','全部科室'],...Object.keys(departments).map(d=>[d,d])],dept)}</select></div></div>
- <div id="results">${table(filtered())}</div></section>`;
-}
-function metrics(){
- return heading('各项指标按自然周统计',btn('go:list','督办台账','','book'))+`<div class="metrics">${tasks.filter(t=>t.readings.length).map(t=>`
- <button class="panel pad metricCard" data-act="detail:${t.id}"><div class="row"><h3>${themes[t.key][0]}</h3>${badge(t)}</div><p class="sm muted">${idLabel(t)} · ${themes[t.key][1]}</p>
- ${trendInfo(t)}${graph(t,true)}<p class="sm muted">${span(newest(t).week)}　${newest(t).source}　·　${contact(t)}</p></button>`).join('')}</div>`;
-}
-function summary(){
- const completed=ofState('done'),b=ofState('blocked'),review=ofState('review'),o=ofState('open');
- const sections=[
-  ['一、待协调事项',b.sort(byDate)],['二、复核进度',review],['三、经复核的阶段成效',completed],['四、执行中事项',o.sort(byDate)]
- ];
- const title='门诊服务专项督办简报',sub='澄湾市人民医院　·　院长办公室　·　'+pretty(today());
- const top=`共 ${tasks.length} 项，已验收 ${completed.length} 项，待复核 ${review.length} 项，待协调 ${b.length} 项，执行中 ${o.length} 项。在办事项中有 ${subset('late').length} 项逾期。`;
- const foot='样例数据，仅供内部预览。超时占比按当周超时量除以有效总量计算，缺批不计入成效。';
- let text=`# ${title}\n\n${sub}\n\n${top}\n\n${wardSummary()}\n`,html=`<div class="strap">澄湾市人民医院 · 院长办公室</div><h2>${title}</h2><div class="sub">截至 ${pretty(today())}　·　样例数据</div><div class="box">${top}<p class="hfReport">${wardSummary()}</p></div>`;
- for(const [s,rows] of sections){
-  html+=`<h3>${s}（${rows.length} 项）</h3>`;text+=`\n## ${s}（${rows.length} 项）\n`;
-  for(const t of rows){
-   const r=newest(t),prev=prior(t);
-   const titleLine=`${idLabel(t)}　${t.title}`,by=`${contact(t)}　·　${t.state==='done'?'验收 '+md(t.logs.at(-1).date):'反馈期限 '+md(t.due)+(isLate(t)?'（逾期）':'')}`;
-   let desc=t.state==='open'?t.plan+(t.instruction?'　院办意见　'+t.instruction:'')+(t.note?'　'+t.note:''):t.note;
-   if(t.executed){
-    desc=`${md(t.executed)} 执行。${t.note}　${themes[t.key][1]}目标 ${threshold(t)}。`;
-    if(r&&r.week>=t.executed){
-     const change=prev&&percent(r)-percent(prev);
-     desc+=`${span(r.week)} ${pct(r)}（${r.n}/${r.d}），周加班 ${r.ot} 分钟，上限 ${t.cap} 分钟。`;
-     if(t.state==='done'&&prev)desc+=`较执行前 ${span(prev.week)} 的 ${pct(prev)} ${change===0?'持平':(change<0?'下降 ':'上升 ')+Math.abs(change).toFixed(1)+' 个百分点'}。`;
-     desc+=`来源为${r.source}。`;
+// 每次仅变动一项假设，其他投入保持原计划。这里算的是达标边界，不是排班。
+function requirements(s,x){
+  const {current,e}=x;
+  const out=[];
+  for(const i of indices(current.mask)){
+    const r=e.items[i];
+    const without=evaluate(e,current.mask^(1<<i));
+    const loss=current.annual-without.annual;
+    const test=(key,value)=>evaluate({...e,items:e.items.map((t,j)=>j===i?{...t,[key]:value}:t)},current.mask).annual;
+    let month=null, minimum=null;
+    if(current.annual>=s.goal&&without.annual<s.goal){
+      month=r.month;
+      while(month<12&&test('month',month+1)>=s.goal)month++;
+      let lo=0,hi=r.add;
+      while(lo<hi){
+        const mid=Math.floor((lo+hi)/2);
+        if(test('add',mid)>=s.goal)hi=mid;
+        else lo=mid+1;
+      }
+      minimum=lo;
     }
-    desc+=t.state==='review'?assess(t).reason+'，待院办复核。':'验收意见　'+t.logs.at(-1).text;
-   }
-   html+=`<div class="entry"><div class="row"><strong>${esc(titleLine)}</strong><small>${esc(by)}</small></div><p>${esc(desc)}</p></div>`;
-   text+=`\n### ${titleLine}\n\n${by}\n\n${desc}\n`;
+    out.push({i,loss,month,minimum,without});
   }
- }
- return {html:html+`<p class="sm muted" style="margin-top:14px">${foot}</p>`,text:(text+'\n'+foot+'\n').replace(/[<>\[\]]/g,c=>'&#'+c.charCodeAt(0)+';')};
+  return out;
 }
-let reportView='brief';
-function brief(){
- const title='门诊服务专项例会摘要';
- const subtitle='澄湾市人民医院 · 院长办公室　　'+pretty(today())+'　·　样例数据';
- const done=ofState('done'),comparable=done.filter(prior);
- const improved=comparable.filter(t=>percent(newest(t))<percent(prior(t))).length;
- const worse=comparable.filter(t=>percent(newest(t))>percent(prior(t))).length;
- const top=`在办 ${subset('active').length} 项，其中 ${subset('late').length} 项逾期。已验收 ${done.length} 项。`+
- (comparable.length?`与执行前相比，超时占比下降 ${improved} 项，持平 ${comparable.length-improved-worse} 项，上升 ${worse} 项。`:'')+
- (done.length>comparable.length?`另有 ${done.length-comparable.length} 项缺少可比数据。`:'');
- const notes=[];
- const add=(title,rows)=>{if(rows.length)notes.push([title,rows])};
- add('需院方协调',ofState('blocked').sort(byDate).map(t=>[t,t.note]));
- add('复核进度',ofState('review').map(t=>{
-  const r=newest(t),a=assess(t);
-  const value=r&&r.week>=t.executed&&r.full?`${pct(r)}，目标 ${threshold(t)}。`:'';
-  return [t,themes[t.key][1]+'　'+value+a.reason+(a.ok?'，待签认。':'。')];
- }));
- add('逾期执行事项',ofState('open').filter(isLate).map(t=>[t,t.instruction||t.plan]));
- add('已验收',ofState('done').map(t=>{
-  const r=newest(t),old=prior(t);
-  return [t,`${themes[t.key][1]}　${old?pct(old)+' → ':''}${pct(r)}（${r.n}/${r.d}）　周加班 ${r.ot} / ${t.cap} 分钟`];
- }));
- const footer='超时占比对比执行前最后一个完整周与验收周。加班时间按实际分钟数和上限列示。';
- let html=`<div class="strap">澄湾市人民医院 · 院长办公室</div><h2>${title}</h2><div class="sub">截至 ${pretty(today())}　·　样例数据</div><div class="box">${top}<p class="hfReport">${wardSummary()}</p></div>`;
- let text=`# ${title}\n\n${subtitle}\n\n${top}\n\n${wardSummary()}\n`;
- for(const [section,items] of notes){
-  html+=`<h3>${section}（${items.length} 项）</h3>`;
-  text+=`\n## ${section}（${items.length} 项）\n`;
-  for(const [t,body] of items){
-   const due=t.state==='done'?span(newest(t).week)+' 复测':t.state==='review'?departments[t.dept]:`${md(t.due)} 截止${isLate(t)?' · 逾期':''}`;
-   const label=t.title+' · '+t.dept;
-   html+=`<div class="entry"><div class="row"><button class="subject" data-act="detail:${t.id}">${esc(label)}</button><small>${due}</small></div><p>${esc(body)}</p></div>`;
-   text+=`\n- **${label}**　${due}　${body}\n`;
+const rangeName=p=>p.start===p.end?`${p.start} 月`:`${p.start}–${p.end} 月`;
+const bindName=p=>p.binds.map(i=>i===4?'需求':resources[i].name).join('、');
+function thresholds(s,x){
+  const {current,base,e,best}=x;
+  const checks=[];
+  const req=requirements(s,x);
+  if(current.cost>s.budget)checks.push(`当前超预算 ${current.cost-s.budget} 万元。预算内优选为${planName(best.mask)}，上限 ${best.annual} 例。`);
+  if(e.demand*12<s.goal)checks.push(`先请医务科核对需求。全年需求上限 ${e.demand*12} 例，增加资源也无法达到 ${s.goal} 例。`);
+  if(base.annual>=s.goal)checks.push(`现有资源已覆盖院内目标，按此目标无需追加投入。`);
+  for(const {i,loss,month,minimum,without} of req){
+    const r=resources[i],v=e.items[i];
+    const lead=`${r.owner}核对${r.name}`;
+    if(month!==null)checks.push(`${lead}。按计划增量，最迟 ${month} 月可用。若按 ${v.month} 月到位，每月至少需增加 ${minimum} ${r.unit}。`);
+    else if(!loss)checks.push(`${r.option}单独从当前组合中撤下，可少支出 ${v.cost} 万元，容量上限不变。`);
+    else if(without.annual>=s.goal)checks.push(`撤下「${r.option}」后仍有 ${without.annual} 例容量，达到院内目标，可少支出 ${v.cost} 万元。`);
+    else checks.push(`${lead}。若未落实，容量上限由 ${current.annual} 降至 ${without.annual} 例。`);
   }
- }
- return {html:html+`<p class="sm muted" style="margin-top:13px">${footer}</p>`,text:(text+'\n'+footer+'\n').replace(/[<>\[\]]/g,c=>'&#'+c.charCodeAt(0)+';')};
+  if(current.annual<s.goal&&e.demand*12>=s.goal){
+    const last=current.phases.at(-1);
+    const all=evaluate(e,e.allowed);
+    if(x.peak<s.goal){
+      const phase=all.phases.find(p=>p.limit*12<s.goal);
+      checks.push(`全投仍差 ${s.goal-x.peak} 例。先查 ${rangeName(phase)}的${bindName(phase)}，当期每月最多 ${phase.limit} 例。`);
+    }else if(!current.mask||current.mask!==best.mask)checks.push(`当前年末受${bindName(last)}限制。达到目标至少需 ${x.enough.cost} 万元，可比较「${planName(x.enough.mask)}」。`);
+    else checks.push(`年末受${bindName(last)}限制。需重新核对能否增加预算或提前投用。`);
+  }
+  if(!checks.length)checks.push('维持现状，先核对月度需求和实际可用资源。');
+  return checks;
 }
-const activeReport=()=>reportView==='brief'?brief():summary();
-function report(){
- return heading('',tabs([['brief','例会摘要'],['all','完整明细']],reportView,'reportView')+btn('export','导出 Markdown','','download')+btn('print','打印 / PDF','primary','print'))+`<article class="panel paper">${activeReport().html}</article>`;
+// 只改变现有显微镜净机时，检验当前方案对共享设备的依赖。
+function scopeTest(s,x){
+  const {e,current}=x;
+  const need=s.goal;
+  const at=hours=>evaluate({...e,items:e.items.map((r,i)=>i===2?{...r,base:hours}:r)},current.mask).annual;
+  const cap=e.items[2];
+  const maximum=Math.ceil(cap.each*e.demand);
+  if(at(maximum)<need){
+    const without=evaluate(e,current.mask&~4);
+    const phase=current.phases.find(p=>p.limit*12<need);
+    const binds=phase?.binds.filter(i=>i!==2).map(i=>i===4?'需求':resources[i].name);
+    return {
+      title:'只增加显微镜机时，仍无法达标',
+      detail:`其他条件不动，机时充足时全年最多 ${at(maximum)} 例。${binds?.length?`还需核对${binds.join('、')}。`:selected(current.mask,2)?`撤下设备投入后上限为 ${without.annual} 例。`:'需同步核对其他限制条件。'}`,
+      minimum:null
+    };
+  }
+  let lo=0,hi=maximum;
+  while(lo<hi){
+    const mid=Math.floor((lo+hi)/2);
+    if(at(mid)>=need)hi=mid;
+    else lo=mid+1;
+  }
+  if(!lo)return {title:'当前组合不依赖原有显微镜机时',detail:`计入拟购设备后，原有机时降至零仍可支持 ${at(0)} 例。请核实交付及验收日期。`,minimum:0};
+  const difference=cap.base-lo;
+  return {title:`现有显微镜每月至少要留出 ${lo} 小时`,
+    detail:`${difference>=0?`当前 ${cap.base} 小时，余量 ${difference} 小时。`:`当前 ${cap.base} 小时，还差 ${-difference} 小时。`}其他条件不变，若只有 ${lo-1} 小时，全年上限为 ${at(lo-1)} 例。`,
+    minimum:lo};
+}
+// 争取原有设备的共享时段是谈判条件，未经确认不把它计入当前可用资源。
+function sharingOption(s,x){
+  if(s.scenario!=='share'||x.best.annual>=s.goal)return null;
+  const choices=x.plans.filter(p=>!selected(p.mask,2)&&p.cost<=s.budget).map(p=>{
+    const {minimum}=scopeTest(s,{...x,current:p});
+    if(minimum===null||minimum>s.items[2].base)return null;
+    const extra=minimum-x.e.items[2].base;
+    return {plan:p,minimum,extra};
+  }).filter(Boolean).sort((a,b)=>a.extra-b.extra||a.plan.cost-b.plan.cost);
+  if(!choices.length)return null;
+  const {plan,minimum,extra}=choices[0];
+  return {title:`能否每月协调回 ${extra} 小时现有机时？`,
+    detail:`若能确保每月 ${minimum} 小时，改选「${planName(plan.mask)}」可用 ${plan.cost} 万元达标。需先确认借用科室的影响和协调成本。`,
+    extra,minimum,plan};
+}
+function frontier(s,x){
+  if(x.base.annual>=s.goal)return '维持现状即可覆盖年度目标。';
+  if(!x.enough)return `全部投入也只能支持 ${x.peak} 例，距目标还差 ${s.goal-x.peak} 例。`;
+  const extra=x.enough.cost-s.budget;
+  if(extra<=0)return `达到 ${s.goal} 例目标，最低投入 ${x.enough.cost} 万元。`;
+  if(x.next&&x.next.cost<x.enough.cost)return `再增 ${x.next.cost-s.budget} 万元可到 ${x.next.annual} 例，达标需 ${x.enough.cost} 万元。`;
+  return `达到目标需 ${x.enough.cost} 万元，预算还差 ${extra} 万元。`;
+}
+function insight(s,x){
+  const {base,current,best,plans,e}=x;
+  if(current.cost>s.budget)return `超出预算 ${current.cost-s.budget} 万元。改选「${planName(best.mask)}」可在预算内支持 ${best.annual} 例。`;
+  if(current.mask!==best.mask){
+    const change=best.annual-current.annual;
+    const diff=current.cost-best.cost;
+    const capacity=change>0?`多支持 ${change} 例`:change===0?'容量相同':`仍能达到 ${s.goal} 例目标`;
+    return `改选「${planName(best.mask)}」${diff>0?`可少花 ${diff} 万元，`:diff<0?`需多投 ${-diff} 万元，`:'投入相同，'}${capacity}。`;
+  }
+  if(base.annual>=s.goal)return `零追加已达标。实际容量还需用各月同期可用时段复核。`;
+  if(e.demand*12<s.goal)return `需求上限为 ${e.demand*12} 例。先核对转诊和接诊记录，再讨论扩容。`;
+  if(!current.mask)return `现有资源受${bindName(base.phases[0])}限制。当前预算内没有能提高容量的组合。`;
+  if(s.scenario==='delay'&&selected(current.mask,0))return `团队 ${e.items[0].month} 月到岗，比原计划少支持 ${evaluate(effective({...s,scenario:'base'}),current.mask).annual-current.annual} 例。`;
+  if(s.scenario==='or')return `新增时段未落实，现有手术室每月最多支持 ${base.phases[0].caps[1]} 例。`;
+  const scope=plans.find(p=>p.mask===4);
+  if(!selected(current.mask,2)&&scope.annual===base.annual)
+    return `单买显微镜需 ${scope.cost} 万元，全年容量仍为 ${base.annual} 例。现阶段受${bindName(base.phases[0])}限制。`;
+  const biggest=plans.filter(p=>indices(p.mask).length===1&&p.cost<=s.budget).sort((a,b)=>b.annual-a.annual)[0];
+  if(indices(current.mask).length>1&&biggest&&current.annual>biggest.annual)return `比单项投入中容量最高的「${planName(biggest.mask)}」多支持 ${current.annual-biggest.annual} 例。`;
+  return `原有${bindName(base.phases[0])}限制承接能力。投入后年末每月上限 ${current.phases.at(-1).limit} 例。`;
+}
+
+</script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+const glyph={
+  file:'M6 3h8l5 5v13H5V3z M14 3v6h5M9 13h6m-6 4h4',
+  reset:'M4 10a8 8 0 1 1 1.5 7M4 4v6h6',
+  sliders:'M3 7h5m4 0h9M3 17h9m4 0h5M12 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+  spark:'M3 17l6-6 4 4 8-9m-6 0h6v6',
+  check:'M5 12l4 4L19 6',
+  info:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18ZM12 11v5m0-9v.3',
+  arrow:'M5 12h14m-6-6 6 6-6 6',
+  close:'M6 6l12 12m0-12L6 18',
+  down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6ZM17 10.5h.5'
+};
+const icon=(name,size=17)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyph[name]}"/></svg>`;
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+$('waves').innerHTML=Array.from({length:32},(_,i)=>`<path d="M${10+i*3} 269 C ${195+i*5} ${130+i*5} ${229+i*5} ${345-i*8} ${295+i*5} ${115-i*4} S ${476+i*6} -20 550 8" stroke="#a2edd6" fill="none" opacity="${.07+i*.002}" stroke-width="1"/>`).join('');
+$('scenario').innerHTML=scenarios.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');
+$('choices').innerHTML=resources.map((r,i)=>`<label class="opt" id="opt${i}"><input type="checkbox" id="check${i}" data-check="${i}"><span class="detail"><b>${r.option}</b><small id="detail${i}"></small></span><strong id="price${i}"></strong></label>`).join('');
+let s=defaults(),x,noticeTimer;
+const modal=$('modal');
+const money=n=>`${n} 万元`;
+const delta=n=>n>0?'+'+n:String(n);
+const scenario=()=>scenarios.find(a=>a[0]===s.scenario);
+const funding=p=>p.cost>s.budget?`超预算 ${p.cost-s.budget} 万元`:p.annual>=s.goal?'达到目标':`距目标差 ${s.goal-p.annual} 例`;
+function titleOf(p){
+  if(p.mask===0)return '维持现有配置';
+  if(p.mask===3)return '增配团队，增加手术时段';
+  if(indices(p.mask).length===1)return resources[indices(p.mask)[0]].option;
+  return `投入${indices(p.mask).map(i=>resources[i].short).join('、')}`;
+}
+function displayName(p){
+  if(!p.mask)return '维持现状';
+  return indices(p.mask).length===1?resources[indices(p.mask)[0]].option:planName(p.mask);
+}
+function notify(text){
+  clearTimeout(noticeTimer);
+  $('message').textContent=text;
+  noticeTimer=setTimeout(()=>$('message').textContent='',2400);
+}
+function featured(){
+  const masks=[0,1,2,4,8,x.best.mask,x.current.mask];
+  if(x.enough&&x.enough.cost>s.budget)masks.push(x.enough.mask);
+  if(!masks.includes(3))masks.push(3);
+  return [...new Set(masks)].map(m=>x.plans.find(p=>p.mask===m)).filter(Boolean);
+}
+function graph(plans){
+  const max=Math.max(s.goal,...plans.map(p=>p.annual))*1.04;
+  return `<div class="tr labels"><span>方案</span><span>万元</span><span>容量上限</span><span>例 / 年</span><span>增量</span></div>`+
+    plans.map(p=>{
+      const best=p.mask===x.best.mask,current=p.mask===x.current.mask,over=p.cost>s.budget;
+      const cls=best?'max':current?'manual':'';
+      const badge=best?'优选':over?'超支':current?'选中':'';
+      const gain=p.annual-x.base.annual;
+      return `<button class="tr pl" data-plan="${p.mask}" aria-pressed="${current}" aria-label="比较${displayName(p)}，${p.cost}万元，${p.annual}例，${funding(p)}">
+        <span class="label">${displayName(p)}${badge?`<span class="tag ${over?'over':''}">${badge}</span>`:''}</span><span class="${over?'warn':''}">${p.cost}</span>
+        <span class="bar"><i class="${cls}" style="width:${p.annual*100/max}%"></i><em style="left:${s.goal*100/max}%"></em></span>
+        <span class="volume">${p.annual}</span><span class="${gain?'gain':''}">${!p.mask?'—':delta(gain)}</span></button>`;
+    }).join('');
+}
+const phaseHeaders=['时段','团队','手术室','显微镜','床位','需求','月上限','合计'];
+const phaseRow=p=>[rangeName(p),...p.caps,p.limit,p.limit*(p.end-p.start+1)];
+function table(headers,rows,classes=()=>''){
+  return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((row,i)=>`<tr>${row.map((c,j)=>`<td class="${classes(i,j)}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const phaseTable=()=>table(phaseHeaders,x.current.phases.map(phaseRow),(i,j)=>x.current.phases[i].binds.includes(j-1)?'limit':'');
+const caution='到位月份和最低增量分别测算，每次只改变一个条件，不能同时放宽。';
+const list=items=>`<ul>${items.map(l=>`<li>${l}</li>`).join('')}</ul>`;
+function audit(){
+  const {current}=x;
+  const req=requirements(s,x);
+  const open=$('proofDetail')?.open;
+  $('audit').innerHTML=`<div class="line"><div><h2>哪些条件决定结果</h2><p class="sub" style="margin-top:4px">${displayName(current)} · 按投入生效月份分段，单位为例</p></div><button class="link" data-do="edit">调整到位月份与用量 ${icon('arrow',15)}</button></div>
+  <div class="auditcols"><div>${phaseTable()}<p class="small expl"><span class="warn">浅橙色</span>标出当月限制条件。${current.phases.map(p=>`${p.limit} 例 × ${p.end-p.start+1} 个月`).join(' ＋ ')} ＝ ${current.annual} 例。</p>
+  <details id="proofDetail" ${open?'open':''}><summary>逐项核算可用资源</summary>${calculation()}</details></div>
+  <div class="proof"><h3>会前核实</h3>${list(thresholds(s,x))}${req.some(r=>r.month!==null)?`<p class="small expl">${caution}</p>`:''}</div></div>`;
+}
+function calculation(){
+  return x.current.phases.map(p=>`<p class="small expl"><b>${rangeName(p)}</b>　${x.e.items.map((a,i)=>{
+    const add=selected(x.current.mask,i)&&a.month<=p.start;
+    return `${resources[i].name} ${add?`(${a.base} + ${a.add})`:a.base} ÷ ${a.each} → ${p.caps[i]}`;
+  }).join('，')}，需求 ${x.e.demand}，取最小值 ${p.limit}。</p>`).join('');
+}
+function negotiate(){
+  const opt=sharingOption(s,x);
+  if(!opt)return;
+  const max=s.items[2].base-x.e.items[2].base;
+  show('先核对可协调的机时',`<div class="box">试算「${displayName(opt.plan)}」，保留现有显微镜。每月需争取至少 ${opt.extra} 小时，全年协调成本最多可用 ${s.budget-opt.plan.cost} 万元。</div>
+    <div class="fields" style="margin-top:18px"><label class="sub">每月协调回<span class="num"><input aria-label="每月协调回的机时" id="hoursBack" type="number" value="${opt.extra}" min="0" max="${max}" step="1" required>小时</span></label>
+    <label class="sub">年协调成本<span class="num"><input aria-label="年协调成本" id="extraCost" type="number" min="0" max="9999" value="0" step="1" required>万元</span></label></div>
+    <div id="negotiated" aria-live="polite"></div>
+    <p class="small expl">请设备科和借用科室共同核对冲突时段、对方损失及补偿安排。此处仅做对照，关闭后主方案保持不变。</p>`,
+    '<button class="btn" data-do="stress">看其他条件</button><button class="btn primary" data-do="close">返回比选</button>');
+  const update=()=>{
+    if(!$('hoursBack').validity.valid||!$('extraCost').validity.valid){
+      $('negotiated').textContent=`机时请输入 0 至 ${max} 的整数，成本请输入 0 至 9999 的整数。`;
+      return;
+    }
+    const hours=$('hoursBack').valueAsNumber,extra=$('extraCost').valueAsNumber;
+    const adjusted={...x.e,items:x.e.items.map((r,i)=>i===2?{...r,base:r.base+hours}:r)};
+    const result=evaluate(adjusted,opt.plan.mask);
+    result.cost+=extra;
+    $('negotiated').innerHTML=table(['方案','万元','年度容量','结果'],[x.best,result].map((p,i)=>[i?'协调后':'当前优选',p.cost,p.annual+' 例',funding(p)]))+
+    `<p class="expl">每月净机时 ${adjusted.items[2].base} 小时。${result.cost>s.budget?'已超过预算上限。':`预算还剩 ${s.budget-result.cost} 万元。`}${result.annual<s.goal?`距目标还差 ${s.goal-result.annual} 例。`:'容量可覆盖目标。'}</p>`;
+  };
+  $('hoursBack').oninput=$('extraCost').oninput=update;
+  update();
+}
+function showPivot(){
+  const shared=sharingOption(s,x);
+  const test=shared||scopeTest(s,x);
+  $('pivot').innerHTML=`<div class="scope">${icon('sliders',22)}</div><div><h3>${test.title}</h3><p>${test.detail}</p></div><button class="link" data-do="stress">看条件变化 ${icon('arrow',15)}</button>`;
+  if(shared){
+    const button=$('pivot').querySelector('button');
+    button.dataset.do='negotiate';
+    button.innerHTML='试算协调成本 '+icon('arrow',15);
+  }
+}
+function stress(){
+  const rows=scenarios.map(([id,name])=>{
+    const y=solve({...s,scenario:id,mask:null});
+    const p=y.best, locked=Boolean(x.current.mask&~y.e.allowed);
+    const fixed=locked?'不可选':evaluate(y.e,x.current.mask).annual+' 例';
+    return `<button class="stressrow" data-scenario="${id}" aria-pressed="${s.scenario===id}"><span>${name}</span><span>${fixed}</span><span>${displayName(p)}<small>${p.cost} 万元</small></span><b class="${p.annual<s.goal?'warn':'teal'}">${p.annual} 例</b>${icon('arrow',15)}</button>`;
+  }).join('');
+  show('条件变化后还值得投吗',`<div class="box">保持预算 ${s.budget} 万元与目标 ${s.goal} 例。每行只改变原计划的一项条件，对比沿用「${displayName(x.current)}」与重新择优的结果。</div><div class="stressrow labels"><span>条件</span><span>沿用组合</span><span>预算内优选</span><span>优选上限</span></div>${rows}<p class="small expl">点选一行，按该条件重新择优。沿用组合只算容量，若投入超支则无法按现有预算实施。</p>`);
 }
 function render(){
- chrome();
- main.innerHTML=({home:dashboard,list:register,team:register,metrics,report,doctor,cases,handoff})[page]();
- drawPlots();
- if(page==='handoff')revealHandoff();
- if(page==='doctor'){
-  const slot=$('.slot.active'),list=$('.drSlots');
-  if(slot&&list)list.scrollLeft=slot.getBoundingClientRect().left-list.getBoundingClientRect().left-6;
- }
+  x=solve(s);
+  const {base,best,current,e}=x;
+  const optimal=current.mask===best.mask;
+  const over=current.cost>s.budget;
+  for(const key of ['goal','budget'])if(document.activeElement!==$(key))$(key).value=s[key];
+  $('slider').max=Math.max(150,s.items.reduce((n,r)=>n+r.cost,0),Math.ceil(s.budget/50)*50);
+  $('slider').value=s.budget;
+  $('scale').textContent=$('slider').max+' 万';
+  $('scenario').value=s.scenario;
+  $('mode').textContent=s.mask===null?'随条件自动择优':'保留手选组合';
+  $('scenarioText').textContent=scenario()[2];
+  e.items.forEach((r,i)=>{
+    const dis=!selected(e.allowed,i);
+    $('check'+i).disabled=dis;
+    $('check'+i).checked=selected(current.mask,i);
+    $('opt'+i).classList.toggle('off',dis);
+    $('detail'+i).textContent=dis?'本次不提供新增时段':r.month>12?'本年度内无法到位':`${r.month} 月起 · 每月增加 ${r.add} ${resources[i].unit}`;
+    $('price'+i).innerHTML=`${r.cost}<i>万</i>`;
+  });
+  $('used').innerHTML=`<span>已选 <b>${current.cost}</b> 万元</span><span class="${over?'danger':'teal'}">${over?'超出':'剩余'} ${money(Math.abs(s.budget-current.cost))}</span>`;
+  $('headline').innerHTML=`<div class="eyebrow"><b class="${over||current.annual<s.goal?'alert':''}">${icon(over||current.annual<s.goal?'info':'check',14)} ${funding(current)}</b>${optimal?'预算内优选':'自选方案'}<span>·</span>${scenario()[1]}</div>
+    <div class="line headline"><div><h2>${titleOf(current)}</h2><p>投入 ${money(current.cost)}，较现状${current.annual===base.annual?'容量不变':`每年可多支持 ${current.annual-base.annual} 例`}。</p></div>
+    <div class="result"><span>年度容量上限</span><strong>${current.annual}</strong>例</div></div>
+    <div class="reason">${icon('info',17)}<span>${insight(s,x)}</span>${!optimal?'<button data-do="best">采用优选</button>':''}</div>`;
+  $('target').innerHTML=`<i class="mark"></i>目标 ${s.goal} 例`;
+  const focused=document.activeElement?.dataset.plan;
+  $('compare').innerHTML=graph(featured());
+  if(focused!==undefined&&!modal.open)document.querySelector(`[data-plan="${focused}"]`)?.focus({preventScroll:true});
+  $('frontier').textContent=frontier(s,x);
+  $('showall').innerHTML=`全部 ${x.plans.length} 种组合 ${icon('arrow',15)}`;
+  audit();
+  showPivot();
 }
-function navigate(next,s='all'){
- if(next==='cases'&&page!=='cases')caseFilter='all';
- if(next!=='handoff')acting='doc';
- const hash=clinicPages.includes(next)?'#'+next:'';
- if(location.hash!==hash){try{history.replaceState(null,'',location.href.split('#')[0]+hash)}catch{/* 本地文件也可通过导航切换 */}}
- page=next;filter=next==='team'?'open':s;dept='';query='';
- render();window.scrollTo(0,0);
+const limits={demand:[0,999,1],base:[0,9999,1],each:[0.1,999,0.1],cost:[0,999,1],add:[0,9999,1],month:[1,12,1]};
+function field(id,key,title,num){
+  const [min,max,step]=limits[key];
+  return `<label>${title}<input name="${id}" type="number" inputmode="${step===1?'numeric':'decimal'}" min="${min}" max="${max}" step="${step}" required value="${num}"></label>`;
 }
+function show(title,body,footer=''){
+  modal.innerHTML=`<div class="line dialoghead"><h2 id="modalTitle">${title}</h2><button class="iconbtn" data-do="close" aria-label="关闭">${icon('close',21)}</button></div><div class="dialogbody">${body}</div>${footer?`<div class="dialogfoot">${footer}</div>`:''}`;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+}
+const cancel='<button class="btn" data-do="close">取消</button>';
+function edit(){
+  show('测算依据',`<form id="assumptions">
+    <div class="box">使用科室现有月度汇总数。以下填原计划值，条件变化在此基础上另算。金额为本年度新增支出，含投用配套成本。</div>
+    <h3>现有资源</h3><p class="sub">仅计入同一类显微修复手术可实际占用的净资源。每例耗用可保留一位小数。</p>
+    ${resources.map((r,i)=>`<div class="editrow base"><div><b>${r.name} · ${r.owner}</b><small>${r.source}</small></div>${field('base'+i,'base',`每月可用 / ${r.unit}`,s.items[i].base)}${field('each'+i,'each',`每例耗用 / ${r.unit}`,s.items[i].each)}</div>`).join('')}
+    <div class="editrow base"><div><b>可承接需求 · 医务科</b><small>按同口径接诊和转诊汇总去重估计</small></div>${field('demand','demand','每月需求 / 例',s.demand)}</div>
+    <h3>备选投入</h3>
+    ${resources.map((r,i)=>`<div class="editrow"><div><b>${r.option}</b></div>${field('cost'+i,'cost','支出 / 万元',s.items[i].cost)}${field('add'+i,'add',`月增 / ${r.unit}`,s.items[i].add)}${field('month'+i,'month','生效月份',s.items[i].month)}</div>`).join('')}
+    <h3>如何比较</h3><p class="sub">${rule} ${boundary}</p>
+  </form>`,cancel+'<button class="btn primary" type="submit" form="assumptions">应用并重算</button>');
+}
+const rule='每月各项资源除以每例耗用，分别向下取整，与需求一起取最小值，再累加全年。预算内优先达标，达标后选成本最低的组合。无法达标时选容量最高的组合，同容量选成本较低者。';
+const boundary='假定同月资源时段可匹配，需求不跨月结转，人员资质、安全储备与质量条件由院方另行核实。容量上限不代表实际手术量、收益或专科评审结果。';
 
 
-let toastTimer,returnId=null;
-function toast(message){
- clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;
- toastTimer=setTimeout(()=>$('#toast').hidden=true,2600);
+function reportSections(){
+  const {current,base,best,e}=x;
+  const checks=thresholds(s,x);
+  const scope=scopeTest(s,x);
+  checks.push(scope.title+'。'+scope.detail);
+  const shared=sharingOption(s,x);
+  if(shared)checks.push(shared.title+shared.detail);
+  if(requirements(s,x).some(r=>r.month!==null))checks.push(caution);
+  const intro=`澄湾市人民医院 · 虚构数据　｜　${scenario()[1]}　｜　预算 ${money(s.budget)}　｜　院内目标 ${s.goal} 例`;
+  const summary=`${displayName(current)}，${funding(current)}。投入 ${money(current.cost)}，全年容量上限 ${current.annual} 例，较现状 ${base.annual} 例增加 ${current.annual-base.annual} 例。`;
+  const alt=`预算内优选为「${displayName(best)}」，支出 ${money(best.cost)}，上限 ${best.annual} 例。${frontier(s,x)}`;
+  const cols=['资源','现有/月','每例用量','备选月增','到位','万元','本次采用'];
+  const inputs=e.items.map((r,i)=>{
+    const unit=resources[i].unit;
+    return [resources[i].name,`${r.base} ${unit}`,`${r.each} ${unit}`,r.add+' '+unit,r.month>12?'次年':r.month+' 月',r.cost,!selected(e.allowed,i)?'未获批':selected(current.mask,i)?'是':'否'];
+  });
+  const foot=`按当前条件列示，月需求 ${e.demand} 例。${rule} ${boundary}`;
+  const title='2027 年手外科显微修复建设决策单';
+  return {title,intro,summary,alt,cols,inputs,foot,checks};
 }
-function show(title,body,footer='',drawer=false,back=null){
- returnId=back;
- modal.className=drawer?'drawer':'';
- modal.innerHTML=`<form id="editor"><div class="row modalHead"><h2 id="modalTitle">${title}</h2>${ib('close','关闭','close')}</div><div class="dialogBody">${body}</div>
- <p id="formErr" role="alert" hidden></p>${footer?`<div class="tools modalFoot">${footer}</div>`:''}</form>`;
- if(!modal.open)modal.showModal();
- modal.scrollTop=0;
- drawPlots();
+function reportHTML(){
+  const {title,intro,summary,alt,cols,inputs,foot,checks}=reportSections();
+  return `<div class="brief"><h2>${title}</h2><p class="small">${intro}</p><div class="box"><b>${summary}</b><p>${insight(s,x)}</p></div>
+    <p style="margin-top:9px">${alt}</p><h3>投入前需确认</h3>${list(checks)}
+    <h3>全年容量分解 · 例</h3>${phaseTable()}<h3>资源与成本口径</h3>
+    ${table(cols,inputs)}<p class="small expl">${foot}</p></div>`;
 }
-function editor(title,body,confirm,action,t,fromDetail=false,danger=false){
- show(title,`<div class="fields">${t?`<div class="box full"><b>${esc(t.title)}</b><p class="muted">${idLabel(t)}　·　${contact(t)}　·　${states[t.state]}</p></div>`:''}${body}</div>`,
- btn('close','取消')+`<button class="btn ${danger?'danger':'primary'}" type="submit">${confirm}</button>`,false,fromDetail?t.id:null);
- $('#editor').dataset.action=action;
- $('#editor').dataset.id=t?.id??'';
+const mdTable=(headers,rows)=>[headers,headers.map(()=>'---'),...rows].map(row=>'| '+row.join(' | ')+' |').join('\n');
+function markdown(){
+  const {title,intro,summary,alt,cols,inputs,foot,checks}=reportSections();
+  return [`# ${title}`,intro,`**${summary}**`,insight(s,x),alt,'## 投入前需确认',checks.map(c=>`- ${c}`).join('\n'),'## 全年容量分解 · 例',mdTable(phaseHeaders,x.current.phases.map(phaseRow)),'## 资源与成本口径',mdTable(cols,inputs),foot].join('\n\n')+'\n';
 }
-function error(text){const p=$('#formErr');p.hidden=false;p.textContent=text;p.scrollIntoView({block:'nearest'})}
-function detail(t){
- const r=newest(t),[short,metric,source,definition]=themes[t.key],a=assess(t);
- let controls='';
- if(t.state==='open')controls=btn('feedback:'+t.id,'填写反馈','primary');
- if(t.state==='blocked')controls=btn('coordinate:'+t.id,'协调批复','primary');
- if(t.state==='review'){
-  controls=btn('return:'+t.id,'退回整改')+btn('record:'+t.id,r&&r.week>=t.executed?'核对数据':'登记复测',a.ok?'':'primary')+
-   (a.ok?btn('accept:'+t.id,'复核验收','primary','check'):'');
- }
- if(t.state==='done')controls=btn('go:report','查看简报','primary','doc');
- show('督办详情',`<div class="flex">${badge(t)}<small>${idLabel(t)}</small>${isLate(t)?'<span class="chip late">已逾期</span>':''}</div>
- <h2 class="detailTitle">${esc(t.title)}</h2><p class="muted">${contact(t)} 牵头${t.partner?'　·　'+esc(t.partner)+' 协作':''}</p>
- <div class="section"><div class="row"><h3>交办要求</h3><small>反馈期限　${t.due}</small></div><p>${esc(t.plan)}</p>
- ${t.instruction?`<div class="box done" style="margin:10px 0"><b>院办意见</b><p>${esc(t.instruction)}</p></div>`:''}
- ${t.note?`<div class="box ${t.state==='blocked'?'blocked':''}" style="margin-top:12px"><b>${t.state==='blocked'?'协调申请':'科室反馈'}</b><p>${esc(t.note)}</p></div>`:''}</div>
- <section class="section"><div class="row"><h3>${short} · ${metric}</h3><small>${r?source:'目标 '+threshold(t)}</small></div>
- ${r?trendInfo(t)+`<div class="row sm muted"><span>${span(r.week)}　·　${r.n} / ${r.d}${!r.full?'（批次不完整）':''}</span><span>周加班 ${r.ot} 分钟 / 上限 ${t.cap} 分钟</span></div>${graph(t)}`:`<p>尚无复测记录　·　周加班上限 ${t.cap} 分钟</p>`}
- ${t.executed?`<div class="box ${a.ok?'done':'blocked'}"><b>${t.state==='done'?'已验收':a.reason}</b>　执行日期 ${t.executed}</div>`:''}
- <details><summary>统计口径与原始汇总</summary><p>${definition}　数据来源为${source}及考勤汇总。</p>
- ${r?`<table class="facts"><thead><tr><th>周起始</th><th>超时 / 总量</th><th>占比</th><th>加班（分）</th></tr></thead><tbody>${[...t.readings].reverse().map(v=>`<tr><td>${md(v.week)}</td><td>${v.n} / ${v.d}</td><td>${pct(v)}</td><td>${v.ot}</td></tr>`).join('')}</tbody></table>`:''}</details></section>
- <section class="section"><h3 style="margin-bottom:14px">办理记录</h3>${[...t.logs].reverse().map(l=>`<div class="record"><b>${esc(l.name)}</b><small>${l.date}</small><p>${esc(l.text)}</p></div>`).join('')}</section>`,controls,true);
+function download(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([markdown()],{type:'text/markdown;charset=utf-8'}));
+  a.download='手外科显微修复建设决策单-2027.md';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
-const field=(label,name,attrs='',val='',wide=false)=>`<label class="${wide?'full':''}">${label}<input name="${name}" ${attrs} value="${esc(val)}" required></label>`;
-const area=(label,name,placeholder='',val='',required=true)=>`<label class="full">${label}<textarea name="${name}" placeholder="${esc(placeholder)}" maxlength="260" ${required?'required':''}>${esc(val)}</textarea></label>`;
-const select=(label,name,items,value,wide=false)=>`<label class="${wide?'full':''}">${label}<select name="${name}" required>${options(items,value)}</select></label>`;
-const dueDate=(val=shift(today(),3))=>field('反馈期限','due',`type="date" min="${today()}"`,val);
-const num=(title,name,val,max=999999)=>field(title,name,`type="number" min="0" max="${max}"`,val);
-const dayInput=(min,max)=>`type="date" min="${min}" max="${max}"`;
-const recommended=k=>tasks.find(t=>t.key===k&&t.id<=126);
-function newItem(){
- editor('新建督办',field('督办事项','title','maxlength="42" placeholder="请输入事项名称"','',true)+
- select('牵头科室 / 负责人','dept',Object.keys(departments).map(d=>[d,d+' · '+departments[d]]),'门诊部')+dueDate()+
- `<label class="full">协作科室（选填）<input name="partner" maxlength="40" placeholder="协作科室名称"></label>`+
- area('交办要求','plan','需采取的措施和反馈内容')+
- select('复核指标','key',Object.entries(themes).map(([k,v])=>[k,v[0]+' · '+v[1]]),'ped',true)+
- field('超时占比上限（%）','goal','type="number" min="0" max="100" step="0.1"',15)+num('周加班上限（分钟）','cap',50),
- '确认交办','create');
- $('#editor').elements.key.onchange=e=>{
-  const original=recommended(e.target.value),f=e.target.form.elements;
-  f.goal.value=original.goal;f.cap.value=original.cap;
- };
+function change(mask){
+  s.mask=mask;
+  if(modal.open)modal.close();
+  render();
 }
-function feedback(t,back){
- editor('科室反馈',`<div class="full">${esc(t.plan)}</div>`+
- (t.instruction?`<div class="box done full"><b>院办意见</b><p>${esc(t.instruction)}</p></div>`:'')+
- select('办理情况','status',[['progress','执行中'],['coord','申请院方协调'],['executed','已执行，提交复核']],'progress',true)+
- `<div id="execDay" class="full" hidden>${field('实际执行日期','executed',dayInput(t.reassigned||t.created,today()),today())}</div>`+
- area('反馈内容','note','工作进度或需要院方协调的事项'),'提交反馈','feedback',t,back);
- $('#editor').elements.status.onchange=e=>$('#execDay').hidden=e.target.value!=='executed';
-}
-function approveForm(t,back){
- const r=newest(t);
- editor('复核验收',`<div class="box done full"><b>${span(r.week)}　${themes[t.key][1]}</b><p>${pct(r)}（${r.n}/${r.d}）　目标 ${threshold(t)}</p><p>周加班 ${r.ot} 分钟　上限 ${t.cap} 分钟</p></div>`+
- area('验收意见','note','','复测达标，按现行方案继续执行。')+
- '<label class="check full"><input type="checkbox" name="verified" required>已核对执行日期、完整周数据及工时记录</label>',
- '确认验收','accept',t,back);
-}
-function reassign(t,back,coord){
- editor(coord?'协调批复':'退回整改',`<div class="box full ${coord?'':'blocked'}">${esc(coord?t.note:assess(t).reason)}</div>`+
- area(coord?'批复意见':'整改要求','note',coord?'明确协调结果及执行安排':'请填写需要重新核实或调整的事项')+
- dueDate()+'<div class="full sm muted">提交后由'+contact(t)+' 继续办理。</div>',
- coord?'确认批复':'确认退回',coord?'coordinate':'return',t,back);
-}
-function record(t,back){
- const last=shift(monday(today()),-7),r=newest(t);
- const start=r&&r.week>=t.executed?r.week:last;
- if(start<t.executed){
-  const next=monday(t.executed)===t.executed?t.executed:shift(monday(t.executed),7);
-  show('尚未满一个统计周',`执行日期为 ${t.executed}。首个完整统计周为 ${span(next)}，${shift(next,7)} 起可登记复测。`,btn('close','返回','primary'),false,t.id);
-  return;
- }
- const weeks=[];
- for(let s=last;s>=start&&weeks.length<52;s=shift(s,-7))weeks.push([s,span(s)+'（'+s.slice(0,4)+' 年）']);
- const existing=r?.week===start?r:null;
- editor('复测数据核对',`<div class="full"><b>${themes[t.key][1]}</b><p class="sm muted">${themes[t.key][3]}</p></div>`+
- select('统计周','week',weeks,start,true)+num('超时量','n',existing?.n)+field('有效总量','d','type="number" min="1" max="999999"',existing?.d)+
- num('周加班（分钟）','ot',existing?.ot)+select('数据完整性','full',[['no','缺少批次'],['yes','批次完整']],existing?.full?'yes':'no')+
- area('核对说明','note','数据来源、补齐或修正原因'),
- '保存复测','record',t,back);
- const f=$('#editor').elements;
- f.week.onchange=()=>{
-  const restore=existing&&f.week.value===existing.week;
-  for(const key of ['n','d','ot'])f[key].value=restore?existing[key]:'';
-  f.full.value=restore&&existing.full?'yes':'no';
- };
-}
-function settings(){
- show('工作区设置',`<div class="stack"><h3>澄湾市人民医院　·　${atClinic()?'手外科门诊':'门诊服务专项'}</h3><p>${atClinic()?staff(acting):'周岚　院长办公室'}</p><div class="box">数据来源　样例数据<p>保存位置　${persistent?'此浏览器的本地存储':'浏览器未启用本地存储，仅本次有效'}</p></div><p class="muted">仅限虚构数据，请勿录入真实患者或员工资料。</p></div>`,
- btn(atClinic()?'resetClinic':'reset','恢复初始数据')+btn('close','完成','primary'));
-}
-function alerts(){
- const late=subset('late').sort(byDate);
- show('逾期提醒',`<div class="stack">${late.map(t=>`<div class="box row"><div><b>${esc(t.title)}</b><p>${contact(t)} · ${md(t.due)} 到期</p></div>${link('detail:'+t.id,'查看')}</div>`).join('')||empty('当前没有逾期事项')}</div>`,btn('close','关闭'));
-}
-
-
-function transact(action,t,f){
- const now=today();
- const log=(name,text)=>t.logs.push({date:now,name,text});
- const office='院长办公室 · ';
- if(action==='create'){
-  const item={id:Math.max(...tasks.map(t=>t.id))+1,...f,cap:+f.cap,goal:+f.goal,state:'open',created:now,executed:'',note:'',readings:[],logs:[{date:now,name:office+'交办',text:f.plan}]};
-  tasks.unshift(item);return item;
- }
- if(action==='feedback'&&t.state==='open'){
-  if(f.status==='executed'&&(f.executed<(t.reassigned||t.created)||f.executed>today()))throw Error('请核对实际执行日期');
-  t.note=f.note;
-  if(f.status==='coord'){t.state='blocked';log(t.dept+' · 申请协调',f.note)}
-  if(f.status==='progress')log(t.dept+' · 进度反馈',f.note);
-  if(f.status==='executed'){
-   t.state='review';t.executed=f.executed;
-   log(t.dept+' · 已执行',f.executed+'　'+f.note);
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');
+  if(!b)return;
+  if(b.dataset.plan!==undefined){change(Number(b.dataset.plan));return}
+  if(b.dataset.scenario){s.scenario=b.dataset.scenario;change(null);return}
+  switch(b.dataset.do){
+    case 'stress':stress();break;
+    case 'negotiate':negotiate();break;
+    case 'best':change(null);notify('已按预算与目标自动择优');break;
+    case 'clear':change(0);break;
+    case 'close':modal.close();break;
+    case 'reset':show('恢复初始数据','<p>本次修改的预算、资源参数和投入选择将恢复为初始值。</p>',cancel+'<button class="btn primary" data-do="restore">确认恢复</button>');break;
+    case 'restore':s=defaults();change(null);notify('已恢复初始数据');break;
+    case 'edit':edit();break;
+    case 'all':show('全部投入组合',`<p class="sub">按目标和成本排序 · 预算 ${money(s.budget)} · 目标 ${s.goal} 例。点选任一方案可查看限制条件。</p><div class="compare">${graph(x.plans)}</div>`);break;
+    case 'report':show('上会材料',reportHTML(),`<button class="btn" data-do="export">${icon('down')}导出 Markdown</button><button class="btn primary" data-do="print">${icon('print')}打印 / PDF</button>`);break;
+    case 'print':window.print();break;
+    case 'export':download();break;
   }
- }else if(action==='coordinate'&&t.state==='blocked'||action==='return'&&t.state==='review'){
-  t.executed='';t.state='open';t.due=f.due;
-  log(office+(action==='coordinate'?'协调批复':'退回整改'),f.note+'　反馈期限 '+t.due);
-  t.instruction=f.note;t.note='';t.reassigned=now;
- }else if(action==='accept'&&t.state==='review'&&assess(t).ok&&f.verified){
-  t.state='done';log(office+'验收',f.note);
- }else if(action==='record'&&t.state==='review'){
-  if(+f.n>+f.d)throw Error('超时量不能大于有效总量');
-  if(f.week<t.executed||shift(f.week,6)>=now||monday(f.week)!==f.week)throw Error('请选择执行后的完整统计周');
-  const old=t.readings.find(r=>r.week===f.week);
-  const val={week:f.week,n:+f.n,d:+f.d,ot:+f.ot,full:f.full==='yes',source:themes[t.key][2]};
-  const describe=r=>`${r.n}/${r.d}，${r.ot} 分钟，${r.full?'完整':'缺批'}`;
-  t.readings=t.readings.filter(r=>r.week!==f.week).concat(val).sort((a,b)=>a.week.localeCompare(b.week));
-  log(office+'复测核对',`${span(f.week)}　${old?'原记录 '+describe(old)+'。':''}核对后 ${describe(val)}。${f.note}`);
- }else throw Error('事项状态已更新，请重新打开。');
- return t;
+});
+window.addEventListener('beforeprint',()=>{$('printed').innerHTML=reportHTML()});
+modal.addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const data=new FormData(ev.target);
+  s.demand=Number(data.get('demand'));
+  s.items.forEach((r,i)=>Object.keys(r).forEach(key=>r[key]=Number(data.get(key+i))));
+  change(s.mask);
+  notify('已按当前条件重算');
+});
+$('choices').addEventListener('change',ev=>{
+  if(ev.target.dataset.check!==undefined)change(x.current.mask^(1<<Number(ev.target.dataset.check)));
+});
+$('scenario').addEventListener('change',ev=>{
+  s.scenario=ev.target.value;
+  if(s.mask!==null)s.mask&=effective(s).allowed;
+  render();
+});
+$('slider').addEventListener('input',ev=>{s.budget=ev.target.valueAsNumber;render()});
+for(const id of ['budget','goal']){
+  const input=$(id);
+  input.addEventListener('input',()=>{
+    if(!input.validity.valid)return;
+    s[id]=input.valueAsNumber;
+    render();
+  });
+  input.addEventListener('blur',()=>{
+    if(!input.validity.valid)notify(id==='goal'?'目标需填 1 至 9999 的整数':'预算需填 0 至 9999 的整数');
+    input.value=s[id];
+  });
+  input.addEventListener('keydown',ev=>{if(ev.key==='Enter')input.blur()});
 }
-function refresh(){
- save();render();
- if(!persistent)toast('本地存储不可用，刷新将丢失修改');
-}
-modal.addEventListener('submit',e=>{
- e.preventDefault();
- const form=e.target,act=form.dataset.action;
- if(!act)return;
- const f=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
- for(const el of form.elements)if(el.required&&el.name&&!f[el.name])return error('请填写完整内容');
- if(act.startsWith('hf-'))return followThrough(act.slice(3),form.dataset.id,f);
- if(act==='resetClinic'){
-  clinic=initialClinic();initHandoffs();acting='doc';handoffId='A03';handoffFilter='active';patientId='A03';caseFilter='all';
-  modal.close();navigate('doctor');toast('医生工作台已重置');return;
- }
- if(act==='reset'){
-  reportView='brief';
-  tasks=sample();save();trendId=126;queueTab='blocked';modal.close();navigate('home');toast('已恢复初始数据');return;
- }
- let result;
- try{result=transact(act,task(form.dataset.id),f)}catch(e){return error(e.message)}
- modal.close();
- if(act==='create'){page='list';filter='all';dept='';query=''}
- if(act==='feedback'&&result.state!=='open')queueTab=result.state;
- if(!ofState(queueTab).length)queueTab=queueTab==='blocked'?'review':'blocked';
- refresh();
- detail(result);
-});
-modal.addEventListener('cancel',e=>{
- if(returnId){e.preventDefault();detail(task(returnId))}
-});
-modal.addEventListener('click',e=>{
- if(e.target===modal){
-  const r=modal.getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
- }
-});
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-act]');
- if(!b)return;
- const [a,id]=b.dataset.act.split(':'),t=task(id),back=modal.open&&modal.classList.contains('drawer');
- switch(a){
-  default:doctorAction(a,id,b.dataset.act.split(':')[2]);break;
-  case 'go':modal.close();navigate(id);break;
-  case 'list':navigate('list',id);break;
-  case 'queue':queueTab=id;render();break;
-  case 'filter':filter=id;render();break;
-  case 'detail':detail(t);break;
-  case 'close':if(returnId)detail(task(returnId));else modal.close();break;
-  case 'alerts':alerts();break;
-  case 'settings':settings();break;
-  case 'resetClinic':editor('恢复医生工作台','<p class="full">将清除已阅标记、交班变更与手工关联，恢复初始观察窗。院务记录不受影响。</p>','确认恢复','resetClinic',null,false,true);break;
-  case 'reset':editor('恢复初始数据','<p class="full">将清除本机新增事项、反馈和验收记录，恢复 12 项样例数据。此操作无法撤销。</p>','确认恢复','reset',null,false,true);break;
-  case 'create':newItem();break;
-  case 'coordinate':case 'return':reassign(t,back,a==='coordinate');break;
-  case 'feedback':feedback(t,back);break;
-  case 'accept':approveForm(t,back);break;
-  case 'record':record(t,back);break;
-  case 'reportView':reportView=id;render();break;
-  case 'print':window.print();break;
-  case 'export':{
-   const url=URL.createObjectURL(new Blob([activeReport().text],{type:'text/markdown;charset=utf-8'}));
-   const anchor=document.createElement('a');anchor.href=url;anchor.download=(reportView==='brief'?'例会摘要-':'专项督办简报-')+today()+'.md';
-   document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);break;
-  }
- }
-});
-document.addEventListener('input',e=>{
- if(e.target.id==='search'){query=e.target.value;$('#results').innerHTML=table(filtered())}
-});
-document.addEventListener('change',e=>{
- if(e.target.id==='dept'){dept=e.target.value;$('#results').innerHTML=table(filtered())}
- if(e.target.id==='duty'){acting=e.target.value;handoffFilter='active';handoffId=handoffRows('mine')[0]?.id||'A03';render()}
- if(e.target.id==='caseWindow'){clinic.window=+e.target.value;saveClinic();caseFilter='all';render();$('#caseWindow').focus()}
- if(e.target.id==='trend'){trendId=+e.target.value;render();$('#trend').focus()}
-});
-window.addEventListener('storage',e=>{
- if(e.key===clinicKey&&e.newValue){clinic=readClinic();initHandoffs();if(atClinic()||page==='report'){modal.close();render()}return}
- if(e.key!==storageKey||!e.newValue)return;
- tasks=loadTasks();if(!task(trendId))trendId=126;
- modal.close();render();toast('已同步本机最新记录');
-});
-function revealHandoff(){
- const item=$('.hfItem.highlight'),list=$('.hfList');
- if(item&&list)list.scrollLeft+=item.getBoundingClientRect().left-list.getBoundingClientRect().left;
-}
-let resizing;
-window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(()=>{drawPlots();revealHandoff()},100)});
-function route(){
- modal.close();
- const hash=location.hash.slice(1);
- acting='doc';
- page=clinicPages.includes(hash)?hash:'home';
- render();
-}
-window.addEventListener('hashchange',route);
-route();
+render();
+
 </script>
 </body>
 </html>

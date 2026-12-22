@@ -1,5 +1,7 @@
 # 问数之后，怎样帮院长做决定
 
+> 前期调研存档。当前产品只演示[手外科建设方案比选](README.md)，本页保留用于核对已有功能和访谈假设。
+
 [返回首页](README.md)　·　[近期医院和厂商案例](cases.md#c)　·　[排班资料与证据限制](sources/clinic.md)　·　[完整虚构输入](interviews.md#c)
 
 <a id="demo"></a>

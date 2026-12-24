@@ -140,11 +140,36 @@ function sampleReport(settings=''){
  const script=[src,block('let page=0,tower=', 'const inReport='),
   block('let time=0,timer=', 'function stop(){'),
   block('function resultText(r){','function changeText('),
-  block('function optionText(opt){','function optionInfo(){'),
+  block('function bedRequirement(n){','function optionInfo(){'),
   block('let external=false;', 'function summary(){'),
   'setClock(0);',settings,'[statement(false),statement(true)]'];
  return vm.runInNewContext(script.join('\n'));
 }
+test('三种建设方案共用床位预测标题，年手术上限与 28 天需求分别表述',()=>{
+ const block=(start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
+ const views=vm.runInNewContext([src,
+   block('let page=0,tower=', 'const inReport='),
+   block('const when=i=>','let time=0,timer='),
+   block('function forecastInfo(){','function fallback(){'),
+   'let header; const heading=(...args)=>header=args, goLink=()=>"", icon=()=>"";',
+   '[0,1,2].map(n=>{plan=n;day=null;const panel=forecastInfo();return {header,panel}})'
+ ].join('\n'));
+ for(const [i,{header,panel}] of views.entries()){
+  assert.equal(header[0],'预测期 28 天');
+  assert.equal(header[1],'手外科床位需求预测');
+  assert.match(header[2],/床位需求（P90）\d+ 张/);
+  assert.match(panel,i===2?/年手术上限由 240 例增至 312 例。满负荷期按每周新增 2 例入院测算/:/年手术上限维持 240 例，入院量不变/);
+ }
+ assert.doesNotMatch(html,/接得住|最少需要几张|让听众看到|？/);
+});
+test('无需协作床和无达标方案分别说明',()=>{
+ const [enough]=sampleReport('ceiling=0;limit=12;');
+ const [short]=sampleReport('ceiling=0;limit=2;');
+ assert.match(enough.md,/无需预留协作床/);
+ assert.doesNotMatch(enough.md,/没有达标方案|至少预留 0 张/);
+ assert.match(short.md,/没有达标方案/);
+ assert.doesNotMatch(short.md,/无需预留协作床/);
+});
 test('默认摘要与实际下载的两份 Markdown 逐字一致，对外版不包含院内资源明细',()=>{
  const [inside,outside]=sampleReport();
  for(const [file,data] of [['internal',inside],['external',outside]]){
@@ -234,6 +259,6 @@ test('运行简报按当前假设生成，样稿与地图的原方案和协同�
  assert.equal(report.md,readFileSync(new URL('../demo/operations.md',import.meta.url),'utf8'));
  assert.equal(report.on.filter(d=>d.level).length,2);
  assert.equal(report.off.filter(d=>d.level).length,4);
- assert.match(report.html,/期末预警由 4 处变为 2 处/);
+ assert.match(report.html,/期末预警由 4 处减至 2 处/);
  assert.match(report.md,/CT 待检 \| 关注 \| 13人 \| 16人 \| 9人 \| 平稳/);
 });

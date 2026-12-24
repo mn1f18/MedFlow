@@ -491,11 +491,11 @@ function optimize(stay,enabled,ceiling,limit){
 }
 // 运行压力样例。单元为 15 分钟。CT 和药房接收上一个时段的门诊完成量。
 const stations=[
- {id:'clinic',name:'门诊候诊',place:'C 座 · 门诊大厅',label:'门诊中心',unit:'人',line:[40,55],cap:72,plus:12,asset:'24 间诊室',team:'门诊部',action:'增开 4 间诊室',need:'4 名接诊医生和配套诊室',source:'签到与接诊记录',reason:'每间每刻钟接诊 3 人',start:12,arrive:[63,70,76,79,83,86,79,84,76,76,74,69,63,64,62,67,71,74,73,76,72,65,63,65]},
- {id:'ct',name:'CT 待检',place:'E 座 · 影像中心',label:'影像中心',unit:'人',line:[10,16],cap:9,plus:3,asset:'3 台 CT',team:'放射科',action:'启用 1 台备用 CT',need:'备用机可用，技师和机房已就绪',source:'影像登记与检查开始记录',reason:'每台每刻钟承接 3 人',start:3,arrive:[2,2,3,3,4,5,4,4,3,3,3,2,2,1,1,2,3,3,4,3,3,2,1,1]},
- {id:'rx',name:'药房取药',place:'C 座 · 门诊药房',label:'门诊药房',unit:'人',line:[20,32],cap:40,plus:10,asset:'4 个窗口',team:'药学部',action:'增开 1 个窗口',need:'配备可支援的药师和发药工位',source:'取药签到与发药完成记录',reason:'每窗口每刻钟服务 10 人',start:6,arrive:[2,4,3,4,6,6,8,7,5,5,4,4,3,2,3,3,4,5,5,4,5,4,2,2]},
- {id:'transport',name:'院内转运',place:'D 座 · 急诊转运区',label:'急诊中心',unit:'单',line:[5,8],cap:4,plus:2,asset:'2 个转运组',team:'转运中心',action:'增加 1 个转运组',need:'后勤人员及转运设备可用',source:'非紧急转运工单',reason:'每组每刻钟承接 2 单',start:1,arrive:[3,4,4,2,4,6,4,5,7,5,5,5,3,3,2,2,4,5,4,4,4,3,4,3]},
- {id:'theatre',name:'手术间待周转',place:'A 座 · 手术中心',label:'手术中心',unit:'间',line:[3,5],cap:2,plus:1,asset:'2 个周转组',team:'手术部',action:'增加 1 个周转组',need:'合资格的周转人员和配套物资',source:'手术结束与周转完成记录',reason:'每组每刻钟完成 1 间',start:0,arrive:[1,1,2,2,2,2,4,3,3,2,2,2,1,0,1,1,3,3,3,2,1,2,1,1]}
+ {id:'clinic',name:'门诊候诊',place:'C 座 · 门诊大厅',label:'门诊中心',unit:'人',line:[40,55],cap:72,plus:12,asset:'24 间诊室',team:'门诊部',action:'增开 4 间诊室',need:'4 名接诊医生及诊室安排',source:'签到与接诊记录',reason:'每间诊室每 15 分钟接诊 3 人',start:12,arrive:[63,70,76,79,83,86,79,84,76,76,74,69,63,64,62,67,71,74,73,76,72,65,63,65]},
+ {id:'ct',name:'CT 待检',place:'E 座 · 影像中心',label:'影像中心',unit:'人',line:[10,16],cap:9,plus:3,asset:'3 台 CT',team:'放射科',action:'启用 1 台备用 CT',need:'备用 CT、技师及机房的可用情况',source:'影像登记与检查开始记录',reason:'每台 CT 每 15 分钟检查 3 人',start:3,arrive:[2,2,3,3,4,5,4,4,3,3,3,2,2,1,1,2,3,3,4,3,3,2,1,1]},
+ {id:'rx',name:'药房取药',place:'C 座 · 门诊药房',label:'门诊药房',unit:'人',line:[20,32],cap:40,plus:10,asset:'4 个窗口',team:'药学部',action:'增开 1 个窗口',need:'支援药师及发药工位安排',source:'取药签到与发药完成记录',reason:'每个窗口每 15 分钟服务 10 人',start:6,arrive:[2,4,3,4,6,6,8,7,5,5,4,4,3,2,3,3,4,5,5,4,5,4,2,2]},
+ {id:'transport',name:'院内转运',place:'D 座 · 急诊转运区',label:'急诊中心',unit:'单',line:[5,8],cap:4,plus:2,asset:'2 个转运组',team:'转运中心',action:'增加 1 个转运组',need:'后勤人员及转运设备的可用情况',source:'非紧急转运工单',reason:'每组每 15 分钟承接 2 单',start:1,arrive:[3,4,4,2,4,6,4,5,7,5,5,5,3,3,2,2,4,5,4,4,4,3,4,3]},
+ {id:'theatre',name:'手术间待周转',place:'A 座 · 手术中心',label:'手术中心',unit:'间',line:[3,5],cap:2,plus:1,asset:'2 个周转组',team:'手术部',action:'增加 1 个周转组',need:'周转人员资质及配套物资',source:'手术结束与周转完成记录',reason:'每组每 15 分钟完成 1 间',start:0,arrive:[1,1,2,2,2,2,4,3,3,2,2,2,1,0,1,1,3,3,3,2,1,2,1,1]}
 ];
 function advanceOps(last,t,selected=[]){
  return stations.map((s,i)=>{
@@ -1199,7 +1199,7 @@ function control(){
  $('clock').innerHTML=`<button class="ico" data-what="play" aria-label="${timer?'暂停':'播放'}${future?'床位推演':'状态回放'}">${timer?'<svg width="14" height="14" fill="currentColor"><rect x="2" y="1" width="4" height="12"/><rect x="9" y="1" width="4" height="12"/></svg>':'<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5L14 8 3 14.5Z"/></svg>'}</button><span class="wide">${future?'逐日推演':'床位回放'}</span><b>${current}</b><input id="time" type="range" value="${i}" min="0" max="${length-1}" aria-label="${future?'选择预测日期':'选择快照时间'}">`;
  if(future){
    const n=result.curve[day].top;
-   $('overlay').innerHTML=`<span>本层承接 <b>${Math.min(n,48)}</b></span><span>协作病区 <b>${Math.min(flex,Math.max(0,n-48))}</b></span><span class="${n>result.cap?'excess':''}">缺口 <b>${Math.max(0,n-result.cap)}</b> 床</span>`;
+   $('overlay').innerHTML=`<span>手外科 <b>${Math.min(n,48)}</b></span><span>协作病区 <b>${Math.min(flex,Math.max(0,n-48))}</b></span><span class="${n>result.cap?'excess':''}">缺口 <b>${Math.max(0,n-result.cap)}</b> 床</span>`;
  }else $('overlay').replaceChildren();
 }
 function run(){
@@ -1260,15 +1260,15 @@ function overview(data,sim){
  const f=previewOps?frameOps:4;
  const end=nowOps().filter((d,i)=>alarm(d.path[f],i)).length,after=sim.filter((d,i)=>alarm(d.path[f],i)).length;
  const more=data.map((d,i)=>({d,i})).filter(r=>r.d.cross>0).sort((a,b)=>a.d.cross-b.d.cross);
- const watch=more.length?`${opsTime(tickOps+more[0].d.cross)}　${stations[more[0].i].name}预计升至${levelNames[alarm(more[0].d.path[more[0].d.cross],more[0].i)]}区间`:'四个时段内未见新增升级';
+ const watch=more.length?`${opsTime(tickOps+more[0].d.cross)}　${stations[more[0].i].name}预计升至${levelNames[alarm(more[0].d.path[more[0].d.cross],more[0].i)]}区间`:'预计未来 60 分钟内各区域预警等级均无上升';
  return `<div class="between alhead"><h2>${previewOps?opsTime(tickOps+frameOps)+' 预警':'运行预警'} <span>${count}</span></h2><button data-what="opr">判定规则 ${icon('chev',13)}</button></div>
  <div class="oplist">${order.map(i=>{
   const r=data[i],s=stations[i];
   return `<button class="oprow" data-what="unit-${i}"><div><strong>${s.name}</strong><small>${s.place}</small></div>${spark(r.history,r.level)}<b>${r.q}<em>${s.unit}</em></b>${flag(r.level)}${icon('chev',14)}</button>`;
  }).join('')}</div>
  <div class="opfuture"><div class="between"><b>${previewOps?'推演对照':'未来 60 分钟'}</b><small>${opsTime(tickOps)} — ${opsTime(tickOps+f)}</small></div>
- <div class="outcome">${relief.length?`原方案与试算预警 <b>${end} → ${after}</b> 处`:`维持现状，期末有 <b>${end}</b> 处预警`}</div>
- <p>${previewOps?'点击预警可回到当前时点核实依据。':relief.length?'推演独立于回放，当前预警保持原值。':watch}</p>
+ <div class="outcome">${relief.length?`预警区域数 · 原方案与所选方案 <b>${end} → ${after}</b> 处`:end?`按原方案预计有 <b>${end}</b> 处预警`:'按原方案预计无预警'}</div>
+ <p>${previewOps?'点击预警可回到当前时点核实依据。':relief.length?'当前预警按回放数据计算。':watch}</p>
  <button class="btn experiment" data-what="joint">跨科室联合推演 ${icon('go')}</button></div>
  <div class="oplinks"><button data-what="open-A">外科住院楼 ${icon('chev',13)}</button><button data-what="open-B">内科住院楼 ${icon('chev',13)}</button><button data-what="step-3">专科成果 ${icon('chev',13)}</button></div>`;
 }
@@ -1292,8 +1292,8 @@ function opsDetail(data,sim){
  <div class="opchart"><div class="between"><b>未来一小时</b><small>┄ 维持现状　<em>━ 试算方案</em></small></div>
  ${linePlot(r.path,test.path,s)}
  <div class="between"><span>${opsTime(tickOps+4)} 待办</span><strong>${r.end} → ${test.end} ${s.unit}</strong></div></div>
- <div class="opfuture"><div class="between"><b>${s.action}</b><small>${delay*15} 分钟后</small></div>
- <p>${s.need}。${!active?'曲线已预览此项。':'已加入本次推演。'}${relief.some(n=>i!==n)?'含其他已选措施。':''}</p>
+ <div class="opfuture"><div class="between"><b>${s.action}</b><small>${delay?delay*15+' 分钟后':'立即生效'}</small></div>
+ <p>需核实${i===0?' ':''}${s.need}。${!active?'图中已计入该措施。':'已加入本次推演。'}${relief.some(n=>i!==n)?'含其他已选措施。':''}</p>
  <button class="btn experiment" data-what="support-${i}">${active?'移出联合方案':'加入联合方案'} ${icon(active?'minus':'plus')}</button>
  <button class="comparelink" data-what="joint">查看跨科室影响 ${icon('go',15)}</button></div>`;
 }
@@ -1308,25 +1308,31 @@ function signalInfo(i){
 }
 function opsRules(){
  show('运行数据与预警规则',`<p>2027 年 4 月 4 日 08:00 至 12:00 的虚构运行回放，时间步长 15 分钟。期末待办等于上期积压加新增、减去实际处理量。达到关注线显示橙色，达到高位线显示红色。低于关注线恢复平稳。</p>
- <table><tr><th>区域</th><th>关注</th><th>高位</th><th>每刻钟容量</th></tr>${stations.map(s=>`<tr><td>${s.name}</td><td>${s.line[0]} ${s.unit}</td><td>${s.line[1]} ${s.unit}</td><td>${s.cap} ${s.unit}</td></tr>`).join('')}</table>
- <h3>如何推演跨科室影响</h3><p>每轮先处理当前队列。上一刻钟完成接诊的人次中，假定约 10% 进入 CT，约 50% 进入药房，分别四舍五入并叠加各自独立到达量。转运只含非紧急工单，手术间按周转任务计。各项单位不同，不对人数和工单求和。</p>
- <p>迷你曲线在回放中为最近两小时内的待办，初期从八点起算。预览中显示未来一小时。地图箭线表示示例业务流向。剖面仅示意功能区，人物与座椅仅作空间示意，最多显示 20 个候诊座位，人数以标牌为准。诊室和手术间模型展示局部布局。楼层与病区章节有独立的床位回放时钟。</p>
+ <table><tr><th>区域</th><th>关注</th><th>高位</th><th>每 15 分钟处理上限</th></tr>${stations.map(s=>`<tr><td>${s.name}</td><td>${s.line[0]} ${s.unit}</td><td>${s.line[1]} ${s.unit}</td><td>${s.cap} ${s.unit}</td></tr>`).join('')}</table>
+ <h3>门诊接诊量与后续检查、取药需求</h3><p>按每 15 分钟统计，假设上一时段完成接诊的人次中，约 10% 需做 CT 检查，约 50% 需取药。两项人数分别四舍五入，再加上各自独立到达的人数。转运只含非紧急工单，手术间按周转任务计。各项单位不同，不对人数和工单求和。</p>
+ <p>趋势图显示最近两小时的待办量，最早从 08:00 起算。方案预览显示未来一小时的变化。地图箭线表示示例业务流向。剖面仅示意功能区，人物与座椅仅作空间示意，最多显示 20 个候诊座位，人数以标牌为准。诊室和手术间模型展示局部布局。楼层与病区章节有独立的床位回放时钟。</p>
  <div class="hint">未来一小时按给定到达量和可用容量计算。此处采用队列规则，专科扩容章节另用岭回归。没有接入医院系统，不涉及患者分诊、临床预警或实际派单。</div>`);
 }
 function opsImpact(a,b){
- const raised=stations.map((s,i)=>b[i].end>a[i].end?`${s.name}多 ${b[i].end-a[i].end} ${s.unit}`:'').filter(Boolean);
+ const raised=stations.map((s,i)=>b[i].end>a[i].end?`${s.name}增加 ${b[i].end-a[i].end} ${s.unit}`:'').filter(Boolean);
  const count=rows=>rows.filter(r=>r.next>0).length;
- return `期末预警由 ${count(a)} 处变为 ${count(b)} 处。`+(raised.length?'受上游接诊变化影响，'+raised.join('，')+'。':'五处期末待办均未高于原方案。');
+ const before=count(a),after=count(b);
+ const alerts=before===after?(after?`两种方案期末均有 ${after} 处预警。`:'两种方案期末均无预警。'):`期末预警由 ${before} 处${after<before?'减至':'增至'} ${after} 处。`;
+ return alerts+(raised.length?'与原方案相比，'+raised.join('，')+'。':'各区域期末待办量均未超过原方案。');
+}
+function baselineAlerts(rows){
+ const count=rows.filter(r=>r.next>0).length;
+ return '按现有配置，预计一小时后'+(count?`有 ${count} 处预警。`:'各区域均低于关注线。');
 }
 function planTable(){
  const a=nowOps(),b=trial();
- show('跨科室联合推演',`<div class="between"><strong>${opsTime(tickOps)} → ${opsTime(tickOps+4)}</strong><small>同一批外部到达量 · 模拟数据</small></div>
- <div class="preset flex">${['清空措施','只加门诊','门诊、CT、药房协同'].map((t,i)=>`<button data-what="preset-${i}" class="btn">${t}</button>`).join('')}</div>
+ show('跨科室联合推演',`<div class="between"><strong>${opsTime(tickOps)} → ${opsTime(tickOps+4)}</strong><small>各方案外部到达量相同 · 模拟数据</small></div>
+ <div class="preset flex">${['清空措施','仅增开诊室','门诊、CT、药房协同'].map((t,i)=>`<button data-what="preset-${i}" class="btn">${t}</button>`).join('')}</div>
  <div class="between"><small>资源就绪时间</small><div class="seg">${[0,1,2].map(n=>`<button class="${delay===n?'on':''}" data-what="lead-${n}">${n===0?'立即':n*15+' 分钟后'}</button>`).join('')}</div></div>
  <div class="testrow testhead"><div>拟协调措施</div><span>当前</span><span>原方案</span><span>试算后</span><span>期末</span></div>
  ${stations.map((s,i)=>`<button class="testrow" data-what="jointpick-${i}" aria-pressed="${relief.includes(i)}"><div><i>${relief.includes(i)?'✓':''}</i><span><b>${s.action}</b><small>${s.name} · ${s.unit}</small></span></div><span>${a[i].q}</span><span>${a[i].end}</span><strong class="${a[i].end>b[i].end?'better':a[i].end<b[i].end?'worse':''}">${b[i].end}</strong>${flag(b[i].next)}</button>`).join('')}
- <div class="hint">${relief.length?opsImpact(a,b):'选择一项或多项措施，比较一小时后的待办。先试「只加门诊」，再看下游变化。'}</div>
- <p class="sub">点击各行调整。每批门诊接诊完成后，假设约 10% 进入 CT，约 50% 进入药房。资源就绪后生效，未向院内派单。</p>
+ <div class="hint">${relief.length?opsImpact(a,b):'选择措施后可对比各区域一小时后的待办量和预警等级。'}</div>
+ <p class="sub">假设门诊患者中约 10% 需做 CT 检查，约 50% 需取药。措施自资源就绪时生效，仅用于模拟。</p>
  <div class="dialogactions"><button class="btn" data-what="brief">查看运行简报</button><button class="btn primary" data-what="project-1">在院区预览 ${opsTime(tickOps+4)} ${icon('go')}</button></div>`);
 }
 function shiftNote(){
@@ -1334,10 +1340,10 @@ function shiftNote(){
  const lines=stations.map((s,i)=>[s.name,levelNames[a[i].level],a[i].q+s.unit,a[i].end+s.unit,b[i].end+s.unit,levelNames[b[i].next]]);
  const heads=['区域','当前状态','当前','原方案','试算后','期末状态'];
  const title='院区运行简报',pre=`澄湾市人民医院 · 2027 年 4 月 4 日 ${opsTime(tickOps)} 至 ${opsTime(tickOps+4)} · 全部为模拟数据`;
- const para=[['当前预警',a.map((row,i)=>row.level?`${stations[i].name} ${row.q} ${stations[i].unit}，达到${levelNames[row.level]}线`:'').filter(Boolean).join('。')||'当前各区均低于关注线'],
- ['一小时后',relief.length?opsImpact(a,b):'未选择额外资源，维持现状。'],
- ['需核实的资源',relief.length?`假设 ${delay*15} 分钟后就绪。`+relief.map(i=>{const s=stations[i];return `${s.team}拟${s.action}，需核实${i===0?' ':''}${s.need}。`}).join(''):'如需比较措施，可在联合推演中选择。'],
- ['复核方法','每 15 分钟复核一次积压、到达量与实际处理量。门诊完成接诊后假定约 10% 进入 CT、约 50% 进入药房。预警仅供运营讨论，未进行实际调度。']];
+ const para=[['当前预警',(a.map((row,i)=>row.level?`${stations[i].name} ${row.q} ${stations[i].unit}，达到${levelNames[row.level]}线`:'').filter(Boolean).join('。')||'当前各区均低于关注线')+'。'],
+ ['一小时后',relief.length?opsImpact(a,b):baselineAlerts(a)],
+ ['需核实的资源',relief.length?(delay?`按资源 ${delay*15} 分钟后到位测算。`:'按资源立即到位测算。')+relief.map(i=>{const s=stations[i];return `${s.team}拟${s.action}，需核实${i===0?' ':''}${s.need}。`}).join(''):'本方案未增加人员或设备。'],
+ ['复核方法','每 15 分钟复核一次积压、到达量与实际处理量。假设门诊患者中约 10% 需做 CT 检查，约 50% 需取药。预警仅供运营讨论，未进行实际调度。']];
  const table=`<table><tr>${heads.map(t=>`<th>${t}</th>`).join('')}</tr>${lines.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`;
  const html=`<div class="briefdoc"><h1>${title}</h1><small>${pre}</small>${table}${para.map(([h,p])=>`<h3>${h}</h3><p>${p}</p>`).join('')}</div>`;
  const md=['# '+title,pre,[heads,heads.map(()=>'---'),...lines].map(r=>'| '+r.join(' | ')+' |').join('\n'),...para.map(([h,p])=>'## '+h+'\n\n'+p)].join('\n\n')+'\n';
@@ -1355,11 +1361,11 @@ function campusInfo(){
 }
 function floorInfo(){
  const f=currentFloor(),rows=towers[tower],r=total(rows);
- heading(tower+' 座 · 住院楼剖面',`${tower==='A'?'外':'内'}科住院楼 · ${r.capacity} 床`,`${rows.length} 个病区  /  在床 ${r.used}  /  可用 ${r.free}  /  周转中 ${r.turn}`,'点选楼层查看病区，点亮层进入病房');
+ heading(tower+' 座 · 住院楼剖面',`${tower==='A'?'外':'内'}科住院楼 · ${r.capacity} 床`,`${rows.length} 个病区  /  在床 ${r.used}  /  可用 ${r.free}  /  周转中 ${r.turn}`,'点选楼层查看床位分布，再次点击进入病区');
  return `<div class="between"><h2>${floor+1}F · ${f.dept}</h2><div class="seg">${['A','B'].map(id=>`<button data-what="open-${id}" class="${tower===id?'on':''}">${id} 座</button>`).join('')}</div></div>
  ${stats(f)}<div class="divider"></div><div class="between"><h3>各层分布</h3><small>在床 / 开放</small></div>
  <div class="floorlist">${rows.slice().reverse().map(r=>`<button class="fl ${r.index===floor?'on':''}" data-what="level-${r.index}"><b>${r.index+1}F</b>${r.dept}<i><u style="width:${percent(r)}"></u></i><small>${r.used} / ${r.capacity}</small></button>`).join('')}</div>
- ${cta('ward',`走进${f.dept}病区`)}`;
+ ${cta('ward',`查看${f.dept}病区`)}`;
 }
 function wardInfo(){
  const f=currentFloor();
@@ -1369,29 +1375,28 @@ function wardInfo(){
  return `<div class="between"><h2>病区床位分布</h2>${goLink('step-1','切换楼层')}</div>${stats(f)}<div class="divider"></div>
  <div class="between"><h3>病房索引</h3><small>每格对应一张床</small></div>
  <div class="rooms">${rooms.map((states,i)=>`<button class="${focusRoom&&i===room?'on':''}" data-what="room-${i}" aria-label="${roomCode(i)} 室，${states.filter(x=>!x).length} 张在床">${roomCode(i)}<span class="dots">${states.map(k=>`<i style="background:${colors[k]}"></i>`).join('')}</span></button>`).join('')}</div>
- <div class="hint">${focusRoom?`<b>${roomCode(room)} 室</b><br>${rooms[room].map((k,i)=>`${i+1} 床${labels[k]}`).join('　')}`:`<b>当前可直接使用 ${f.free} 张床。</b><br>周转中的 ${f.turn} 张床仍计入开放床位，暂不作可用床。`}</div>
- ${cta('step-3',f.dept==='手外科'?'查看手外科五年成果':'转到手外科成果案例')}`;
+ <div class="hint">${focusRoom?`<b>${roomCode(room)} 室</b><br>${rooms[room].map((k,i)=>`${i+1} 床${labels[k]}`).join('　')}`:`<b>当前可用床位 ${f.free} 张</b><br>另有 ${f.turn} 张床正在周转，计入开放床位。`}</div>
+ ${cta('step-3',f.dept==='手外科'?'查看手外科五年成果':'查看手外科成果')}`;
 }
 function forecastInfo(){
  result=chosenPlan();
  if(day===null)day=result.index;
  const now=result.curve[day],gap=Math.max(0,now.top-result.cap);
- const name=plans[plan];
- heading('手外科 · 未来 28 天',plan===2?'新增 72 例，病区接得住吗？':'现有床位，能否覆盖需求？',`2027 年 ${when(day)}  /  高需求情景 P90  /  预计需要 ${now.top} 床`,`${Math.min(now.top,48)} 张院内病床${flex?' · '+Math.min(flex,Math.max(0,now.top-48))+' 张协作床':''} · ${gap?'缺 '+gap+' 张':'无缺口'}`);
+ heading('预测期 28 天','手外科床位需求预测',`2027 年 ${when(day)}　床位需求（P90）${now.top} 张　${gap?'缺口 '+gap+' 张':'无缺口'}`,`手外科开放床位 48 张${flex?' · 预留协作床 '+flex+' 张':''}`);
  const ceiling=Math.max(55,result.peak+2);
  const y=n=>(n-32)/(ceiling-32)*100;
  const base=forecast(0,false,stay,0);
- return `<div class="between"><h2>扩容后的床位压力</h2>${goLink('method','预测依据')}</div>
- <label class="sub">建设方案<select id="scheme" aria-label="建设方案">${plans.map((p,i)=>`<option value="${i}" ${plan===i?'selected':''}>${p.name} · ${p.fee} 万元 · 年容量 ${p.annual} 例</option>`).join('')}</select></label>
+ return `<div class="between"><h2>床位供需测算</h2>${goLink('method','预测依据')}</div>
+ <label class="sub">建设方案<select id="scheme" aria-label="建设方案">${plans.map((p,i)=>`<option value="${i}" ${plan===i?'selected':''}>${p.name} · ${p.fee} 万元 · 年手术上限 ${p.annual} 例</option>`).join('')}</select></label>
  <div class="between sub"><span>4 月 5 日至 5 月 2 日</span><span>每日需求 P90 · 起点 32 床</span></div>
  <div class="plot">${result.curve.map((p,i)=>`<button class="${i===day?'on':''}" data-what="day-${i}" title="${when(i)}，P90 需求 ${p.top} 床" aria-label="${when(i)}，P90 需求 ${p.top} 床"><i style="height:${Math.max(2,y(p.top))}%;background:${p.top>result.cap?'#e69b47':'#53b2a8'}"></i></button>`).join('')}<div class="capline" style="bottom:${y(result.cap)}%"><span>${result.cap} 床</span></div></div>
- <div class="between" style="margin-top:6px"><button class="ico" data-what="prior" aria-label="前一天">${icon('back')}</button><b>${when(day)} · ${gap?`缺 ${gap} 床`:'容量充足'}</b><button class="ico" data-what="later" aria-label="后一天">${icon('go')}</button></div>
- <div class="metric"><div><small>日需求中位数</small><b>${now.mid} 床</b></div><div><small>当日超容比例</small><b>${now.risk}%</b></div><div><small>28 天平均缺口</small><b>${result.gap} 床日</b></div></div>
+ <div class="between" style="margin-top:6px"><button class="ico" data-what="prior" aria-label="前一天">${icon('back')}</button><b>${when(day)} · ${gap?`缺口 ${gap} 张`:'无床位缺口'}</b><button class="ico" data-what="later" aria-label="后一天">${icon('go')}</button></div>
+ <div class="metric"><div><small>当日需求中位数</small><b>${now.mid} 床</b></div><div><small>模拟超容比例</small><b>${now.risk}%</b></div><div><small>28 天平均缺口</small><b>${result.gap} 床日</b></div></div>
  <div class="between"><b>新增入院</b><div class="seg">${customPair&&plan===2?`<button class="on" data-what="step-5">${pairText(customPair)}</button>`:''}${['周一集中','周一、周五'].map((name,i)=>`<button ${plan!==2?'disabled':''} data-what="spread-${i}" class="${!customPair&&spread===!!i?'on':''}">${name}</button>`).join('')}</div></div>
  <div class="between" style="margin-top:10px"><label for="bedCount">协作病区预留</label><b>${flex} 张</b></div><input id="bedCount" aria-label="协作病区预留" type="range" min="0" max="4" value="${flex}">
- <div class="between"><label for="stay">新增每例占床</label><b>${stay} 天</b></div><input id="stay" aria-label="新增每例占床天数" type="range" min="3" max="10" value="${stay}" ${plan!==2?'disabled':''}>
- <div class="hint ${gap?'warm':''}"><b>28 天平均缺口 ${result.gap} 床日。</b>原配置为 ${base.gap} 床日。${plan===2?'按满负荷期每 4 周新增 8 例试算。':'本方案未增加手术容量。'}协作床需另行确认。</div>
- <div class="between planlinks">${goLink('compare','预设对照')}${goLink('step-5','按约束比选')}</div>`;
+ <div class="between"><label for="stay">新增病例住院天数</label><b>${stay} 天</b></div><input id="stay" aria-label="新增病例住院天数" type="range" min="3" max="10" value="${stay}" ${plan!==2?'disabled':''}>
+ <div class="hint ${gap?'warm':''}">${plan===2?`年手术上限由 ${plans[0].annual} 例增至 ${plans[plan].annual} 例。满负荷期按每周新增 2 例入院测算。`:`年手术上限维持 ${plans[plan].annual} 例，入院量不变。`}${plan===2||flex?`现有配置下平均缺口 ${base.gap} 床日。`:''}${flex?'预留床位待协作病区确认。':''}</div>
+ <div class="between planlinks">${goLink('compare','方案对照')}${goLink('step-5','协作床位测算')}</div>`;
 }
 function fallback(){
  if(page===0){
@@ -1444,7 +1449,7 @@ function researchInfo(){
  <p class="sub">记录覆盖率反映资料完整性，不能据此判断康复效果。</p>
  <div class="flex audit-actions"><button class="btn" data-what="audit-all">统计明细</button><button class="btn primary" data-what="review">${r.counts.pending?'核对关联':'查看核对结果'} ${icon('go',15)}</button></div></section>
  </div>
- <div class="bridge between"><div><b>下一步，检验扩容条件</b><span>2027 年手术容量上限按 240 例估算。若增至 312 例，需要多少协作床？</span></div>${goLink('step-4','进入病区推演')}</div>`;
+ <div class="bridge between"><div><b>2027 年手术扩容方案</b><span>增配团队和手术时段后，年手术上限预计由 240 例增至 312 例。</span></div>${goLink('step-4','查看床位预测')}</div>`;
 }
 function viewSource(){
  const r=chosen(),spec=indicators[indicator];
@@ -1472,12 +1477,15 @@ function reviewItem(){
  <div class="dialogactions"><button class="btn" data-what="decision-pending">${r.review==='pending'?'暂缓核对':'撤销核对'}</button><button class="btn" data-what="decision-reject">排除关联</button><button class="btn primary" data-what="decision-match">确认关联</button></div>
  <p class="sub">样例修改仅在本页有效。汇报只使用汇总数。</p>`);
 }
+function bedRequirement(n){
+ return n?`至少预留 ${n} 张协作床`:'无需预留协作床';
+}
 function optionText(opt){
  const p=opt.best;
- return (p.ok?`共 ${opt.count} 种方案达标，最少需要 ${p.flex} 张协作床。`:`当前上限内没有达标方案。最低缺口 P90 仍比目标多 ${p.p90-limit} 床日。`)+`${pairText(p.pair)}入院，预留 ${p.flex} 张协作床，平均缺口 ${p.gap} 床日，P90 为 ${p.p90} 床日。`;
+ return (p.ok?`共 ${opt.count} 种方案达标。${pairText(p.pair)}入院，${bedRequirement(p.flex)}。`:`当前条件下没有达标方案。缺口 P90 最低的方案为${pairText(p.pair)}入院，${p.flex?`预留 ${p.flex} 张协作床`:'不预留协作床'}。`)+`28 天平均缺口 ${p.gap} 床日，P90 为 ${p.p90} 床日。`;
 }
 function configText(){
- return `每周新增 2 例，每例占床 ${stay} 天。可选${enabled.map(i=>week[i]).join('、')}，协作床上限 ${ceiling} 张，28 天缺口 P90 目标不超过 ${limit} 床日。`;
+ return `每周新增 2 例，每例占床 ${stay} 天。可安排入院的日期为${enabled.map(i=>week[i]).join('、')}，协作床上限 ${ceiling} 张，28 天缺口 P90 目标不超过 ${limit} 床日。`;
 }
 function optionInfo(){
  const opt=findPlan(),p=opt.best;
@@ -1485,58 +1493,58 @@ function optionInfo(){
  const branches=Array.from({length:ceiling+1},(_,f)=>opt.candidates.find(c=>c.flex===f));
  const max=Math.max(limit,...branches.map(c=>c.p90),1)+1;
  const control=(name,label,value,unit,min,max)=>`<label for="${name}" class="between"><span>${label}</span><b>${value} ${unit}</b></label><input type="range" id="${name}" min="${min}" max="${max}" value="${value}">`;
- return `<div class="paperhead between"><div><div class="kicker">06 / 06　手外科 · 年容量 312 例情景</div><h1>扩容后，最少需要几张协作床？</h1></div><button class="btn" data-what="rules">比选规则 ${icon('book')}</button></div>
+ return `<div class="paperhead between"><div><div class="kicker">06 / 06　手外科 · 年手术上限 312 例</div><h1>入院安排与协作床位测算</h1></div><button class="btn" data-what="rules">比选规则 ${icon('book')}</button></div>
  <div class="optgrid">
  <section class="sheet inputs"><div class="between"><h2>院内协作条件</h2><button class="plain" data-what="resetopt">重置</button></div>
  <div class="blocklabel">可安排新增入院的日期</div>
  <div class="week">${week.map((d,i)=>`<button data-what="weekday-${i}" aria-pressed="${enabled.includes(i)}" ${enabled.length===1&&enabled[0]===i?'disabled':''}>${d}</button>`).join('')}</div><p class="sub">每周新增 2 例，可同日或分两天入院。</p>
- ${control('duration','新增每例占床',stay,'天',3,10)}
+ ${control('duration','新增病例住院天数',stay,'天',3,10)}
  ${control('ceiling','协作床上限',ceiling,'张',0,4)}
- ${control('tolerance','允许的缺口 P90',limit,'床日',0,12)}
- <div class="hint">在 500 次模拟中，至少 450 次的 28 天累计缺口不超过 <b>${limit} 床日</b>，才算达标。</div>
+ ${control('tolerance','累计缺口上限（P90）',limit,'床日',0,12)}
+ <div class="hint">500 次模拟中，至少 450 次的 28 天累计缺口需控制在 <b>${limit} 床日</b>以内。</div>
  </section>
  <div class="optresult">
- <section class="answer"><div class="between"><span class="statuspill">${p.ok?'目标可达':'未找到达标方案'}</span><span>${opt.count} / ${opt.candidates.length} 种组合达标</span></div>
- <h2>${p.ok?`最少预留 ${p.flex} 张协作床`:`最低缺口 P90 仍有 ${p.p90} 床日`}</h2>
- <p>${pairText(p.pair)}入院，预留 ${p.flex} 张协作床。平均缺口 ${p.gap} 床日，P90 为 ${p.p90} 床日。${p.ok?'':'需重新核实协作条件。'}</p>
+ <section class="answer"><div class="between"><span class="statuspill">${p.ok?'符合目标':'未找到达标方案'}</span><span>${opt.count} / ${opt.candidates.length} 种组合达标</span></div>
+ <h2>${p.ok?bedRequirement(p.flex):`最低缺口（P90）为 ${p.p90} 床日`}</h2>
+ <p>${pairText(p.pair)}入院${p.ok?'':p.flex?`，预留 ${p.flex} 张协作床`:'，不预留协作床'}。28 天平均缺口 ${p.gap} 床日，P90 为 ${p.p90} 床日。${p.ok?'':'需重新核实协作条件。'}</p>
  <button class="btn" data-what="simulate-0">在三维病区回放 ${icon('go',15)}</button>
  </section>
- <section class="sheet optionsheet"><div class="between"><h3>各档协作床的优选安排</h3>${goLink('alloptions','全部组合')}</div>
+ <section class="sheet optionsheet"><div class="between"><h3>不同预留床位数下的入院安排</h3>${goLink('alloptions','全部组合')}</div>
  <div class="optr labels"><span>预留</span><span>入院安排</span><span>P90 缺口 / 床日</span><span>结果</span></div>
  ${branches.map(c=>`<button class="optr ${p===c?'chosen':''}" data-what="simulate-${opt.candidates.indexOf(c)}" aria-label="回放${c.flex}张协作床，${pairText(c.pair)}"><b>${c.flex} 张</b><span>${pairText(c.pair)}</span><span class="bararea"><i><u style="width:${100*c.p90/max}%;background:${c.ok?'#159d91':'#e8a04f'}"></u><s style="left:${100*limit/max}%"></s></i><b>${c.p90}</b></span><span class="${c.ok?'good':'warn'}">${c.ok?'达标':'超出'}</span></button>`).join('')}
- <p class="sub">对照组在周一集中入院、不借床，缺口 P90 为 <b>${ref.p90} 床日</b>。虚线为目标上限，点击任意一行回放。</p></section>
+ <p class="sub">对照方案为周一集中入院、无协作床位，缺口 P90 为 <b>${ref.p90} 床日</b>。虚线为目标上限，点击任意一行回放。</p></section>
  </div></div>
- <div class="bridge between"><div><b>院务会前核实</b><span>借出病区是否有余量？人力能否同步到位？计划入院能否按选定日期安排？</span></div>${goLink('summary','汇报摘要')}</div>`;
+ <div class="bridge between"><div><b>会前核实事项</b><span>借出病区可用床位、护理人员安排及计划入院日期。</span></div>${goLink('summary','汇报摘要')}</div>`;
 }
 function showRules(){
- show('方案如何排序',`<p>先固定团队和手术时段的扩容情景。年容量上限为 312 例，取满负荷期每 4 周新增 8 例，默认每周新增 2 例。</p><h3>同样的需求，换不同的资源安排</h3>
- <p>从所选工作日里取两个入院日，允许同日。5 个工作日有 15 种安排。对每种安排，从零到上限逐档尝试预留协作床。每一档都用相同的 500 条模拟路径。</p>
- <h3>先达标，再少借床</h3><p>优先满足缺口 P90 上限，再按协作床数从少到多、平均缺口由低到高排序。如果均未达标，先找 P90 最低的组合，再比较平均缺口和预留床数。显示数值保留一位小数，排序使用未舍入值。</p>
- <p>每天差 2 张床，持续 3 天，就会有 6 床日缺口。P90 表示 500 次模拟结果从小到大排序后的第 450 个值。</p>
+ show('方案比选规则',`<p>增配团队和手术时段后，年手术上限为 312 例。满负荷期按每周新增 2 例入院测算，4 周共 8 例。</p><h3>入院日期与预留床位组合</h3>
+ <p>两例患者可在同一天或分两天入院。若周一至周五均可安排，共有 15 种组合。每种入院安排均从不预留协作床开始，逐张增加至设定上限。各方案使用同一组 500 次模拟结果。</p>
+ <h3>排序依据</h3><p>优先满足缺口 P90 上限，再按协作床数从少到多、平均缺口由低到高排序。如果均未达标，先找 P90 最低的组合，再比较平均缺口和预留床数。显示数值保留一位小数，排序使用未舍入值。</p>
+ <p>床日缺口按日累计。例如，连续 3 天每天缺 2 张床，累计缺口为 6 床日。P90 表示 500 次模拟结果从小到大排序后的第 450 个值。</p>
  <div class="hint">只比较可调整的计划入院。床位代表容量假设，未核对借出科室负担和质量条件前不能直接用于排班或收治。</div>`);
 }
 function allOptions(){
  const opt=findPlan();
- show(`全部 ${opt.candidates.length} 种组合`, `<small>${configText()} 点击回放可将该组合带到病区。</small>
+ show(`全部 ${opt.candidates.length} 种组合`, `<small>${configText()} 点击「回放」查看对应的病区床位分布。</small>
  <table class="options-list"><thead><tr><th>入院安排</th><th>协作床</th><th>平均缺口</th><th>P90</th><th>结果</th><th></th></tr></thead><tbody>${opt.candidates.map((p,i)=>`<tr class="${!i?'selected':''}"><td>${pairText(p.pair)}</td><td>${p.flex}</td><td>${p.gap}</td><td>${p.p90}</td><td>${p.ok?'达标':'超出'}</td><td><button class="plain" data-what="simulate-${i}">回放</button></td></tr>`).join('')}</tbody></table>`);
 }
 let external=false;
 function statement(publicCopy=external){
  const f=chosen(),r=total(allFloors),a=towers.A[7],x=chosenPlan(),opt=findPlan();
- const snapshot=`2027 年 4 月 4 日 ${clocks[time]}，全院开放 ${r.capacity} 床，在床 ${r.used}，可用 ${r.free}，周转中 ${r.turn}。手外科开放 ${a.capacity} 床，其中 ${a.free} 床可直接使用。`;
+ const snapshot=`2027 年 4 月 4 日 ${clocks[time]}，全院开放床位 ${r.capacity} 张，在床 ${r.used} 张，可用 ${r.free} 张，周转中 ${r.turn} 张。手外科开放床位 ${a.capacity} 张，其中 ${a.free} 张可用。`;
  const paragraphs=publicCopy?[
   ['专科概况',`示例院区共开放床位 ${r.capacity} 张。手外科位于外科楼第 8 层，设 ${a.capacity/4} 间病房，共 ${a.capacity} 张床位。`],
   ['五年建设成果',resultText(f)+`五年均按术后第 ${f.from} 至 ${f.to} 天统计。记录覆盖率反映资料完整性，无法据此判断康复效果。`],
   ['统计范围','按执行年度统计显微修复手术，取消的手术不计入。只有签署且能关联至本次手术的评估表才计入分子。科研项目按实际结题年度计数。表中的例数按手术统计，同一人可能有多台手术。'],
-  ['下一步建设规划','以团队和手术时段扩容为假设，比较不同计划入院日期对未来四周病区负荷的影响。建设规划和模拟需求均不计入既往成果。']
+  ['扩容规划','拟增加手术团队人力和手术时段，测算不同入院安排下四周内的床位需求。测算结果不计入五年建设成果。']
  ]:[
-  ['全院与病区快照',snapshot],
+  ['全院及手外科床位使用情况',snapshot],
   ['手外科建设成果',resultText(f)+`${f.counts.pending?f.counts.pending+" 条关联待核对。":"关联核对已完成。"}覆盖率反映资料完整性，不代表治疗效果。`],
-  ['当前回放方案',`${plans[plan].name}，年度投入 ${plans[plan].fee} 万元，理论年容量 ${plans[plan].annual} 例。${plan===2?`新增病例按${pairText(pairNow())}入院，每例占床 ${stay} 天。`:'无新增手术量。'}预留 ${flex} 张协作床。未来 28 天平均缺口 ${x.gap} 床日，P90 为 ${x.p90} 床日。`],
-  ['扩容方案比选 · 固定年容量 312 例',configText()+`比较 ${opt.candidates.length} 种组合。`+optionText(opt)],
-  ['院务会待议事项',opt.best.ok?`医务科与手术麻醉科核对每周新增 2 例的时段和人员。护理部与病区确认${opt.best.flex?'能否预留 '+opt.best.flex+' 张协作床及相应人力':'本科人力能否覆盖高峰'}。若试行，运营部门在 4 周后复核实际缺口、延期例数及借出科室影响。`:'当前约束内没有达标方案。医务科先核对可调整的入院日，护理部与病区确认协作余量，再交运营部门复算。暂不据此安排扩容。']
+  ['所选方案床位需求',`${plans[plan].name}，年度投入 ${plans[plan].fee} 万元，年手术上限 ${plans[plan].annual} 例。${plan===2?`每周新增 2 例，${pairText(pairNow())}入院，每例占床 ${stay} 天。`:'入院量维持不变。'}${flex?`预留 ${flex} 张协作床`:'未预留协作床'}。28 天平均缺口 ${x.gap} 床日，P90 为 ${x.p90} 床日。`],
+  ['扩容方案比选 · 年手术上限 312 例',configText()+`比较 ${opt.candidates.length} 种组合。`+optionText(opt)],
+  ['院务会待议事项',opt.best.ok?`医务科与手术麻醉科核对每周新增 2 例的时段和人员。护理部与病区核实${opt.best.flex?` ${opt.best.flex} 张协作床的预留安排及护理人力`:'高峰期人员配置'}。如开展试行，运营部门在 4 周后复核实际床位缺口、延期例数及对借出科室的影响。`:'当前约束内没有达标方案。医务科先核对可调整的入院日，护理部与病区确认协作余量，再交运营部门复算。暂不据此安排扩容。']
  ];
- const provenance=publicCopy?'统计截止 2027 年 4 月 4 日。资料来自虚构的手术执行记录、康复评估表和结题登记，仅供演示。':'资料口径为虚构手术执行、康复评估和结题登记。预测期为 2027 年 4 月 5 日至 5 月 2 日，使用 420 天模拟历史与 500 次推演。年容量为理论上限。';
+ const provenance=publicCopy?'统计截止 2027 年 4 月 4 日。资料来自虚构的手术执行记录、康复评估表和结题登记，仅供演示。':'手术、康复评估及结题记录均为模拟数据。预测期为 2027 年 4 月 5 日至 5 月 2 日。基于 420 天模拟历史数据推演 500 次，P90 为累计床位缺口的第 90 百分位数。年手术上限为理论值。';
  const title=publicCopy?'手外科五年建设成果':'手外科建设与住院保障';
  const warning='澄湾市人民医院 · 虚构院区与模拟数据 · '+(publicCopy?'对外交流样稿':'院内讨论样稿');
  const tableRows=seriesNow().map(t=>[t.year,t.surgery,t.counts.included,t.coverage+'%',t.projects]);
@@ -1595,11 +1603,11 @@ function show(title,body){
 }
 function method(){
  show('数据与预测依据',`<h3>院区快照 · 2027 年 4 月 4 日</h3><p>建筑、名称、床位分布与运行历史全部虚构。08:00 至 18:00 按每两小时一批的模拟出院、周转和入院事件回放。位置按示意比例建模。病房每 4 床一组，病区和全院均由同一批床位逐层汇总。周转中的床位暂不能直接接收入院。</p>
- <h3>手外科床位需求 · 本机训练</h3><p>使用岭回归估计每日所需床位，输入为预约量、转诊量、预计出院量及星期。使用 420 天模拟历史，按时间先后分为训练 336 天、校准 56 天、最后 28 天留出检验。目标为包含超额需求的床数。</p>
+ <h3>手外科床位需求预测方法</h3><p>使用岭回归估计每日所需床位，输入为预约量、转诊量、预计出院量及星期。使用 420 天模拟历史，按时间先后分为训练 336 天、校准 56 天、最后 28 天留出检验。目标为包含超额需求的床数。</p>
  <table><tr><th>留出期预测方式</th><th>平均绝对误差</th></tr><tr><td>过去四周同星期均值</td><td>${reference} 床</td></tr><tr class="selected"><td>岭回归</td><td>${mae(hold)} 床</td></tr></table>
  <p>校准期按整周抽取预测误差，重复 500 次，得到 500 条未来 28 天路径。曲线取每天预测分布的第 90 百分位，选中日期的超容比例为该日需求高于可用容量的模拟路径占比。它不等于未来实际发生概率。</p>
- <h3>从年度上限到病区推演</h3><p>原始年容量 240 例。只加设备时，团队仍是限制。增配团队和时段后，前三个月每月 20 例，后九个月每月 28 例，合计 312 例。取满负荷期每 4 周多 8 例作为压力测试，预设为周一集中或周一、周五分日，也可在方案比选中指定可用工作日。按周循环，计入上周期尚未出院的占床。</p>
- <p>每日柱形从 32 床起画，虚线标出手外科与协作病区合计容量。每条路径逐日把超出可用床位的部分相加，以 500 次平均值报告缺口床日。院方需另核实资源同时到位、护理、患者结构与其他科室损失。这里没有连接真实院内系统。</p>
+ <h3>手术容量与新增入院量</h3><p>现有团队每年最多可完成 240 例手术。仅增购设备时，年手术上限不变。增配团队和时段后，前三个月每月 20 例，后九个月每月 28 例，合计 312 例。满负荷期按每 4 周新增 8 例入院测算，预设为周一集中或周一、周五分日，也可在方案比选中指定可用工作日。按周循环，计入上周期尚未出院的占床。</p>
+ <p>柱状图纵轴起点为 32 床，虚线标出手外科与协作病区合计容量。每条路径逐日把超出可用床位的部分相加，以 500 次平均值报告缺口床日。院方需核实资源到位时间、护理人力、患者构成及对其他科室的影响。演示未连接院内系统。</p>
  <div class="hint">模型和误差都基于同一套模拟机制，只用于展示训练、回测与方案对照方法，不能推断真实预测效果。</div>`);
 }
 function compare(){
@@ -1610,22 +1618,21 @@ function compare(){
  }).join('');
  const other=forecast(2,true,stay,2);
  const direct=forecast(2,false,stay,0);
- show('从容量目标到病区条件',`<h3>同一组 500 次推演 · 未来 28 天</h3><p>使用每例占床 ${stay} 天的假设。各方案使用同一批需求波动，最后一行保留当前设置。</p><table><thead><tr><th>方案</th><th>协作床</th><th>超容天数¹</th><th>缺口床日¹</th><th>P90²</th></tr></thead><tbody>${rows}</tbody></table><small>¹ 500 次的均值。² 28 天缺口床日的第 90 百分位。</small>
- <div class="hint"><b>年度手术容量增加 72 例，仍需核对病区保障。</b>按扩容后每周集中新增 2 例试算，28 天平均缺口为 ${direct.gap} 床日。若分两天入院并预留 2 张协作床，模型结果为 ${other.gap} 床日。</div>
+ show('各方案床位缺口对照',`<h3>同一组 500 次推演 · 未来 28 天</h3><p>使用每例占床 ${stay} 天的假设。各方案使用同一批需求波动，最后一行保留当前设置。</p><table><thead><tr><th>方案</th><th>协作床</th><th>超容天数¹</th><th>缺口床日¹</th><th>P90²</th></tr></thead><tbody>${rows}</tbody></table><small>¹ 500 次的均值。² 28 天缺口床日的第 90 百分位。</small>
+ <div class="hint"><b>扩容后年手术上限增加 72 例。</b>按扩容后每周集中新增 2 例试算，28 天平均缺口为 ${direct.gap} 床日。若分两天入院并预留 2 张协作床，模型结果为 ${other.gap} 床日。</div>
  <p>分日仅讨论可调整的计划入院。协作床需由护理部、病区和借出科室确认。人员资质、质量安全和对方损失尚未纳入。以上为虚构压力测试。</p>${cta('try','查看分日与协作床方案')}`);
 }
 function notes(){
- const r=total(allFloors),hand=towers.A[7];
- show('汇报提纲 · 六个画面',`<h3>01　院区运行</h3><p>上午 10 点，点击门诊候诊，进入联合推演。单独增加接诊量后，比较 CT 和药房的待办变化，再试三处协同。结果属于模拟情景。全院 16 个病区共 ${r.capacity} 张固定床。</p>
- <h3>02　专科分布</h3><p>从 A 座进入第 8 层。外科楼共有 480 床，其中手外科占 48 床。专科保障还取决于人员、设备和协作条件。</p>
- <h3>03　病区承接能力</h3><p>这 48 床分布在 12 间病房。快照中手外科 ${hand.used} 床在用、${hand.free} 床可用、${hand.turn} 床周转。今天的空床数无法说明下周高峰。</p>
- <h3>04　五年专科成果</h3><p>${resultText(chosen())} 覆盖率描述记录的完整程度，无法单独证明功能改善。</p>
- <h3>05　建设投入带来的新要求</h3><p>团队和手术时段的投入有望把年容量上限从 240 例提高到 312 例。用相同的需求波动，对照集中入院、分日入院和跨病区协作，让听众看到条件变化后还缺多少床日。</p>
- <h3>06　协作条件</h3><p>${optionText(findPlan())} 只讨论可调整的计划入院，协作床须经借出科室确认。</p>
- <div class="hint">按左右键翻页，拖动旋转画面。全部数字为虚构样例，对外使用前须逐项替换、核验并完成院方审定。</div>${goLink('method','查看数据与模型')}`);
+ const r=total(allFloors),hand=towers.A[7],x=chosenPlan();
+ const current=nowOps(),alerts=current.filter(d=>d.level).length,opt=findPlan();
+ show('讲解提纲',`<h3>01　院区运行</h3><p>${opsTime(tickOps)} ${alerts?`共有 ${alerts} 处运行预警`:'各区域均低于关注线'}。${relief.length?opsImpact(current,trial()):baselineAlerts(current)}</p>
+ <h3>02　住院床位分布</h3><p>全院 16 个病区共开放 ${r.capacity} 张床位，其中外科楼 ${total(towers.A).capacity} 张。手外科位于外科楼 8 层。</p>
+ <h3>03　手外科床位使用情况</h3><p>${clocks[time]}，手外科 12 间病房共开放 ${hand.capacity} 张床位，在床 ${hand.used} 张，可用 ${hand.free} 张，周转中 ${hand.turn} 张。</p>
+ <h3>04　手外科建设成果</h3><p>${resultText(chosen())}覆盖率反映评估记录的完整性，不能据此判断康复效果。</p>
+ <h3>05　手外科床位需求预测</h3><p>${plans[plan].name}，年手术上限为 ${plans[plan].annual} 例。${plan===2?`满负荷期按每周新增 2 例、${pairText(pairNow())}入院测算，每例住院 ${stay} 天。`:'预计入院量不变。'}${flex?`预留 ${flex} 张协作床`:'未预留协作床'}，28 天平均缺口为 ${x.gap} 床日，P90 为 ${x.p90} 床日。</p>
+ <h3>06　入院安排与协作床位测算</h3><p>按年手术上限 312 例测算。${optionText(opt)}${opt.best.flex?'协作床位须经借出科室确认。':''}</p>
+ <div class="hint">以上为模拟数据。对外使用前须经院方核实并替换为正式数据。</div>${goLink('method','查看数据与模型')}`);
 }
-
-
 function fullLabel(){
  $('full').innerHTML=icon(present?'close':'full')+`<span>${present?'退出汇报':'全屏汇报'}</span>`;
  document.body.classList.toggle('present',present);

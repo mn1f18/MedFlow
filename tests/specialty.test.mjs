@@ -64,6 +64,8 @@ test('借用时段可协调时给出最低回拨量，未确认前不计入可�
   const x=solve(s), option=sharingOption(s,x);
   assert.equal(option.minimum,108);
   assert.equal(option.extra,36);
+  assert.match(option.title,/每月需增加 36 小时可用机时/);
+  assert.doesNotMatch(page,/还值得投吗|协调回|单买显微镜|？/);
   assert.equal(option.plan.cost,54);
   assert.equal(option.plan.mask,3);
   assert.equal(x.best.annual,236);

@@ -173,14 +173,14 @@ function thresholds(s,x){
   const checks=[];
   const req=requirements(s,x);
   if(current.cost>s.budget)checks.push(`当前超预算 ${current.cost-s.budget} 万元。预算内优选为${planName(best.mask)}，上限 ${best.annual} 例。`);
-  if(e.demand*12<s.goal)checks.push(`先请医务科核对需求。全年需求上限 ${e.demand*12} 例，增加资源也无法达到 ${s.goal} 例。`);
+  if(e.demand*12<s.goal)checks.push(`医务科需核对接诊及转诊需求。全年需求上限 ${e.demand*12} 例，增加资源也无法达到 ${s.goal} 例。`);
   if(base.annual>=s.goal)checks.push(`现有资源已覆盖院内目标，按此目标无需追加投入。`);
   for(const {i,loss,month,minimum,without} of req){
     const r=resources[i],v=e.items[i];
     const lead=`${r.owner}核对${r.name}`;
     if(month!==null)checks.push(`${lead}。按计划增量，最迟 ${month} 月可用。若按 ${v.month} 月到位，每月至少需增加 ${minimum} ${r.unit}。`);
-    else if(!loss)checks.push(`${r.option}单独从当前组合中撤下，可少支出 ${v.cost} 万元，容量上限不变。`);
-    else if(without.annual>=s.goal)checks.push(`撤下「${r.option}」后仍有 ${without.annual} 例容量，达到院内目标，可少支出 ${v.cost} 万元。`);
+    else if(!loss)checks.push(`取消「${r.option}」后，可节省 ${v.cost} 万元，容量上限不变。`);
+    else if(without.annual>=s.goal)checks.push(`取消「${r.option}」后，年手术上限为 ${without.annual} 例，仍可达标，可节省 ${v.cost} 万元。`);
     else checks.push(`${lead}。若未落实，容量上限由 ${current.annual} 降至 ${without.annual} 例。`);
   }
   if(current.annual<s.goal&&e.demand*12>=s.goal){
@@ -188,7 +188,7 @@ function thresholds(s,x){
     const all=evaluate(e,e.allowed);
     if(x.peak<s.goal){
       const phase=all.phases.find(p=>p.limit*12<s.goal);
-      checks.push(`全投仍差 ${s.goal-x.peak} 例。先查 ${rangeName(phase)}的${bindName(phase)}，当期每月最多 ${phase.limit} 例。`);
+      checks.push(`全部可选项目投入后，距目标仍差 ${s.goal-x.peak} 例。${rangeName(phase)}受${bindName(phase)}限制，每月上限为 ${phase.limit} 例。`);
     }else if(!current.mask||current.mask!==best.mask)checks.push(`当前年末受${bindName(last)}限制。达到目标至少需 ${x.enough.cost} 万元，可比较「${planName(x.enough.mask)}」。`);
     else checks.push(`年末受${bindName(last)}限制。需重新核对能否增加预算或提前投用。`);
   }
@@ -207,8 +207,8 @@ function scopeTest(s,x){
     const phase=current.phases.find(p=>p.limit*12<need);
     const binds=phase?.binds.filter(i=>i!==2).map(i=>i===4?'需求':resources[i].name);
     return {
-      title:'只增加显微镜机时，仍无法达标',
-      detail:`其他条件不动，机时充足时全年最多 ${at(maximum)} 例。${binds?.length?`还需核对${binds.join('、')}。`:selected(current.mask,2)?`撤下设备投入后上限为 ${without.annual} 例。`:'需同步核对其他限制条件。'}`,
+      title:'仅增加显微镜机时无法达标',
+      detail:`其他条件不变，即使机时充足，全年最多 ${at(maximum)} 例。${binds?.length?`还需核对${binds.join('、')}。`:selected(current.mask,2)?`取消设备投入后上限为 ${without.annual} 例。`:'需同步核对其他限制条件。'}`,
       minimum:null
     };
   }
@@ -220,8 +220,8 @@ function scopeTest(s,x){
   }
   if(!lo)return {title:'当前组合不依赖原有显微镜机时',detail:`计入拟购设备后，原有机时降至零仍可支持 ${at(0)} 例。请核实交付及验收日期。`,minimum:0};
   const difference=cap.base-lo;
-  return {title:`现有显微镜每月至少要留出 ${lo} 小时`,
-    detail:`${difference>=0?`当前 ${cap.base} 小时，余量 ${difference} 小时。`:`当前 ${cap.base} 小时，还差 ${-difference} 小时。`}其他条件不变，若只有 ${lo-1} 小时，全年上限为 ${at(lo-1)} 例。`,
+  return {title:`现有显微镜每月可用机时需达到 ${lo} 小时`,
+    detail:`${difference>=0?`当前 ${cap.base} 小时，余量 ${difference} 小时。`:`当前 ${cap.base} 小时，缺口 ${-difference} 小时。`}其他条件不变，若每月可用 ${lo-1} 小时，全年上限为 ${at(lo-1)} 例。`,
     minimum:lo};
 }
 // 争取原有设备的共享时段是谈判条件，未经确认不把它计入当前可用资源。
@@ -235,17 +235,17 @@ function sharingOption(s,x){
   }).filter(Boolean).sort((a,b)=>a.extra-b.extra||a.plan.cost-b.plan.cost);
   if(!choices.length)return null;
   const {plan,minimum,extra}=choices[0];
-  return {title:`能否每月协调回 ${extra} 小时现有机时？`,
-    detail:`若能确保每月 ${minimum} 小时，改选「${planName(plan.mask)}」可用 ${plan.cost} 万元达标。需先确认借用科室的影响和协调成本。`,
+  return {title:`现有显微镜每月需增加 ${extra} 小时可用机时`,
+    detail:`若每月可用机时达到 ${minimum} 小时，采用「${planName(plan.mask)}」方案投入 ${plan.cost} 万元即可达标。需先核实对借用科室的影响和协调成本。`,
     extra,minimum,plan};
 }
 function frontier(s,x){
   if(x.base.annual>=s.goal)return '维持现状即可覆盖年度目标。';
-  if(!x.enough)return `全部投入也只能支持 ${x.peak} 例，距目标还差 ${s.goal-x.peak} 例。`;
+  if(!x.enough)return `全部投入后年手术上限为 ${x.peak} 例，距目标仍差 ${s.goal-x.peak} 例。`;
   const extra=x.enough.cost-s.budget;
   if(extra<=0)return `达到 ${s.goal} 例目标，最低投入 ${x.enough.cost} 万元。`;
-  if(x.next&&x.next.cost<x.enough.cost)return `再增 ${x.next.cost-s.budget} 万元可到 ${x.next.annual} 例，达标需 ${x.enough.cost} 万元。`;
-  return `达到目标需 ${x.enough.cost} 万元，预算还差 ${extra} 万元。`;
+  if(x.next&&x.next.cost<x.enough.cost)return `追加 ${x.next.cost-s.budget} 万元后，年手术上限为 ${x.next.annual} 例，达标需 ${x.enough.cost} 万元。`;
+  return `达到目标需 ${x.enough.cost} 万元，预算缺口为 ${extra} 万元。`;
 }
 function insight(s,x){
   const {base,current,best,plans,e}=x;
@@ -254,16 +254,16 @@ function insight(s,x){
     const change=best.annual-current.annual;
     const diff=current.cost-best.cost;
     const capacity=change>0?`多支持 ${change} 例`:change===0?'容量相同':`仍能达到 ${s.goal} 例目标`;
-    return `改选「${planName(best.mask)}」${diff>0?`可少花 ${diff} 万元，`:diff<0?`需多投 ${-diff} 万元，`:'投入相同，'}${capacity}。`;
+    return `改选「${planName(best.mask)}」${diff>0?`可节省 ${diff} 万元，`:diff<0?`需追加 ${-diff} 万元，`:'投入相同，'}${capacity}。`;
   }
-  if(base.annual>=s.goal)return `零追加已达标。实际容量还需用各月同期可用时段复核。`;
-  if(e.demand*12<s.goal)return `需求上限为 ${e.demand*12} 例。先核对转诊和接诊记录，再讨论扩容。`;
-  if(!current.mask)return `现有资源受${bindName(base.phases[0])}限制。当前预算内没有能提高容量的组合。`;
-  if(s.scenario==='delay'&&selected(current.mask,0))return `团队 ${e.items[0].month} 月到岗，比原计划少支持 ${evaluate(effective({...s,scenario:'base'}),current.mask).annual-current.annual} 例。`;
+  if(base.annual>=s.goal)return `现有配置可达到年度目标。需逐月核实现有资源的可用时段。`;
+  if(e.demand*12<s.goal)return `需求上限为 ${e.demand*12} 例。扩容前需核实接诊及转诊记录。`;
+  if(!current.mask)return `现有资源受${bindName(base.phases[0])}限制。预算内各方案均无法提高年手术上限。`;
+  if(s.scenario==='delay'&&selected(current.mask,0))return `团队 ${e.items[0].month} 月到岗，年手术上限较原计划减少 ${evaluate(effective({...s,scenario:'base'}),current.mask).annual-current.annual} 例。`;
   if(s.scenario==='or')return `新增时段未落实，现有手术室每月最多支持 ${base.phases[0].caps[1]} 例。`;
   const scope=plans.find(p=>p.mask===4);
   if(!selected(current.mask,2)&&scope.annual===base.annual)
-    return `单买显微镜需 ${scope.cost} 万元，全年容量仍为 ${base.annual} 例。现阶段受${bindName(base.phases[0])}限制。`;
+    return `仅增购显微镜需 ${scope.cost} 万元。受${bindName(base.phases[0])}限制，年手术上限仍为 ${base.annual} 例。`;
   const biggest=plans.filter(p=>indices(p.mask).length===1&&p.cost<=s.budget).sort((a,b)=>b.annual-a.annual)[0];
   if(indices(current.mask).length>1&&biggest&&current.annual>biggest.annual)return `比单项投入中容量最高的「${planName(biggest.mask)}」多支持 ${current.annual-biggest.annual} 例。`;
   return `原有${bindName(base.phases[0])}限制承接能力。投入后年末每月上限 ${current.phases.at(-1).limit} 例。`;
@@ -299,7 +299,7 @@ const scenario=()=>scenarios.find(a=>a[0]===s.scenario);
 const funding=p=>p.cost>s.budget?`超预算 ${p.cost-s.budget} 万元`:p.annual>=s.goal?'达到目标':`距目标差 ${s.goal-p.annual} 例`;
 function titleOf(p){
   if(p.mask===0)return '维持现有配置';
-  if(p.mask===3)return '增配团队，增加手术时段';
+  if(p.mask===3)return '增配团队和手术时段';
   if(indices(p.mask).length===1)return resources[indices(p.mask)[0]].option;
   return `投入${indices(p.mask).map(i=>resources[i].short).join('、')}`;
 }
@@ -344,7 +344,7 @@ function audit(){
   const {current}=x;
   const req=requirements(s,x);
   const open=$('proofDetail')?.open;
-  $('audit').innerHTML=`<div class="line"><div><h2>哪些条件决定结果</h2><p class="sub" style="margin-top:4px">${displayName(current)} · 按投入生效月份分段，单位为例</p></div><button class="link" data-do="edit">调整到位月份与用量 ${icon('arrow',15)}</button></div>
+  $('audit').innerHTML=`<div class="line"><div><h2>手术容量限制因素</h2><p class="sub" style="margin-top:4px">${displayName(current)} · 按投入生效月份分段，单位为例</p></div><button class="link" data-do="edit">调整到位月份与用量 ${icon('arrow',15)}</button></div>
   <div class="auditcols"><div>${phaseTable()}<p class="small expl"><span class="warn">浅橙色</span>标出当月限制条件。${current.phases.map(p=>`${p.limit} 例 × ${p.end-p.start+1} 个月`).join(' ＋ ')} ＝ ${current.annual} 例。</p>
   <details id="proofDetail" ${open?'open':''}><summary>逐项核算可用资源</summary>${calculation()}</details></div>
   <div class="proof"><h3>会前核实</h3>${list(thresholds(s,x))}${req.some(r=>r.month!==null)?`<p class="small expl">${caution}</p>`:''}</div></div>`;
@@ -359,12 +359,12 @@ function negotiate(){
   const opt=sharingOption(s,x);
   if(!opt)return;
   const max=s.items[2].base-x.e.items[2].base;
-  show('先核对可协调的机时',`<div class="box">试算「${displayName(opt.plan)}」，保留现有显微镜。每月需争取至少 ${opt.extra} 小时，全年协调成本最多可用 ${s.budget-opt.plan.cost} 万元。</div>
-    <div class="fields" style="margin-top:18px"><label class="sub">每月协调回<span class="num"><input aria-label="每月协调回的机时" id="hoursBack" type="number" value="${opt.extra}" min="0" max="${max}" step="1" required>小时</span></label>
+  show('显微镜机时与协调成本测算',`<div class="box">试算「${displayName(opt.plan)}」，保留现有显微镜。每月需增加至少 ${opt.extra} 小时可用机时，全年协调成本上限为 ${s.budget-opt.plan.cost} 万元。</div>
+    <div class="fields" style="margin-top:18px"><label class="sub">每月收回机时<span class="num"><input aria-label="每月收回的借用机时" id="hoursBack" type="number" value="${opt.extra}" min="0" max="${max}" step="1" required>小时</span></label>
     <label class="sub">年协调成本<span class="num"><input aria-label="年协调成本" id="extraCost" type="number" min="0" max="9999" value="0" step="1" required>万元</span></label></div>
     <div id="negotiated" aria-live="polite"></div>
     <p class="small expl">请设备科和借用科室共同核对冲突时段、对方损失及补偿安排。此处仅做对照，关闭后主方案保持不变。</p>`,
-    '<button class="btn" data-do="stress">看其他条件</button><button class="btn primary" data-do="close">返回比选</button>');
+    '<button class="btn" data-do="stress">其他条件对比</button><button class="btn primary" data-do="close">返回比选</button>');
   const update=()=>{
     if(!$('hoursBack').validity.valid||!$('extraCost').validity.valid){
       $('negotiated').textContent=`机时请输入 0 至 ${max} 的整数，成本请输入 0 至 9999 的整数。`;
@@ -375,7 +375,7 @@ function negotiate(){
     const result=evaluate(adjusted,opt.plan.mask);
     result.cost+=extra;
     $('negotiated').innerHTML=table(['方案','万元','年度容量','结果'],[x.best,result].map((p,i)=>[i?'协调后':'当前优选',p.cost,p.annual+' 例',funding(p)]))+
-    `<p class="expl">每月净机时 ${adjusted.items[2].base} 小时。${result.cost>s.budget?'已超过预算上限。':`预算还剩 ${s.budget-result.cost} 万元。`}${result.annual<s.goal?`距目标还差 ${s.goal-result.annual} 例。`:'容量可覆盖目标。'}</p>`;
+    `<p class="expl">每月净机时 ${adjusted.items[2].base} 小时。${result.cost>s.budget?'已超过预算上限。':`预算余额为 ${s.budget-result.cost} 万元。`}${result.annual<s.goal?`距目标差 ${s.goal-result.annual} 例。`:'容量可覆盖目标。'}</p>`;
   };
   $('hoursBack').oninput=$('extraCost').oninput=update;
   update();
@@ -383,7 +383,7 @@ function negotiate(){
 function showPivot(){
   const shared=sharingOption(s,x);
   const test=shared||scopeTest(s,x);
-  $('pivot').innerHTML=`<div class="scope">${icon('sliders',22)}</div><div><h3>${test.title}</h3><p>${test.detail}</p></div><button class="link" data-do="stress">看条件变化 ${icon('arrow',15)}</button>`;
+  $('pivot').innerHTML=`<div class="scope">${icon('sliders',22)}</div><div><h3>${test.title}</h3><p>${test.detail}</p></div><button class="link" data-do="stress">对比不同条件 ${icon('arrow',15)}</button>`;
   if(shared){
     const button=$('pivot').querySelector('button');
     button.dataset.do='negotiate';
@@ -397,7 +397,7 @@ function stress(){
     const fixed=locked?'不可选':evaluate(y.e,x.current.mask).annual+' 例';
     return `<button class="stressrow" data-scenario="${id}" aria-pressed="${s.scenario===id}"><span>${name}</span><span>${fixed}</span><span>${displayName(p)}<small>${p.cost} 万元</small></span><b class="${p.annual<s.goal?'warn':'teal'}">${p.annual} 例</b>${icon('arrow',15)}</button>`;
   }).join('');
-  show('条件变化后还值得投吗',`<div class="box">保持预算 ${s.budget} 万元与目标 ${s.goal} 例。每行只改变原计划的一项条件，对比沿用「${displayName(x.current)}」与重新择优的结果。</div><div class="stressrow labels"><span>条件</span><span>沿用组合</span><span>预算内优选</span><span>优选上限</span></div>${rows}<p class="small expl">点选一行，按该条件重新择优。沿用组合只算容量，若投入超支则无法按现有预算实施。</p>`);
+  show('不同条件下的投入方案比较',`<div class="box">保持预算 ${s.budget} 万元与目标 ${s.goal} 例。每行只改变原计划的一项条件，对比沿用「${displayName(x.current)}」与重新择优的结果。</div><div class="stressrow labels"><span>条件</span><span>沿用组合</span><span>预算内优选</span><span>优选上限</span></div>${rows}<p class="small expl">点选一行，按该条件重新择优。沿用组合只算容量，若投入超支则无法按现有预算实施。</p>`);
 }
 function render(){
   x=solve(s);
@@ -421,7 +421,7 @@ function render(){
   });
   $('used').innerHTML=`<span>已选 <b>${current.cost}</b> 万元</span><span class="${over?'danger':'teal'}">${over?'超出':'剩余'} ${money(Math.abs(s.budget-current.cost))}</span>`;
   $('headline').innerHTML=`<div class="eyebrow"><b class="${over||current.annual<s.goal?'alert':''}">${icon(over||current.annual<s.goal?'info':'check',14)} ${funding(current)}</b>${optimal?'预算内优选':'自选方案'}<span>·</span>${scenario()[1]}</div>
-    <div class="line headline"><div><h2>${titleOf(current)}</h2><p>投入 ${money(current.cost)}，较现状${current.annual===base.annual?'容量不变':`每年可多支持 ${current.annual-base.annual} 例`}。</p></div>
+    <div class="line headline"><div><h2>${titleOf(current)}</h2><p>投入 ${money(current.cost)}，${current.annual===base.annual?'年手术上限不变':`年手术上限较现状增加 ${current.annual-base.annual} 例`}。</p></div>
     <div class="result"><span>年度容量上限</span><strong>${current.annual}</strong>例</div></div>
     <div class="reason">${icon('info',17)}<span>${insight(s,x)}</span>${!optimal?'<button data-do="best">采用优选</button>':''}</div>`;
   $('target').innerHTML=`<i class="mark"></i>目标 ${s.goal} 例`;
@@ -452,7 +452,7 @@ function edit(){
     <div class="editrow base"><div><b>可承接需求 · 医务科</b><small>按同口径接诊和转诊汇总去重估计</small></div>${field('demand','demand','每月需求 / 例',s.demand)}</div>
     <h3>备选投入</h3>
     ${resources.map((r,i)=>`<div class="editrow"><div><b>${r.option}</b></div>${field('cost'+i,'cost','支出 / 万元',s.items[i].cost)}${field('add'+i,'add',`月增 / ${r.unit}`,s.items[i].add)}${field('month'+i,'month','生效月份',s.items[i].month)}</div>`).join('')}
-    <h3>如何比较</h3><p class="sub">${rule} ${boundary}</p>
+    <h3>比选规则</h3><p class="sub">${rule} ${boundary}</p>
   </form>`,cancel+'<button class="btn primary" type="submit" form="assumptions">应用并重算</button>');
 }
 const rule='每月各项资源除以每例耗用，分别向下取整，与需求一起取最小值，再累加全年。预算内优先达标，达标后选成本最低的组合。无法达标时选容量最高的组合，同容量选成本较低者。';
@@ -465,10 +465,10 @@ function reportSections(){
   const scope=scopeTest(s,x);
   checks.push(scope.title+'。'+scope.detail);
   const shared=sharingOption(s,x);
-  if(shared)checks.push(shared.title+shared.detail);
+  if(shared)checks.push(shared.title+'。'+shared.detail);
   if(requirements(s,x).some(r=>r.month!==null))checks.push(caution);
   const intro=`澄湾市人民医院 · 虚构数据　｜　${scenario()[1]}　｜　预算 ${money(s.budget)}　｜　院内目标 ${s.goal} 例`;
-  const summary=`${displayName(current)}，${funding(current)}。投入 ${money(current.cost)}，全年容量上限 ${current.annual} 例，较现状 ${base.annual} 例增加 ${current.annual-base.annual} 例。`;
+  const summary=`${displayName(current)}，${funding(current)}。投入 ${money(current.cost)}，全年容量上限 ${current.annual} 例，${current.annual===base.annual?'与现状持平':`较现状 ${base.annual} 例增加 ${current.annual-base.annual} 例`}。`;
   const alt=`预算内优选为「${displayName(best)}」，支出 ${money(best.cost)}，上限 ${best.annual} 例。${frontier(s,x)}`;
   const cols=['资源','现有/月','每例用量','备选月增','到位','万元','本次采用'];
   const inputs=e.items.map((r,i)=>{

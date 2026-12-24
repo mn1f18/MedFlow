@@ -166,3 +166,74 @@ test('两版摘要同步核对与观察窗，当前模拟和未达标的比选�
  assert.match(inside.md,/暂不据此安排扩容/);
  assert.doesNotMatch(outside.md,/周二|达标方案|预留/);
 });
+const {opsHistory,stations,operations,alarm,opsTime}=vm.runInNewContext(
+ src+';({opsHistory,stations,operations,alarm,opsTime})'
+);
+test('运行回放的新增、处理与结余逐刻守恒，原方案投影与对应快照一致',()=>{
+ assert.equal(stations.length,5);
+ assert.equal(opsTime(0),'08:00');assert.equal(opsTime(16),'12:00');assert.equal(opsTime(20),'13:00');
+ for(let t=1;t<=20;t++)opsHistory[t].forEach((row,i)=>{
+   const prev=opsHistory[t-1][i];
+   assert.equal(row.q,prev.q+row.arrivals-row.done);
+   assert.equal(row.done,Math.min(prev.q+row.arrivals,row.cap));
+   assert.equal(row.total-row.incoming+row.q,stations[i].start);
+   const share=i===1?.1:i===2?.5:0;
+   assert.equal(row.linked,Math.round(opsHistory[t-1][0].done*share));
+ });
+ for(let t=0;t<=16;t++)operations(t).forEach((d,i)=>{
+  for(let j=0;j<=4;j++)assert.equal(d.path[j],opsHistory[t+j][i].q);
+ });
+});
+test('预警含边界，触发和恢复跟随历史，预测与回放独立',()=>{
+ stations.forEach((s,i)=>{
+  const [a,b]=s.line;
+  assert.deepEqual([a-1,a,b-1,b].map(x=>alarm(x,i)),[0,1,1,2]);
+ });
+ const snap=operations(8);
+ assert.deepEqual(Array.from(snap,r=>r.q),[56,13,11,3,3]);
+ assert.deepEqual(Array.from(snap,r=>r.level),[2,1,0,0,1]);
+ assert.equal(snap[1].since,7);assert.equal(snap[3].cross,1);
+ assert.equal(operations(16)[0].level,0);
+ assert.deepEqual(Array.from(operations(8),d=>d.q),[56,13,11,3,3]);
+});
+test('门诊加开后 CT 和药房隔一拍才受影响，转运及手术周转独立',()=>{
+ const current=operations(8),only=operations(8,[0]),both=operations(8,[0,1,2]);
+ assert.deepEqual(Array.from(current,d=>d.end),[63,16,13,9,4]);
+ assert.deepEqual(Array.from(only,d=>d.end),[27,18,25,9,4]);
+ assert.deepEqual(Array.from(both,d=>d.end),[27,9,0,9,4]);
+ assert.equal(only[0].path[1],current[0].path[1]);
+ for(const i of [1,2]){
+  assert.deepEqual(only[i].path.slice(0,3),current[i].path.slice(0,3));
+  assert.ok(only[i].path[3]>current[i].path[3]);
+ }
+ assert.deepEqual(only.slice(3),current.slice(3));
+ assert.deepEqual(Array.from(operations(8,[0,1,2],2),d=>d.end),[39,11,0,9,4]);
+});
+test('17 个时点、32 种支援组合和三种就绪时间不超出容量且保持非负整数',()=>{
+ for(let t=0;t<=16;t++)for(let mask=0;mask<32;mask++)for(let lag=0;lag<3;lag++){
+  const on=stations.map((_,i)=>i).filter(i=>mask&(1<<i));
+  operations(t,on,lag).forEach((r,i)=>{
+   assert.equal(r.q+r.arrivals-r.impact,r.end);
+   assert.equal(r.available,4*stations[i].cap+(on.includes(i)?(4-lag)*stations[i].plus:0));
+   assert.ok(r.path.every(n=>Number.isInteger(n)&&n>=0));
+   assert.ok(r.impact<=r.available);
+   assert.equal(r.next,alarm(r.end,i));
+  });
+ }
+});
+test('运行简报按当前假设生成，样稿与地图的原方案和协同方案数值一致',()=>{
+ const block=(start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
+ const report=vm.runInNewContext([src,
+   block('let tickOps=','const T=window.THREE'),
+   block('const levelNames=', 'const flag='),
+   block('function opsImpact(', 'function planTable()'),
+   block('function shiftNote(){','function opsReport()'),
+   'relief=[0,1,2];previewOps=true;const on=displayOps();baseOps=true;const off=displayOps();',
+   '({on,off,...shiftNote()})'
+ ].join('\n'));
+ assert.equal(report.md,readFileSync(new URL('../demo/operations.md',import.meta.url),'utf8'));
+ assert.equal(report.on.filter(d=>d.level).length,2);
+ assert.equal(report.off.filter(d=>d.level).length,4);
+ assert.match(report.html,/期末预警由 4 处变为 2 处/);
+ assert.match(report.md,/CT 待检 \| 关注 \| 13人 \| 16人 \| 9人 \| 平稳/);
+});

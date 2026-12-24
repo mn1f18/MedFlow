@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>澄湾市人民医院 · 专科建设空间汇报</title>
+<title>澄湾市人民医院 · 院区运行与专科建设</title>
 <style>
 :root{--ink:#102f43;--muted:#607788;--stroke:#dce6ea;--green:#007d78;--mint:#dff4ee;--blue:#2260a0;--amber:#a9590f;--navy:#0b364c;--paper:#f0f6f9}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -143,6 +143,136 @@ main.paper{display:block;overflow:auto;padding:0;background:linear-gradient(125d
 @media(max-width:650px){.exportbar .dialogactions{width:100%;justify-content:space-between}.exportbar .btn{flex:1;font-size:11px!important;white-space:nowrap;height:35px}}.briefswitch button{flex:1;min-height:34px}
 @media(max-width:410px){header{padding:0 9px}.tools{gap:5px}.brand{letter-spacing:0}.brand .mark{width:24px;height:24px}.tools .badge{font-size:10px;padding:2px 4px}.forecast .seg button{font-size:11px;padding:3px 5px}}
 @media(max-width:350px){.tools [data-what=summary].btn{font-size:10px;padding:0 4px}.tools .badge{max-width:50px;white-space:normal;text-align:center;line-height:1.3}.valuecell span{white-space:normal}.historybar b{font-size:10px}.answer h2{font-size:20px}}
+/* 院区夜景与运行模式 */
+#flows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.level{display:inline-flex;white-space:nowrap;justify-content:center;align-items:center;font-size:11px;font-weight:600;padding:3px 8px;border-radius:5px}
+.l0{background:#ddf6f1;color:#077260}.l1{background:#fff2d9;color:#9b5909}.l2{background:#ffe6e6;color:#b23934}
+.testrow{width:100%;display:grid;grid-template-columns:minmax(142px,1fr) 10% 12% 12% 12%;align-items:center;justify-items:end;padding:11px 7px;border-bottom:1px solid #e1ebef;text-align:left;font-size:14px}
+.testrow>div{justify-self:start;display:flex;align-items:center;gap:10px}.testrow small{display:block}.testrow[aria-pressed=true]{background:#eefaf9}
+.testrow i{width:19px;height:19px;flex-shrink:0;border-radius:5px;border:1px solid #b3c8ce;display:grid;place-content:center;font-style:normal}
+.testrow[aria-pressed=true] i{background:#007c76;color:white;border:0}
+.testrow:hover:not(.testhead){background:#eff7fa}.testhead{font-size:12px;color:var(--muted);margin-top:7px}
+.testrow .better{color:#00796d}.worse{color:#c44827}.preset{margin:13px 0 17px}.preset .btn{flex:1}
+@media screen{
+body.operations,body.spatial{background:#091726}
+:is(.operations,.spatial) header,:is(.operations,.spatial) footer{background:#0b1c2c;border-color:#21394c;color:#e9f6ff}
+:is(.operations,.spatial) .brand em{color:#7e9db4;border-color:#345062}
+:is(.operations,.spatial) .tools .badge{color:#efc38b;background:#322e27}
+:is(.operations,.spatial) :is(.tools,.step) .btn{color:#d9ebf8;background:#142b40;border-color:#31495d}
+:is(.operations,.spatial) :is(.tools,.step) .btn:hover{border-color:#4edac3}
+:is(.operations,.spatial) .step .primary,:is(.operations,.spatial) #full{border-color:#34857f;background:#114649;color:#a0f7dd}
+:is(.operations,.spatial) :is(.nav button,.tools .plain,.footmeta){color:#99b2c7}
+:is(.operations,.spatial) .nav button span{background:#142e42;color:#8ca9bd}
+:is(.operations,.spatial) .nav button.on,:is(.operations,.spatial) .nav button:hover{color:#59e9c9}
+:is(.operations,.spatial) .nav button.on span{background:#67e1c9;color:#062d36}
+:is(.operations,.spatial) .nav .on:before{background:#61ebd6}
+:is(.operations,.spatial) main{background:radial-gradient(ellipse at 36% 48%,#1a3851 0,#0d2034 49%,#071422 86%)}
+:is(.operations,.spatial) .stage{color:#ecf6ff}
+:is(.operations,.spatial) .stage .intro p,:is(.operations,.spatial) .stage .caption{color:#a4c0d8}
+.spatial .stage .kicker{color:#56e3c9}.spatial .stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#6095b747 1px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(ellipse,black,transparent 74%)}
+:is(.operations,.spatial) :is(.clock,.viewtools){background:#102538f2;border-color:#304c62;box-shadow:0 8px 30px #0002;color:#bfd8e9}
+:is(.operations,.spatial) .clock b{color:#87f7dd}
+:is(.operations,.spatial) .stage .ico:hover{background:#214059;color:white}
+.operations main{padding-right:2%;grid-template-columns:minmax(0,1fr) clamp(345px,28vw,488px)}
+.operations .intro{left:4%;top:3.4%;width:74%;max-width:650px}
+.operations .stage{isolation:isolate}
+.operations .scene{mask-image:radial-gradient(ellipse 64% 59% at 50% 51%,black 55%,#000c 73%,transparent 100%)}
+.operations .stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0c1e3177,transparent 27%,transparent 77%,#09172577 100%);z-index:0}
+.operations :is(.callouts,#flows,.caption,.viewtools,.clock){z-index:1}
+.operations .eyebrow{color:#79ecd4;font-size:13px;font-weight:620;display:flex;gap:10px;align-items:center;letter-spacing:.05em}
+.eyebrow i,.geo i{display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--dot,#5df1cf);box-shadow:0 0 11px var(--dot,#4ae6bc)}
+.eyebrow span{margin-left:6px;font-size:11px;letter-spacing:.025em;color:#99b4c9;font-weight:480}
+.census{display:flex;margin-top:12px;pointer-events:auto}
+.census button{padding:0 clamp(16px,2.15vw,42px);border-left:1px solid #355065;text-align:left}
+.census button:first-child{border-left:none;padding-left:0}.census button:hover{color:#78f9db}
+.census small{display:block;color:#b7cadb;margin-bottom:6px}
+.census strong,.outcome b,.oprow b,.operations .clock b,.opchart strong{font:600 clamp(24px,2.1vw,36px)/1.02 "Avenir Next",Arial,sans-serif;letter-spacing:-.015em}
+.census em,.oprow em{font-size:11px;margin-left:5px;color:#abc3d6;font-style:normal}
+.operations .caption{left:auto;right:3%;top:4.5%;bottom:auto;display:flex;pointer-events:auto}
+.backnow{display:flex;gap:7px;align-items:center;color:#73ebd7;font-size:13px;margin-top:6px;pointer-events:auto}.backnow:hover{color:white}.operations .flowbtn{display:flex;gap:7px;align-items:center;padding:8px 11px;border-radius:8px;color:#b7dded;border:1px solid #375066;background:#132b40;font-size:12px;white-space:nowrap}
+.flowbtn span{width:23px;height:13px;border-radius:14px;background:#395467;padding:2px;display:flex}.flowbtn[aria-pressed=true] span{justify-content:flex-end;background:#078e81}
+.flowbtn span:after{content:"";background:white;width:9px;height:9px;border-radius:50%}
+.operations .pin.geo{background:#0e263bed;color:#f1f9ff;border:1px solid #6c99bb88;box-shadow:0 7px 25px #04131f73;font-size:12px;padding:6px 10px;line-height:1.35;--pin:#76d3fe;transform:translate(-50%,calc(-100% - 15px));border-radius:7px}
+.operations .pin.geo:hover{border-color:#a5fff6;background:#0f4556}
+.operations .geo i{margin:0 7px 1px 0}.operations .geo small{margin-top:2px;font-size:11px;color:var(--pin);opacity:1}
+.operations .geo:after,.operations .geo:before{background:var(--pin)}
+.operations .geo:after{height:16px;width:1px}.operations .geo:before{top:calc(100% + 12px);left:calc(50% - 3.5px);width:6px;height:6px;border:1px solid var(--pin);box-shadow:0 0 0 4px #46daf02b,0 0 15px var(--pin)}
+.operations .geo.level1{--pin:#ffbe75;border-color:#fdba6475;background:#302923ed}
+.operations .geo.level2{--pin:#ff867c;border-color:#ff796b96;background:#41272bed}
+.operations .geo.minor{font-size:11px;padding:4px 8px}
+.operations .clock{left:4%;bottom:3%;padding:9px 17px 8px 10px;gap:12px;width:min(67%,710px);align-items:center}
+.operations .clock .ico{background:#61e5c9;color:#0a2334;border-radius:50%;width:32px;height:32px}
+.operations .clock b{font-size:20px;color:#f1faff}
+.rail{flex:1;min-width:0}.operations .rail input{appearance:none;display:block;width:100%;height:4px;margin:8px 0 7px;background:linear-gradient(to right,#42d7c6 var(--pos),#3c5367 var(--pos));border-radius:3px}
+.rail input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;box-shadow:0 0 0 4px #46fdd225;border-radius:100%;background:#79efd4}
+.rail button{font-size:10px;color:#8daabf}.rail button:hover,.rail button.at{color:#7ff5db}
+.operations .viewtools{right:3%;bottom:3.8%}
+.operations aside{color:#e7f2fb;align-self:center;border-radius:17px;border:1px solid #2a465e;background:linear-gradient(150deg,#142a40ee,#0e2134f7 70%);box-shadow:0 20px 55px #040f1938;padding:clamp(17px,1.7vw,30px);--muted:#99b3ca;scrollbar-color:#305067 transparent}
+.operations aside button:hover{color:#9bffec}.alhead{padding-bottom:16px;border-bottom:1px solid #30475b}
+.alhead h2{font-size:19px;letter-spacing:.05em}.alhead h2 span{border-radius:6px;padding:3px 7px;background:#ff88751c;font:600 14px Arial;color:#ffab92;vertical-align:2px}
+.alhead button,.opdetail button,.oplinks button,.comparelink{display:flex;align-items:center;gap:4px;font-size:12px;color:#9dbed4}
+.oprow{border-bottom:1px solid #9cbde91c;width:100%;display:grid;grid-template-columns:1fr 22% 15% 44px 13px;text-align:left;align-items:center;gap:9px;min-height:clamp(57px,8.1vh,84px)}
+.oprow:hover{background:#233e565e}
+.oprow strong{font-size:14px;font-weight:550}.oprow small{display:block;font-size:11px;margin-top:3px}
+.oprow b{font-size:21px;white-space:nowrap;text-align:right}.oprow svg{max-width:100%}.oprow>svg:last-child{color:#718fa6}
+.operations aside .l0{background:#23cda21c;color:#65dbc7}.operations aside .l1{background:#ffb5541c;color:#ffc074}.operations aside .l2{background:#ff665922;color:#ff918c}
+.opfuture{margin-top:19px;background:#092032;border:1px solid #284459;border-radius:11px;padding:16px}
+.opfuture .between>b,.opchart b{font-size:14px;color:#cae3f3}
+.opfuture p,.opdetail p{font-size:12px;color:#a8bfd2;line-height:1.7;margin-top:6px}
+.outcome{font-size:15px;margin-top:10px}.outcome b,.opchart strong{font-size:21px;color:#75f6d6}
+.operations .experiment{margin-top:14px;width:100%;border:0;background:#65e2c6;color:#082a33;font-weight:640;height:41px}
+.operations .experiment:hover{background:#a7fff0;color:#0e2536}
+.oplinks{display:flex;justify-content:space-between;gap:4px;padding-top:19px}.oplinks button{font-size:12px}
+.opdetail{margin-top:18px}.rulepair{display:flex;gap:18px;color:#ffc074;font-size:12px;margin-top:10px}.rulepair span+span{color:#ff918c}
+.opchart{margin-top:18px;padding-top:16px;border-top:1px solid #30475b}.opchart svg{max-height:166px;margin:10px auto}.opchart em{font-style:normal;color:#70e3cf}
+.comparelink{margin:14px auto 0;color:#a3e8e0}.operations .intro h1{font-size:28px;margin-top:10px}
+}
+@media screen and (min-width:811px) and (max-height:820px){
+ .operations aside{padding:14px 17px}.alhead{padding-bottom:10px}.oprow{min-height:clamp(49px,7.8vh,63px)}.opfuture{margin-top:12px;padding:12px}.opfuture .experiment{margin-top:10px;height:36px}.oplinks{padding-top:12px}.outcome{margin-top:6px}.opdetail,.opchart{margin-top:10px}.opchart svg{margin:6px auto;max-height:138px}.comparelink{margin-top:8px}.opchart{padding-top:10px}.operations .intro{top:2.8%}.census{margin-top:9px}.census strong{font-size:25px}.census small{margin-bottom:3px}
+}
+@media screen and (min-width:811px) and (max-width:1110px){
+ .operations main{grid-template-columns:minmax(0,1fr) 322px}.operations aside{padding:13px}.operations .census button:not(:first-child){padding:0 10px}.census strong{font-size:20px}.census em{display:none}
+ .operations .viewtools .ico{width:25px}.operations .clock{width:63%;gap:7px;padding:6px}.operations .flowbtn{font-size:11px;gap:4px;padding:5px}.oprow{gap:5px}.operations .geo.minor{display:none}
+}
+@media screen and (max-width:810px){
+ .operations main{padding:0}.operations .intro{width:94%;max-width:none;top:14px}.operations .eyebrow{font-size:12px}.eyebrow span{font-size:10px;margin-left:0}.operations .flowbtn{padding:4px 6px;gap:4px;font-size:10px}.flowbtn svg{display:none}.operations .caption{top:12px;right:4%}
+ .census{margin:9px 0 0;width:100%}.operations .census button{flex:1;padding:0 10px}.operations .census button:first-child{padding-left:0}.census strong{font-size:20px}.census small{font-size:10px;margin-bottom:1px}.census em{font-size:9px;margin-left:3px}
+ .operations .pin.geo{font-size:10px;padding:4px 6px;transform:translate(-50%,calc(-100% - 9px))}.operations .pin.geo small{font-size:9px}.operations .geo:before{top:calc(100% + 5px)}.operations .geo:after{height:9px}.operations .geo.minor{display:none}
+ .operations aside{padding:15px 18px;max-height:none}.oprow{min-height:58px;gap:6px}.operations .clock{bottom:10px;padding:5px 8px;gap:8px;width:calc(100% - 145px)}.operations .clock b{font-size:14px}.operations .viewtools{bottom:15px}.operations .rail button{font-size:9px}.operations .rail button:nth-child(even){display:none}
+ .operations .clock .ico{width:26px;height:26px}.operations .viewtools .ico{width:24px;height:26px}
+ .operations .intro h1{font-size:21px;margin-top:6px}.operations .intro p{font-size:10px}
+ .testrow{font-size:11px;grid-template-columns:1fr 11% 13% 13% 14%;padding:9px 0}.testrow>div{gap:4px}.testrow i{width:13px;height:13px}.testrow small,.testrow .level{font-size:10px}.testrow .level{padding:3px}.preset{gap:4px}.preset .btn{font-size:11px;padding:0 6px;height:33px}.operations .dialogactions{flex-wrap:wrap;gap:5px}.operations .dialogactions .btn{padding:0 6px}
+}
+@media screen and (max-width:370px){
+ .operations .census em{display:none}.operations .clock{width:calc(100% - 132px)}.oprow{gap:4px}.oprow svg:first-of-type{width:90%}.oprow strong{font-size:12px}.oprow small{font-size:10px}.oprow b{font-size:17px}.oplinks button{font-size:11px}
+}
+.no3d{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.no3d button{padding:8px;border:1px solid #36516b;background:#142b40;color:#fff;border-radius:8px}
+.reviewtime{width:100%;display:flex;align-items:center;gap:10px}
+.reviewtime .flex{gap:2px;flex:1}.reviewtime .flex:first-child{flex:0 0 auto;border-right:1px solid #395168;padding-right:10px}
+.reviewtime button{padding:8px;flex:1;white-space:nowrap;font-size:12px;border-radius:6px}
+.reviewtime button[aria-pressed=true]{background:#1c494f;color:#80f7da}.reviewtime button:hover{color:#7ffbd9}
+@media(max-width:1150px){.reviewtime{display:block}.reviewtime .flex:first-child{padding:0;border:none}.reviewtime button{font-size:10px;padding:3px 1px}.reviewtime .flex:first-child{margin-bottom:3px}}
+@media(max-width:370px){.reviewtime button{font-size:9px}}
+@media screen{
+ .spatial aside{color:#e1effa;background:linear-gradient(145deg,#142b41,#0e2134);border:1px solid #2b465b;box-shadow:0 20px 55px #040f1938;--muted:#a0bbd2;--green:#68e6ce;--stroke:#344e62}
+ .spatial aside .unit,.spatial aside .legend,.spatial aside small{color:#a4c2d8}
+ .spatial aside .big{color:#f2fbff}
+ .spatial aside .seg,.spatial aside .metric>div,.spatial aside .fl i{background:#091d2e}
+ .spatial aside .seg button.on,.spatial aside .fl.on,.spatial aside .rooms .on{background:#17434b;color:#78f5dd}
+ .spatial aside .fl:hover,.spatial aside .rooms button:hover,.spatial aside .ico:hover,.spatial aside .plot button:hover{background:#203d56;color:#bcfff5}
+ .spatial aside .fl u{background:#47c2b1}
+ .spatial aside .hint{background:#0a1c2d;color:#b9d4e2}.spatial aside .hint b{color:#89f5df}.spatial aside .hint.warm{background:#342d26;color:#ffcb91}.spatial aside .hint.warm b{color:#ffb869}
+ .spatial aside .blockbtn{background:#58dfc5;color:#062c35;border:none}
+ .spatial aside .blockbtn:hover{background:#95ffeb}
+ .spatial aside select{background:#102135;color:#cde9f6;border-color:#32526b}
+ .spatial aside .capline{border-color:#bdd5f2}.spatial aside .capline span{background:#122639;color:#c2e9fa}
+ .spatial aside .plot .on{background:#194452;outline-color:#5ae6da}
+ .spatial input[type=range]{accent-color:#46d1b7}
+ .spatial .stage #overlay{background:#142c41;border:1px solid #35516c}
+ .spatial .stage #overlay span,.spatial .stage #overlay b{color:#d1e7f6}
+ .spatial .stage #overlay .excess,.spatial .stage #overlay .excess b{background:#382d25;color:#ffbd73}
+ .spatial .stage .pin{background:#0f354b;color:#d7faff;border-color:#517292}.spatial .stage .pin.hot{background:#0f5255;border-color:#3faaa2;color:#dcfff5}
+}
 @media print{
  @page{size:A4;margin:16mm}
  body{background:white;color:#152d40}
@@ -158,14 +288,14 @@ main.paper{display:block;overflow:auto;padding:0;background:linear-gradient(125d
 <body>
 <header class="between">
  <div class="brand flex"><div class="mark"><svg width="25" height="25" viewBox="0 0 30 30" fill="none"><path d="M12 4h6v8h8v6h-8v8h-6v-8H4v-6h8Z" fill="#c4f8ec"/><path d="M6 16h6l2.5-5 3 8 2-4H24" stroke="#137c76" stroke-width="2" stroke-linejoin="round"/></svg></div>澄湾市人民医院<em>MedFlow</em></div>
- <div class="tools flex"><span class="badge gold">虚构院区 · 模拟数据</span><button class="plain hideOnStage" data-what="method">数据与模型</button><button class="btn" data-what="summary" data-i="file">汇报摘要</button><button class="btn" data-what="notes" data-i="book">讲解提纲</button><button class="btn primary" data-what="full" id="full" aria-label="进入或退出汇报"></button></div>
+ <div class="tools flex"><span class="badge gold">虚构院区 · 模拟数据</span><button class="plain hideOnStage" data-what="method">数据与模型</button><button class="btn" data-what="summary" data-i="file"><span id="summaryTitle">汇报摘要</span></button><button class="btn" data-what="notes" data-i="book">讲解提纲</button><button class="btn primary" data-what="full" id="full" aria-label="进入或退出汇报"></button></div>
 </header>
 <main>
  <section id="workspace" hidden></section>
  <section class="stage">
   <div class="scene" id="scene" aria-label="可旋转的三维医院空间模型"></div>
   <div class="intro" id="intro"></div>
-  <div class="callouts" id="pins"></div>
+  <svg id="flows" aria-hidden="true"></svg><div class="callouts" id="pins"></div>
   <div class="caption" id="caption"></div><div class="clock flex" id="clock"></div><div id="overlay"></div>
   <div class="viewtools flex">
    <button class="ico" data-what="left" data-i="rotate" aria-label="旋转视角" title="旋转视角"></button>
@@ -359,6 +489,44 @@ function optimize(stay,enabled,ceiling,limit){
  candidates.sort((a,b)=>Number(b.ok)-Number(a.ok)||(a.ok?a.flex-b.flex||a.raw-b.raw||a.p90-b.p90:a.p90-b.p90||a.raw-b.raw||a.flex-b.flex));
  return {best:candidates[0],candidates,count:candidates.filter(c=>c.ok).length};
 }
+// 运行压力样例。单元为 15 分钟。CT 和药房接收上一个时段的门诊完成量。
+const stations=[
+ {id:'clinic',name:'门诊候诊',place:'C 座 · 门诊大厅',label:'门诊中心',unit:'人',line:[40,55],cap:72,plus:12,asset:'24 间诊室',team:'门诊部',action:'增开 4 间诊室',need:'4 名接诊医生和配套诊室',source:'签到与接诊记录',reason:'每间每刻钟接诊 3 人',start:12,arrive:[63,70,76,79,83,86,79,84,76,76,74,69,63,64,62,67,71,74,73,76,72,65,63,65]},
+ {id:'ct',name:'CT 待检',place:'E 座 · 影像中心',label:'影像中心',unit:'人',line:[10,16],cap:9,plus:3,asset:'3 台 CT',team:'放射科',action:'启用 1 台备用 CT',need:'备用机可用，技师和机房已就绪',source:'影像登记与检查开始记录',reason:'每台每刻钟承接 3 人',start:3,arrive:[2,2,3,3,4,5,4,4,3,3,3,2,2,1,1,2,3,3,4,3,3,2,1,1]},
+ {id:'rx',name:'药房取药',place:'C 座 · 门诊药房',label:'门诊药房',unit:'人',line:[20,32],cap:40,plus:10,asset:'4 个窗口',team:'药学部',action:'增开 1 个窗口',need:'配备可支援的药师和发药工位',source:'取药签到与发药完成记录',reason:'每窗口每刻钟服务 10 人',start:6,arrive:[2,4,3,4,6,6,8,7,5,5,4,4,3,2,3,3,4,5,5,4,5,4,2,2]},
+ {id:'transport',name:'院内转运',place:'D 座 · 急诊转运区',label:'急诊中心',unit:'单',line:[5,8],cap:4,plus:2,asset:'2 个转运组',team:'转运中心',action:'增加 1 个转运组',need:'后勤人员及转运设备可用',source:'非紧急转运工单',reason:'每组每刻钟承接 2 单',start:1,arrive:[3,4,4,2,4,6,4,5,7,5,5,5,3,3,2,2,4,5,4,4,4,3,4,3]},
+ {id:'theatre',name:'手术间待周转',place:'A 座 · 手术中心',label:'手术中心',unit:'间',line:[3,5],cap:2,plus:1,asset:'2 个周转组',team:'手术部',action:'增加 1 个周转组',need:'合资格的周转人员和配套物资',source:'手术结束与周转完成记录',reason:'每组每刻钟完成 1 间',start:0,arrive:[1,1,2,2,2,2,4,3,3,2,2,2,1,0,1,1,3,3,3,2,1,2,1,1]}
+];
+function advanceOps(last,t,selected=[]){
+ return stations.map((s,i)=>{
+  const linked=i===1?Math.round(last[0].done*.10):i===2?Math.round(last[0].done*.50):0;
+  const arrivals=s.arrive[t]+linked,cap=s.cap+(selected.includes(i)?s.plus:0);
+  const due=last[i].q+arrivals,done=Math.min(due,cap);
+  return {q:due-done,cap,done,arrivals,linked,total:last[i].total+done,incoming:last[i].incoming+arrivals};
+ });
+}
+const opsHistory=(()=>{
+ const a=[stations.map((s,i)=>({q:s.start,done:i===0?56:0,cap:s.cap,total:0,incoming:0,arrivals:0,linked:0}))];
+ for(let i=0;i<20;i++)a.push(advanceOps(a[i],i));
+ return a;
+})();
+const alarm=(v,i)=>Number(v>=stations[i].line[0])+Number(v>=stations[i].line[1]);
+const opsTime=t=>String(8+Math.floor(t/4)).padStart(2,'0')+':'+String(t%4*15).padStart(2,'0');
+function operations(step,selected=[],delay=1){
+ const rows=[opsHistory[step]];
+ for(let j=0;j<4;j++)rows.push(advanceOps(rows[j],step+j,j>=delay?selected:[]));
+ return stations.map((s,i)=>{
+  const path=rows.map(r=>r[i].q),q=path[0],end=path[4],peak=Math.max(...path);
+  const level=alarm(q,i),next=alarm(end,i);
+  const cross=path.findIndex((v,k)=>k>0&&alarm(v,i)>level);
+  let since=step;
+  while(level&&since>0&&alarm(opsHistory[since-1][i].q,i)>=level)since--;
+  return {path,q,end,peak,level,next,cross,since,
+    history:opsHistory.slice(Math.max(0,step-8),step+1).map(row=>row[i].q),
+    impact:rows[4][i].total-rows[0][i].total,linked:sum(rows.slice(1).map(r=>r[i].linked)),
+    arrivals:sum(rows.slice(1).map(r=>r[i].arrivals)),available:sum(rows.slice(1).map(r=>r[i].cap))};
+ });
+}
 const periods=[2022,2023,2024,2025,2026];
 const records=periods.map((year,k)=>{
  const n=[156,173,189,205,226][k], good=[99,120,143,164,190][k];
@@ -405,8 +573,8 @@ const paths={
 };
 const icon=(id,n=17)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="${paths[id]}"/></svg>`;
 document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.i)));
-let page=0,tower='A',floor=7,room=0,focusRoom=false,plan=2,spread=false,stay=6,flex=0,day=null,result,building='A',present=false;
-const chapters=['全院布局','楼层分布','病区床位','专科成果','扩容推演','方案比选'];
+let page=0,tower='A',floor=7,room=0,focusRoom=false,plan=2,spread=false,stay=6,flex=0,day=null,result,present=false;
+const chapters=['运行全景','楼层分布','病区床位','专科成果','扩容推演','方案比选'];
 const slugs=['campus','floors','ward','results','outlook','options'];
 let year=2026,wide=false,indicator='surgery',reviews={},enabled=[0,1,2,3,4],ceiling=4,limit=2,customPair=null;
 const pairNow=()=>customPair|| (spread?[0,4]:[0,0]);
@@ -416,8 +584,16 @@ const chosenPlan=()=>forecast(plan,pairNow(),stay,flex);
 const findPlan=()=>optimize(stay,enabled,ceiling,limit);
 const inReport=()=>page===3||page===5;
 const currentFloor=()=>towers[tower][floor];
+let tickOps=8,focusOps=-1,relief=[],delay=1,showFlows=true,previewOps=false,frameOps=4,baseOps=false;
+const nowOps=()=>operations(tickOps);
+const trial=()=>operations(tickOps,relief,delay);
+function displayOps(){
+ if(!previewOps)return nowOps();
+ return (baseOps?nowOps():trial()).map((d,i)=>({...d,q:d.path[frameOps],level:alarm(d.path[frameOps],i),history:d.path.slice(0,frameOps+1)}));
+}
 const T=window.THREE,host=$('scene');
 let renderer,scene,cam,group,ray,geos,material,objects,labels=[],batch,stageReady=false,dirty=false;
+let sky,keyLight,buildMat,litMat,haloMap,cityLED;
 let yaw=.49,pitch=.56,zoom=1,anim=0;
 const white=0xf6fcff,stone=0xd6e3e9,glass=0x73a6bd,dark=0x326682,sea=0x008d85,wood=0xd5ad84;
 function init(){
@@ -433,14 +609,20 @@ function init(){
  scene=new T.Scene();
  cam=new T.OrthographicCamera(-50,50,50,-50,.2,500);
  ray=new T.Raycaster();
- scene.add(new T.HemisphereLight(0xffffff,0xd2e3ef,1.96));
+ sky=new T.HemisphereLight(0xffffff,0xd2e3ef,1.96);scene.add(sky);
  const light=new T.DirectionalLight(0xfff9ef,2.15);
  light.position.set(-40,82,35);light.castShadow=true;light.shadow.mapSize.set(2048,2048);
  Object.assign(light.shadow.camera,{left:-54,right:54,top:54,bottom:-54,near:.5,far:180});
  light.shadow.normalBias=.035;light.shadow.bias=-.00016;light.shadow.radius=3;
  light.shadow.camera.updateProjectionMatrix();
- scene.add(light);
- geos={box:new T.BoxGeometry(1,1,1),round:new T.CylinderGeometry(.5,.5,1,32),leaf:new T.DodecahedronGeometry(.54,0),cone:new T.ConeGeometry(.5,1,9)};
+ keyLight=light;scene.add(light);
+ buildMat=new T.MeshStandardMaterial({roughness:.7,metalness:.09});
+ litMat=new T.MeshBasicMaterial();
+ const glow=document.createElement('canvas');glow.width=glow.height=128;
+ const pen=glow.getContext('2d'),g=pen.createRadialGradient(64,64,0,64,64,64);
+ for(const [t,a] of [[0,1],[.07,.76],[.22,.34],[.55,.08],[1,0]])g.addColorStop(t,'rgba(255,255,255,'+a+')');
+ pen.fillStyle=g;pen.fillRect(0,0,128,128);haloMap=new T.CanvasTexture(glow);
+ geos={light:new T.BoxGeometry(1,1,1),ring:new T.TorusGeometry(.37,.13,12,42),box:new T.BoxGeometry(1,1,1),round:new T.CylinderGeometry(.5,.5,1,32),leaf:new T.DodecahedronGeometry(.54,0),cone:new T.ConeGeometry(.5,1,9)};
  material=new T.MeshStandardMaterial({roughness:.72,metalness:.025});
  stageReady=true;
 }
@@ -451,12 +633,13 @@ function combine(){
  const obj=new T.Object3D();
  for(const [k,rows] of Object.entries(batch)){
   if(!rows.length)continue;
-  const m=new T.InstancedMesh(geos[k],material,rows.length);
-  m.castShadow=m.receiveShadow=true;
+  const m=new T.InstancedMesh(geos[k],k==='light'?litMat:page===0?buildMat:material,rows.length);
+  m.castShadow=m.receiveShadow=k!=='light';
   rows.forEach(({x,y,z,w,h,d,c,action,angle},i)=>{
    obj.position.set(x,y,z);obj.scale.set(w,h,d);obj.rotation.set(0,angle,0);obj.updateMatrix();
    m.setMatrixAt(i,obj.matrix);m.setColorAt(i,new T.Color(c));
   });
+  if(k==='light')cityLED=m;
   m.userData.actions=rows.map(r=>r.action);group.add(m);objects.push(m);
  }
  renderer.shadowMap.needsUpdate=true;
@@ -470,110 +653,328 @@ function sign(x,y,z,scale,action=''){
  shape(x,y,z,scale,scale*.32,.18,white,action);
  shape(x,y,z,scale*.32,scale,.19,white,action);
 }
-function tree(x,z,s,r){
- shape(x,.57*s,z,.14*s,s,.14*s,0x997859,'','round');
- const c=[0x70bdae,0x52a88f,0x92c5a1,0x58ac91][Math.floor(r()*4)];
- shape(x,1.6*s,z,1.46*s,1.83*s,1.46*s,c,'','leaf',r()*3);
- shape(x+.44*s,1.34*s,z+.08*s,.88*s,1.2*s,.88*s,c,'','leaf');
+const lit=(x,y,z,w,h,d,c,a='',angle=0)=>shape(x,y,z,w,h,d,c,a,'light',angle);
+function halo(x,y,z,size,color,intensity=.68){
+ const m=new T.Sprite(new T.SpriteMaterial({map:haloMap,color,transparent:true,opacity:intensity,depthWrite:false,blending:T.AdditiveBlending}));
+ m.position.set(x,y,z);m.scale.set(size,size,1);m.userData.transient=true;group.add(m);return m;
 }
-function block(x,z,w,d,n,unit,id){
- const action='open-'+id,top=n*unit+.35,accent=id==='C'?0x197d91:id==='D'?0xc4584d:id==='A'?0x058781:0x35729a;
- shape(x,.37,z,w+.7,.34,d+.7,stone,action);
- const r=seedFn(n*327);
+function letters(text,x,y,z,w,h,color='#e8fffb',floor=false){
+ const cv=document.createElement('canvas');cv.width=1024;cv.height=256;
+ const p=cv.getContext('2d');p.font='bold 176px "PingFang SC","Microsoft YaHei",sans-serif';p.textBaseline='middle';p.textAlign='center';p.fillStyle=color;p.fillText(text,512,134,980);
+ const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}));
+ m.position.set(x,y,z);if(floor)m.rotation.x=-Math.PI/2;m.userData.transient=true;group.add(m);
+}
+const pine=0x15766e,lawn=0x165652,blueGrey=0x526a85,pale=0xb5cadd,asphalt=0x273951;
+function tree(x,z,s,r){
+ shape(x,.86*s,z,.16*s,1.4*s,.16*s,0x685949,'','round');
+ const c=[0x268b75,0x45ad8b,0x229191,0x288c84,0x307e78][Math.floor(r()*5)];
+ for(const [dx,dy,dz,d] of [[0,1.74,0,1.5],[-.49,1.45,.13,1.15],[.4,1.44,.39,.96],[.29,2.1,-.05,1.02]])
+ shape(x+dx*s,dy*s,z+dz*s,d*s,d*1.2*s,d*s,c,'','leaf',r()*3);
+}
+function medCross(x,y,z,w,c,act){
+ lit(x,y,z,w,w*.34,.16,c,act);
+ lit(x,y,z+.01,w*.34,w,.16,c,act);halo(x,y,z+.28,w*2.2,c,.37);
+}
+function facade(x,z,w,d,n,unit,id,accent,act,mark){
+ const rand=seedFn(222+id.charCodeAt(0)),base=.36,H=unit*n,top=base+H,front=z+d/2;
+ const box=(a,b,c,l,h,f,color)=>shape(a,b,c,l,h,f,color,act);
+ const glow=(a,b,c,l,h,f,color)=>lit(a,b,c,l,h,f,color,act);
+ const rim=0xc9d6e3;
+ box(x,.27,z,w+1.2,.52,d+1.2,blueGrey);
+ box(x,H/2+base,z,w,H,d,0x20486b);
+ const modules=Math.round(w/1.5),rows=Math.round(d/1.45);
  for(let i=0;i<n;i++){
-  const y=.45+i*unit;
-  shape(x,y+unit*.52,z,w,unit,d,i%2?0x78a8bb:0x6d99b1,action);
-  shape(x,y+.1,z,w+.6,.34,d+.55,white,action);
-  shape(x,y+.36,z,w+.29,.2,d+.27,0xb6d2df,action);
-  for(let k=0;k<Math.floor(w/1.42);k++){
-   const X=x-w/2+(k+.5)*w/Math.floor(w/1.42);
-   const color=r()>.84?0xb5dbe4:r()>.75?0x84b8c8:0x6698b2;
-   for(const side of [-1,1])shape(X,y+unit*.57,z+side*d/2,1.23,unit-.7,.068,color,action);
-  }
-  for(let k=1;k<d/1.45;k++)for(const side of [-1,1])shape(x+side*w/2,y+unit*.59,z-d/2+k*1.45,.12,unit-.61,.13,stone,action);
- }
- for(const side of [-1,1]){
-   for(let k=0;k<=4;k++)shape(x+side*w/2,yHalf(),z-d/2+k*d/4,.7,top,.26,white,action);
-   for(let k=0;k<2;k++)shape(x+side*(w/2-1.1),yHalf(),z+(k?1:-1)*d/2,1.55,top,.45,white,action);
- }
- function yHalf(){return .4+top/2}
- shape(x,top+.13,z,w+.86,.43,d+.72,white,action);
- shape(x,top+.38,z,w-.44,.18,d-.52,0xbdcfdb,action);
- for(const side of [-1,1]){
-   shape(x,top+.52,z+side*(d*.5-.14),w,.48,.23,white,action);
-   shape(x+side*(w*.5-.15),top+.52,z,.23,.48,d,white,action);
- }
- const tx=x-w*.28;
- shape(tx,top/2+.47,z+d/2+.16,3.45,top+.36,.61,white,action);
- shape(tx,top/2+.63,z+d/2+.51,2.72,top+.25,.21,accent,action);
- sign(tx,top-1.42,z+d/2+.69,1.65,action);
- if(id==='D'){
-   shape(x+.7,top+.55,z,7,.27,7,sea,action,'round');
-   shape(x+.7,top+.7,z,5.8,.045,5.8,white,action,'round');
-   shape(x+.7,top+.74,z,5.36,.05,5.36,sea,action,'round');
-   for(const dx of [-.85,.85])shape(x+.7+dx,top+.79,z,.47,.075,3,white,action);
-   shape(x+.7,top+.79,z,1.9,.075,.45,white,action);
- }else{
-   shape(x-w*.19,top+1.11,z-.9,w*.37,1.5,d*.43,stone,action);
-   shape(x-w*.19,top+1.95,z-.9,w*.39,.29,d*.48,white,action);
-   for(let k=0;k<3;k++){
-     shape(x+w*.12+k*2.15,top+.9,z-1.4,1.82,.88,1.83,white,action);
-     shape(x+w*.12+k*2.15,top+1.37,z-1.4,1.33,.1,1.33,dark,action,'round');
+   const y=base+i*unit;
+   box(x,y+.22,z,w+.64,.46,d+.6,rim);
+   box(x,y+.54,z,w+.2,.18,d+.15,0x507696);
+   if(i===0||i===n-1||i===2)glow(x,y+.08,z,w+.72,.085,d+.66,accent);
+   for(const side of [-1,1]){
+    const panes=(count,along)=>{
+     const step=(along?w:d)/count;
+     for(let j=0;j<count;j++){
+      const offset=(j+.5-count/2)*step,xx=along?x+offset:x+w/2*side,zz=along?z+d/2*side:z+offset;
+      const shade=rand(),bright=shade>.77&&((j+2*i)%6!==2),c=bright?(shade>.905?0xffd6a2:0x91d9ff):[0x193a5c,0x26547b,0x305d84,0x356d90][Math.floor(rand()*4)];
+      const span=step-.16,height=unit-.8;
+      (bright?glow:box)(xx,y+.62+height/2,zz,along?span:.1,height,along?.1:span,c);
+      if(bright){
+       box(xx+(along?.16:side*.08),y+unit*.61,zz+(along?side*.08:.16),along?.065:.1,height,along?.1:.065,0x48617a);
+       box(xx+(along?0:side*.08),y+.81,zz+(along?side*.08:0),along?span:.15,.35,along?.15:span,0x416586);
+      }
+      if(j%3===0)box(xx+(along?-step*.5:0),y+unit*.58,zz-(along?0:step*.5),along?.16:.24,unit-.34,along?.24:.16,pale);
+     }
+    };
+    panes(modules,true);panes(rows,false);
    }
  }
- const cx=x+w*.12;
- shape(cx,2.72,z+d/2+1.15,7.6,.38,2.9,accent,action);
- shape(cx,2.97,z+d/2+1.1,7.75,.16,3.08,white,action);
- for(const dx of [-3.26,3.26])shape(cx+dx,1.39,z+d/2+2.2,.25,2.5,.25,white,action);
- if(id==='C'){
-   for(let k=-6;k<=6;k++)shape(cx+k*.91,top/2+.72,z+d/2+.24,.15,top-.42,.83,white,action);
-   shape(cx,top+.82,z+d/2+1,12.5,.42,3.1,white,action);
+ // 层叠檐口、屋面检修道和通风设备。
+ box(x,top+.12,z,w+.9,.38,d+.88,rim);
+ glow(x,top-.12,z,w+.81,.10,d+.8,accent);
+ box(x,top+.34,z,w-.38,.15,d-.38,blueGrey);
+ for(const s of [-1,1]){
+   box(x,top+.51,z+s*(d/2-.1),w,.34,.18,pale);box(x+s*(w/2-.1),top+.51,z,.18,.34,d,pale);
+   for(const side of [-1,1])box(x+side*(w/2-.26),H/2+.3,z+s*(d/2-.1),.6,H,.52,pale);
  }
+ if(id==='D'){
+   shape(x,top+.56,z,7.72,.32,7.72,0x124856,act,'round');
+   shape(x,top+.73,z,6.86,.09,6.86,0xd0ffeb,act,'round');
+   shape(x,top+.81,z,6.46,.1,6.46,pine,act,'round');
+   for(const i of [-1,1])glow(x+i,top+.88,z,.51,.11,3,0xf6fff9);
+   glow(x,top+.88,z,2.1,.11,.54,0xf6fff9);
+   for(let i=0;i<12;i++)glow(x+3.7*Math.cos(i*.524),top+.9,z+3.7*Math.sin(i*.524),.21,.13,.21,0xffcd69);
+ }else{
+   const core=x-w*.22;
+   box(core,top+1.25,z-.78,w*.32,1.68,d*.51,0x738aa4);
+   box(core,top+2.15,z-.78,w*.35,.22,d*.56,pale);
+   for(let k=0;k<5;k++)box(core,top+.75+k*.25,z+d*.255-.75,w*.27,.1,.17,0x344c68);
+   for(let j=0;j<(w>20?4:2);j++){
+    const u=x+w*.04+j*2.22;
+    box(u,top+.91,z-2,1.94,.94,2.15,0x8faabd);
+    shape(u,top+1.41,z-2,1.54,.08,1.54,0x244059,act,'round');
+    for(let k=-2;k<=2;k++)box(u,top+1.5,z-2+k*.23,1.15,.04,.04,blueGrey);
+   }
+   for(let j=0;j<(w>20?6:3);j++)for(let k=0;k<3;k++){
+    const u=x+j*1.7;box(u,top+.62,z+.4+k*1.03,1.62,.18,.93,0x20446e);
+    box(u,top+.72,z+.4+k*1.03,.034,.036,.9,0x5276a2);
+   }
+   box(core-w*.08,top+3.54,z-1,.12,2.8,.12,pale);glow(core-w*.08,top+5,z-1,.22,.27,.22,0xff8665);
+ }
+ let core=x-w*.29;
+ if(id==='C'){
+   for(let k=-6;k<=6;k++){box(x+k*.92,H*.5+.38,front+.44,.16,H,.82,0xc2dfeb);glow(x+k*.92+.07,H*.5+.38,front+.87,.05,H,.04,0x5a9fb5)}
+   box(x,top+.32,front+.55,12.45,.55,2.3,rim);glow(x,top+.46,front+1.73,12,.18,.1,accent);
+   core=x-w*.35;
+ }
+ const bar=id==='D'?2.15:id==='E'?2.25:3.1;
+ box(core,H/2+.56,front+.44,bar+.64,H+.46,.83,rim);
+ box(core,H/2+.62,front+.9,bar,H+.4,.19,0x1a435e);
+ glow(core-bar/2+.09,H/2+.55,front+1.04,.13,H+.25,.09,accent);
+ medCross(core,top-1.06,front+1.16,bar*.71,accent,act);
+ if(n>3)letters(id,core,top-3.61,front+1.13,bar*1.26,2.1);
+ if(id==='E'){
+    for(let j=0;j<6;j++){
+     const a=j*.28+.1;
+     box(x+w*.3+a,1.9,front+.64, .11,3.1,1.48,pale);
+    }
+    for(let j=0;j<3;j++)box(x+w*.51,1.55+j*unit,z,.38,1.8,d+.16,0x447b8f);
+ }
+ const entrance=x+w*.09,canopy=w*.48;
+ box(entrance,1.65,front+.32,canopy*.92,2.65,.72,0x195078);
+ for(let i=-2;i<=2;i++)glow(entrance+i*canopy*.14,1.55,front+.72,canopy*.12,2,.1,i%2?0x568ba8:0x72bbd5);
+ box(entrance,3,front+1.74,canopy,.45,3.94,rim);glow(entrance,2.79,front+3.74,canopy,.2,.12,accent);
+ for(const s of [-1,1])box(entrance+s*canopy*.44,1.6,front+3.24,.26,2.61,.28,pale);
+ if(id==='C'||id==='D'){
+    for(let k=-3;k<=3;k++)glow(entrance+k*canopy*.135,2.85,front+1.54,.14,.06,3.31,0xffecbd);
+    for(const dir of [-1,1])halo(entrance+dir*canopy*.28,1.2,front+3.42,6,0x8eddff,.62);
+ }
+ if(mark){box(entrance,3.71,front+2.93,canopy*.94,1.12,.22,0x0c314c);letters(mark,entrance,3.72,front+3.07,canopy*.93,1.24)}
 }
+const campusPoints=[[-18,10.35,13],[6,9.6,7],[-10,4.6,16],[24,7.55,14],[-14,13,-6.3]];
+const signal=['#55e5c4','#ffbf72','#ff786e'];
 function campus(){
  const r=seedFn(633);
- shape(0,-.96,0,78,1.45,56,0xb8cdd7);
- shape(0,-.22,0,77.96,.22,55.96,white);
- shape(0,-.05,0,77.75,.22,55.75,0xc9e1d8);
- shape(0,.065,0,69,.07,48,0x9db3c2);
- shape(0,.14,-11.25,63,.16,19.5,0xe5eff2);
- shape(-2,.14,10,59,.15,15.72,0xe2edef);
- shape(5,.13,-11,4,.12,18,0x8fa6b5);
- shape(10,.13,9,3.5,.13,17,0x8fa6b5);
- for(let i=-30;i<=31;i+=3.4){
-   for(const z of [20.7,.25,-22.55])shape(i,.115,z,1.53,.026,.12,white);
+ // 路网外沿低对比度的街区，留出主体轮廓。
+ for(let k=-11;k<=11;k++){
+   shape(k*10,-1.8,0,.055,.03,212,0x315379);
+   shape(0,-1.8,k*10,212,.03,.055,0x315379);
  }
- for(let j=-20;j<21;j+=3.25)for(const x of [-33,33])shape(x,.12,j,.13,.023,1.6,white);
- for(let x=-9;x<-3;x+=.66)shape(x,.143,20.7,.31,.05,4.6,white);
- shape(-6,.15,25.6,6.7,.14,4.8,0x9db3c2);
- for(let i=-35;i<=35;i+=3.4){
-   if(i < -10||i>0)tree(i,25+r()*1.6,.8+r()*.76,r);
-   tree(i,-25.5+r(),1+r()*.82,r);
+ for(let i=-7;i<=7;i++)for(let j=-6;j<=6;j++){
+   if(Math.abs(i)<4&&Math.abs(j)<3)continue;
+   const x=i*12,z=j*12;
+   const wide=5+r()*4,deep=4+r()*6,h=.2+r()*1.8;
+   shape(x,h/2-2.5,z,wide,h,deep,0x112438);
+   shape(x,h-2.5,z,wide+.2,.09,deep+.2,0x182f45);
+   for(const side of [-1,1]){
+    shape(x,h-2.42,z+side*deep/2,wide,.04,.06,0x36597a);
+    shape(x+side*wide*.5,h-2.42,z,.065,.04,deep,0x36597a);
+   }
+   for(let k=0;k<4;k++)if(r()>.27)lit(x-5+k*2.65,-1.1,z+5.65,1.15,.06,.08,0x245170);
  }
- for(let z=-22;z<=21;z+=3.1)for(const x of [-36.3,36.3])tree(x+r()*.3,z,.9+r()*.8,r);
- for(let j=0;j<10;j++)tree(-29+r()*5,3+r()*12,.87+r()*.65,r);
- for(let x=-25;x<28;x+=4)if(x<-13||x>1)tree(x,16.6,.78+r()*.38,r);
- for(let x=-28;x<30;x+=4)if(Math.abs(x)>6)tree(x,-2.3,.64+r()*.6,r);
- for(const [x,z,c] of [[-21,21.6,white],[25,19.4,white],[18,21.66,0x477390],[11,.52,white],[-24,.42,0x4c94ae]]){
-   shape(x,.65,z,3.22,1.02,1.38,c);shape(x,1.32,z,2.4,.52,1.28,glass);shape(x,1.67,z,2.45,.16,1.37,c);
-   for(const t of [-1,1])for(const k of [-1,1])shape(x+t,.46,z+.65*k,.57,.57,.26,0x385163);
-   if(c===white){shape(x,1.84,z,1.14,.19,.38,0xe66053);shape(x,.86,z+.71,1.9,.18,.05,0xe66053)}
+ shape(0,-.82,0,80,1.3,56,0x132e49);
+ shape(0,-.37,0,80.14,.08,56.13,0x43aac5);
+ shape(0,-.16,0,79.92,.22,55.9,asphalt);
+ shape(0,.019,0,70,.18,47,0x607388);
+ shape(0,.15,-12,62,.15,16,blueGrey);
+ shape(0,.18,10,62,.17,17,blueGrey);
+ for(const z of [-21.1,-1.25,21.15])shape(0,.23,z,68,.09,4.65,asphalt);
+ for(const x of [-33.4,33.4,-2,15.2])shape(x,.24,x===-2||x===15.2?9:0,4,.11,x===-2||x===15.2?20:46,asphalt);
+ for(let k=-13;k<=13;k++){
+   for(const z of [-25.5,25.5,-1.25,21.1,-21.1])shape(k*2.57,.31,z,1.25,.032,.085,0xa9bed0);
+   if(Math.abs(k)<10)for(const x of [-37.7,37.7])shape(x,.1,k*2.52,.085,.033,1.25,0xb3cbd4);
  }
- // Elevated links join the two towers to the diagnostic block.
- for(const x of [-15,20]){
-   shape(x,4.6,.45,4.4,2.1,10,glass);shape(x,5.73,.45,4.8,.28,10,white);
-   shape(x,3.52,.45,4.8,.23,10,white);
+ for(let i=0;i<10;i++)for(const x of [-17,22,5])shape(x+i*.52,.32,21,.29,.04,3.96,0xe3dfc4);
+ for(const z of [-23.6,23.6]){
+  for(let j=-6;j<=6;j++){
+   const x=j*5.6;
+   if(z>0&&(j===-3||j===4||j===1))continue;
+   shape(x,.21,z,5.55,.38,1.4,lawn);tree(x-1.28,z,.73+r()*.62,r);tree(x+1.14,z,.7+r()*.42,r);
+   lit(x,.98,z,.12,1.48,.12,0xffce90);halo(x,1.52,z,3.8,0xffb461);
+  }
  }
- shape(2,5.8,-12,14,2.3,4,glass);shape(2,7.05,-12,14,.25,4.4,white);
- block(-14.2,-11.9,27,11,10,2.05,'A');
- block(17.2,-11.9,22,11,6,2.34,'B');
- block(-7.5,9.4,28.2,10.2,3,2.91,'C');
- block(19.4,9.4,14.4,10.6,2,3.14,'D');
- const data=[[-15,23.35,-11.8,'A','外科住院楼','480 床'],[17.8,16.45,-11.8,'B','内科住院楼','240 床'],[-8,11.1,10,'C','门诊医技楼','门诊 · 检查'],[20,7.2,10,'D','急诊中心','急诊 · 转运']];
- for(const [x,y,z,id,name,notes] of data)pin(x,y,z,id+' · '+name,notes,'open-'+id,id===building?'hot':'');
+ for(let i=-7;i<=7;i++)for(const x of [-35.13,35.13]){
+   shape(x,.18,i*3.1,1.33,.34,3.12,lawn);
+   tree(x,i*3.1,.72+r()*.69,r);
+ }
+ for(const [cx,cz,dx,dz,n] of [[-29.8,-9,0,1.55,9],[29,-11,0,1.43,10],[-28,17.45,2,0,5],[-10,17.6,2,0,3],[19,3,2,0,6],[4,17.2,1.84,0,6],[2,-15,.2,1.6,7],[-29,1.7,1.9,0,6]]){
+   for(let k=0;k<n;k++){
+    const x=cx+k*dx,z=cz+k*dz;
+    shape(x,.4,z,1.98,.44,1.97,pine);tree(x,z,.77+r()*.62,r);
+   }
+ }
+ for(const [x,z,w,d] of [[-15,-1,4,10],[8,-2,3.6,12],[0,-11,10,3.4]]){
+   shape(x,4.92,z,w,2,d,0x246281);
+   for(let i=0;i<12;i++)shape(x+(w>d?i*.87-4.8:0),4.9,z+(w>d?0:i*d/12-d/2),w>d?.1:w+.3,1.93,w>d?d+.3:.1,pale);
+   shape(x,6,z,w+.3,.32,d+.28,0x9fbbcc);lit(x,3.95,z,w+.25,.17,d+.26,0x59d4e9);
+ }
+ facade(-15,-12,25,10.5,10,2.28,'A',0x59f8dd,'open-A','外 科 住 院 部');
+ facade(14,-13,21,10.4,6,2.64,'B',0x7ec6ff,'open-B','内 科 住 院 部');
+ facade(-16,8.6,23,10.5,3,3,'C',0x67e5d9,'unit-0','门 诊 大 楼');
+ facade(6.75,6.5,12.25,9.1,3,2.53,'E',0x88e9ff,'unit-1','影像中心');
+ facade(24,11,12.5,9,2,2.95,'D',0xff725f,'unit-3','急 诊');
+ for(const [x,z,c] of [[-24,20,white],[20,19.87,white],[27,22.2,white],[11,25,0x328baa],[-12,-1.5,0x6f91b3],[-9,26.3,0x6982a2],[23,-2,0x427591],[-26,-21,white]]){
+   shape(x,.87,z,3.3,1.01,1.36,c);shape(x+.17,1.38,z,2.47,.56,1.29,0x214364);shape(x+.17,1.73,z,2.55,.15,1.42,c);
+   for(const t of [-1,1])for(const k of [-1,1])shape(x+t,.48,z+.61*k,.56,.56,.25,0x101d31);
+   if(c===white){
+     lit(x,1.88,z,1.19,.19,.41,0xff6454);medCross(x+.52,.89,z+.71,.54,0xff6659);halo(x,2,z,2.2,0xff6557);
+   }
+   lit(x-1.69,.94,z,.1,.24,1.1,0xffe6a8);halo(x-1.8,.9,z,3,0xffcf80,.45);
+ }
+ group.userData.beacons=[];
+ const data=displayOps();
+ for(const [x,z,w,i,y] of [[-16,13.9,23,0,9.22],[6.75,11.1,12.25,1,7.94],[24,15.54,12.5,3,6.23],[-15,-6.7,25,4,11.74]]){
+   const c=signal[data[i].level];
+   lit(x,y,z+.36,w+.5,.17,.15,c,'unit-'+i);
+   const lamps=[-1,1].map(dir=>halo(x+dir*w*.4,y,z+.48,5.1,c,.42));
+   group.userData.beacons.push({i,idx:batch.light.length-1,lamps});
+ }
+}
+function refreshCampus(){
+ const data=displayOps();
+ for(const {i,idx,lamps} of group.userData.beacons){
+   const c=new T.Color(signal[data[i].level]);
+   cityLED.setColorAt(idx,c);
+   for(const lamp of lamps){lamp.visible=!!data[i].level;lamp.material.color.copy(c)}
+ }
+ cityLED.instanceColor.needsUpdate=true;
+ labels=[];$('pins').replaceChildren();
+ for(const i of [0,1,3,4]){
+   const [x,y,z]=campusPoints[i],s=stations[i],q=data[i];
+   pin(x,y,z,`<i style="--dot:${signal[q.level]}"></i>${s.label}`,`${q.q} ${s.unit}${['候诊','待检','','待转运','待周转'][i]}`,'unit-'+i,'geo level'+q.level);
+ }
+ pin(-27,17.4,-7,'外科住院楼','480 床','open-A','geo wing');
+ pin(15,17.5,-13,'内科住院楼','240 床','open-B','geo');
+ pin(...campusPoints[2],`药房 · ${data[2].q} 人`,'','unit-2','geo minor level'+data[2].level);
 }
 
-
+// 选中预警后按资源种类绘制剖面，设备及队列保持同一时点。
+function department(){
+ const i=focusOps,action='signal-'+i,clinic=i===0,ct=i===1,rx=i===2,transport=i===3,or=i===4;
+ const n=[6,3,4,2,3][i],unit=32/n;
+ const item=displayOps()[i],s=stations[i];
+ const shade=[0x00a89c,0xdd8d30,0xe35442][item.level];
+ const box=(x,y,z,w,h,d,c,t='box')=>shape(x,y,z,w,h,d,c,action,t);
+ box(0,-.59,0,38,1.18,24,0x526f90);
+ lit(0,-.81,0,38.14,.11,24.12,0x63e5d6);
+ box(0,.06,0,37.9,.15,23.92,0xbfd1dc);
+ for(let j=-8;j<=8;j++)box(j*2,.15,0,.027,.018,23.6,0xe9f4ff);
+ for(let j=-5;j<=5;j++)box(0,.15,j*2,37.9,.018,.03,0xe9f4ff);
+ box(0,2.62,-11.6,37.9,5,.61,pale);
+ box(0,3.28,-11.21,36.5,2.83,.16,0x265574);
+ for(let k=-8;k<=8;k++)box(k*2.12,3.15,-11.04,.12,3,.34,white);
+ box(0,5.18,-11.65,38,.3,.82,white);
+ for(const dir of [-1,1]){
+   box(dir*18.74,1.23,0,.45,2.24,23.63,white);
+   box(dir*18.4,1.71,0,.23,.48,23.65,0x54acaa);
+   for(let t=0;t<3;t++){
+     box(dir*17.6,.8,5.3+t*2.3,1.13,1.32,1.13,white,'round');box(dir*17.6,1.93,5.3+t*2.3,1.6,1.9,1.6,pine,'leaf');
+   }
+ }
+ const colors=[0x277c8d,0x5279ae,0x16958c,0x427895,0x166773];
+ function monitor(x,z,y){
+   box(x,y,z,.25,1.1,.36,0x637991);
+   box(x,y+.65,z,1.55,1.13,.25,white);
+   box(x,y+.65,z+.14,1.39,1,.15,0x143f59);
+   for(let k=0;k<3;k++)lit(x-.25,y+.87-.2*k,z+.23,.64+k*.1,.045,.05,0x5de6c5);
+ }
+ for(let k=0;k<n;k++){
+   const x=(k+.5-n/2)*unit;
+   box(x,.2,-5.81,unit-.12,.11,10.66,ct||or?0xb1dbdc:0xe5eff5);
+   if(!rx)for(const d of [-1,1]){
+     box(x+d*(unit/2-.105),1.86,-5.89,.19,3.5,10.72,white);
+     box(x+d*(unit/2-.11),3.65,-5.89,.23,.18,10.8,0x55b4bb);
+   }
+   if(ct){
+    // 扫描孔贯通，检查台对准轴线。
+    box(x,.94,-7.45,5.88,1.56,2.82,white);
+    for(const [z,size,thick,color] of [[-7.55,6,7.3,0x92b1c6],[-6.87,5.95,5,white],[-6.34,4.53,1.7,0x308c99],[-6.16,4.05,1.7,0xd8eff1]])box(x,3.05,z,size,size,thick,color,'ring');
+    box(x,1.2,-3.83,1.7,2.1,3.6,0x7093b1);
+    box(x,2.14,-4.92,2.08,.34,6.16,white);
+    box(x,2.37,-4.95,1.83,.21,6.14,0x456c8c);
+    monitor(x+3.84,-3.24,2);
+   }else if(or){
+    box(x,1.17,-5.6,1.65,1.85,2.2,dark);box(x,2,-5.6,2.9,.32,6.41,white);
+    box(x,2.25,-5.6,2.56,.34,6.3,sea);
+    box(x-3.3,3,-8.9,.22,6,.22,pale);box(x-2.21,5.89,-8.8,2.29,.22,.22,white);
+    for(const t of [-1,1]){
+     box(x+t*1.53,5.94,-7.94,.14,.17,2.02,stone);
+     box(x+t*1.53,5.68,-6.86,2.54,.47,2.54,0x6797a1,'round');
+     box(x+t*1.53,5.95,-6.86,2.27,.16,2.27,white,'round');
+    }
+    monitor(x+3.35,-6.65,2.3);box(x+3.36,1.34,-6.81,1.96,2.22,1.12,white);
+   }else if(rx){
+    box(x,2.37,-8,unit-.41,4.54,1.46,0x5c8597);
+    for(let j=0;j<4;j++){
+     box(x,1+j,-7.32,unit-.37,.15,1.1,white);
+     for(let b=0;b<10;b++)box(x-3.11+b*.7,1.44+j,-7.25,.54,.7,.62,[0xfaf4db,0x44bba8,white,0x67adcf,0xffbd82][(j+k*3+b)%5]);
+    }
+    box(x,1,-1.92,unit-.2,1.7,2.14,pine);box(x,1.96,-1.92,unit-.13,.3,2.4,white);monitor(x+1,-2,2.6);
+   }else if(clinic){
+    box(x,1.03,-5.32,3.95,1.73,1.6,0xb1cee2);box(x,1.92,-5.32,4.1,.2,1.81,white);
+    box(x,1,-7.7,1.66,1.4,1.49,0x365572);box(x,1.87,-8.3,1.65,1.92,.28,0x44607a);monitor(x-.41,-5.67,2.53);
+   }else{
+    for(let j=-1;j<=1;j++){
+     const a=x+j*4.07;
+     for(const dx of [-1,1])for(const dz of [-1,1])box(a+dx,1,-6.4+dz*2,.23,1.49,.3,0x39738b);
+     box(a,1.67,-6.4,2.48,.47,5.55,white);box(a,1.99,-6.4,2.3,.31,5.36,sea);box(a,2.29,-8.17,2.1,.34,1.14,white);
+    }
+   }
+   const sign=ct?'CT':or?'OR':rx?'窗口':clinic?'诊室':'转运组';
+   box(x,.33,.06,unit-.07,.34,1.32,colors[i]);
+   letters(`${sign} 0${k+1}`,x,.52,.06,Math.min(unit-1,5),1.44,'#ffffff',true);
+ }
+// 候诊区是空间示意，队列规模以标牌为准。
+ if(clinic||ct||rx){
+   const fabric=[0x355e80,0x338189,0x184d67,0xbf896c,0x57968a,0x556786];
+   const sitter=(x,z,n)=>{
+     const shirt=fabric[(n*5+3)%6];
+     box(x,1.76,z+.12,.88,1.23,.69,shirt,'round');
+     box(x,2.73,z+.04,.63,.71,.65,0xe3b396,'leaf');
+     box(x,2.98,z+.13,.7,.42,.69,0x27394b,'leaf');
+     for(const dir of [-1,1]){
+       box(x+dir*.24,1.33,z-.43,.35,.35,1.16,0x345470);
+       box(x+dir*.24,.84,z-.91,.33,.95,.34,0x345470);
+       box(x+dir*.24,.31,z-1,.32,.22,.51,0x2e415a);
+       box(x+dir*.41,1.87,z-.03,.24,.67,.32,shirt,'round');
+       box(x+dir*.41,1.56,z-.31,.22,.24,.69,0xd7a790);
+     }
+   };
+   for(let k=0;k<Math.min(20,item.q);k++){
+     const index=k*7%20;
+     sitter((index%10<5?-12:9.5)+(index%5-2)*1.3,index<10?4.45:7.02,index);
+   }
+ }
+ // 低矮候诊座椅和分组的队列信息。座椅不代表患者。
+ for(const z of [4.45,7.02])for(const a of [-12,9.5]){
+  box(a,.81,z,6.5,.17,.24,0x466a7e);
+  for(let j=0;j<5;j++){
+   const x=a+(j-2)*1.3;
+   box(x,.64,z,.18,.93,.29,blueGrey);box(x,1.12,z,1.17,.22,1.15,0x39849f);box(x,1.64,z+.54,1.17,1.21,.18,0x5c99b1);
+  }
+ }
+ box(-1.5,1.15,7.92,8.17,1.9,2.15,colors[i]);box(-1.5,2.14,7.92,8.4,.23,2.34,white);monitor(-2.72,7.66,2.75);
+ for(let j=0;j<18;j++)box(-16.6+j*1.95,.24,10.67,1.57,.092,.31,j<Math.ceil(16*item.q/s.line[1])?shade:0x8eaabd);
+ pin(0,3.3,7.49,`<i style="--dot:${signal[item.level]}"></i>${s.name} ${item.q} ${s.unit}`,'预警依据',action,'geo level'+item.level);
+}
 function stack(){
  const floors=towers[tower];
  shape(0,-.48,0,39,.62,19,0xbcd2de);
@@ -581,7 +982,7 @@ function stack(){
  floors.forEach((f,i)=>{
    const selected=i===floor,Y=i*2.47+(i>floor?6.8:i===floor?2.3:0),z=selected?3.7:0;
    const action='level-'+i, tint=selected?0x10998d:0xc3d7e2;
-   shape(0,Y+.15,z,34,.35,13,tint,action);
+   shape(0,Y+.15,z,34,.35,13,selected?tint:0x829bb5,action);
    shape(0,Y+.33,z,33.94,.14,12.92,selected?0x74d6c1:white,action);
    if(selected){
      for(let r=0;r<f.capacity/4;r++){
@@ -593,17 +994,24 @@ function stack(){
      }
      pin(10,Y+1.38,z+4.7,(i+1)+'F · '+f.dept,f.capacity+' 床 · 进入病区','ward','hot');
    }else{
-     shape(0,Y+1.28,z,33.1,1.78,12,0xa7c4d3,action);
+     shape(0,Y+1.28,z,33.1,1.78,12,0x203f61,action);
+     lit(0,Y+.44,z,33.89,.068,12.85,tower==='A'?0x6cc6ca:0x7ca7d5,action);
      for(let j=-14;j<=14;j+=2)for(const d of [-1,1]){
-       shape(j,Y+1.32,z+d*6,1.63,1.15,.11,0x80a9c0,action);
+       const idx=(j*7+i*13+148)%11;
+       (idx===1||idx===3?lit:shape)(j,Y+1.32,z+d*6,1.63,1.15,.11,idx===1?0xfddeb4:idx===3?0x99daff:idx>5?0x315478:0x406d93,action);
+       shape(j+.12,Y+1.32,z+d*6.1,.05,1.17,.08,0x5e859e,action);
        shape(j-1,Y+1.32,z+d*6,.16,1.91,.35,white,action);
      }
      for(const d of [-1,1])for(let k=0;k<5;k++)shape(d*16.55,Y+1.27,z-4.6+k*2.3,.18,1.78,.31,white,action);
-     shape(-10,Y+1.25,z+6.12,3.1,1.96,.23,tower==='A'?0x53a69e:0x6097bc,action);
+     shape(-10,Y+1.25,z+6.12,3.1,1.96,.23,tower==='A'?0x115063:0x1c3f6e,action);
+     lit(-11.34,Y+1.25,z+6.28,.09,1.95,.08,tower==='A'?0x63efdb:0x96cdfa,action);
+     if(i===floors.length-1)medCross(-10,Y+1.25,z+6.36,1.44,0x6dffda,action);
    }
  });
  const y=floors.length*2.47+6.72;
- shape(0,y,0,34.4,.38,13.2,white);
+ shape(0,y,0,34.4,.38,13.2,pale);
+ shape(0,y+.21,0,33.7,.1,12.6,blueGrey);
+ for(let k=0;k<7;k++)for(let j=0;j<2;j++)shape(2+k*1.9,y+.34,2.7+j*1.35,1.77,.15,1.2,0x1d5177);
  shape(-5,y+1.05,-.5,12,1.94,6.1,stone);
  shape(-5,y+2.09,-.5,12.6,.25,6.8,white);
  for(let i=0;i<4;i++){
@@ -672,8 +1080,19 @@ function ward(){
    pin(width/2+4,1.4,0,'协作病区','预留 '+extra+' 床','flex','flat');
  }
 }
+function drawFlows(w,h){
+ const xy=([x,y,z])=>{const p=new T.Vector3(x,y,z).project(cam);return [(1+p.x)*w/2,(1-p.y)*h/2]};
+ const svg=$('flows');
+ const [x,y]=xy([-20,10,10]);
+ svg.innerHTML=[[1,0,'#70eeff'],[2,1,'#86ffce']].map(([index,k,c])=>{
+   const [X,Y]=xy(campusPoints[index]),bend=Math.min(87,Math.abs(x-X)*.52);
+   const d=`M${x},${y} Q${(x+X)/2},${Math.min(Y,y)-bend} ${X},${Y}`;
+   const dot=(r,t)=>`<circle r="${r}" fill="${c}" opacity="${r>3?.24:1}"><animateMotion dur="${t}s" repeatCount="indefinite" path="${d}"/></circle>`;
+   return `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-opacity=".13"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="5 4"/>`+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':dot(7,2.6-k*.4)+dot(3,2.6-k*.4));
+ }).join('');
+}
 function resetView(){
- yaw=[.49,.59,.27,0,.24,0][page];pitch=[.53,.39,.94,0,.95,0][page];zoom=1;
+ yaw=[focusOps<0?.52:.32,.59,.27,0,.24,0][page];pitch=[focusOps<0?.49:.75,.39,.94,0,.95,0][page];zoom=1;
 }
 function resize(){
  if(!stageReady)return;
@@ -685,9 +1104,10 @@ function draw(){
  if(!stageReady||!group||inReport())return;
  const w=host.clientWidth,h=host.clientHeight;
  if(w<1||h<1)return;
- const small=w<540,top=small?115:112,bottom=small?55:74;
- const center=page===1?[0,tower==='A'?16:11,0]:page===0?[0,6.7,0]:[0,0,0];
- const span=page===0?[100,63]:page===1?[52,43]:[59,38];
+ const small=w<540,city=page===0&&focusOps<0;
+ const top=page===0?(small?99:118):small?115:112,bottom=page===0?(small?54:83):small?55:74;
+ const center=page===1?[0,tower==='A'?16:11,0]:page===0?(city?[0,6.6,0]:[0,1.7,0]):[0,0,0];
+ const span=page===0?(city?[95,59]:[47,31]):page===1?[52,43]:[59,38];
  const scale=Math.min(w/span[0],(h-top-bottom)/span[1])*zoom;
  const dx=w/scale/2,dy=h/scale/2,offset=(top-bottom)/scale/2;
  Object.assign(cam,{left:-dx,right:dx,top:dy+offset,bottom:-dy+offset});
@@ -700,19 +1120,25 @@ function draw(){
    const p=v.clone().project(cam),X=(1+p.x)*w/2,Y=(1-p.y)*h/2;
    el.style.left=X+'px';el.style.top=Y+'px';
    const b=el.getBoundingClientRect();
-   const hide=Y-b.height<(small?87:85)||X-b.width/2<0||X+b.width/2>w||Y>h-27||placed.some(t=>b.left<t.right+3&&b.right+3>t.left&&b.top<t.bottom+3&&b.bottom+3>t.top);
+   const hide=Y-b.height<(page===0?(small?80:105):small?87:85)||X-b.width/2<0||X+b.width/2>w||Y>h-27||placed.some(t=>b.left<t.right+3&&b.right+3>t.left&&b.top<t.bottom+3&&b.bottom+3>t.top);
    el.style.visibility=hide?'hidden':'visible';if(!hide)placed.push(b);
  }
+ if(city&&showFlows)drawFlows(w,h);else $('flows').replaceChildren();
 }
 function later(){if(!dirty){dirty=true;requestAnimationFrame(()=>{dirty=false;draw()})}}
 function build(){
  if(!stageReady){fallback();return}
- if(group){scene.remove(group);objects.forEach(m=>m.dispose())}
+ const city=page===0&&focusOps<0;
+ // 切换时刻和试算条件只更新指示灯与标签，建筑无需重新建模。
+ if(city&&group?.userData.beacons){refreshCampus();draw();return}
+ if(group){scene.remove(group);objects.forEach(m=>m.dispose());for(const m of group.children)if(m.userData.transient){if(m.material.map!==haloMap)m.material.map.dispose();m.material.dispose();if(m.isMesh)m.geometry.dispose()}}
  group=new T.Group();scene.add(group);
  objects=[];labels=[];$('pins').replaceChildren();
- batch={box:[],round:[],leaf:[],cone:[]};
- if(page===0)campus();else if(page===1)stack();else ward();
- combine();draw();
+ batch={box:[],round:[],leaf:[],cone:[],light:[],ring:[]};
+ sky.color.set(city?0xadc7ff:0xffffff);sky.groundColor.set(city?0x4e7599:0xd2e3ef);sky.intensity=city?1.42:1.96;
+ keyLight.color.set(city?0xd0eaff:0xfff9ef);keyLight.intensity=city?1.72:2.15;
+ if(city)campus();else if(page===0)department();else if(page===1)stack();else ward();
+ combine();if(city)refreshCampus();draw();
 }
 function rotate(){
  cancelAnimationFrame(anim);
@@ -755,7 +1181,7 @@ const cta=(a,t)=>`<button class="btn blockbtn" data-what="${a}">${t} ${icon('go'
 const goLink=(a,t)=>`<button class="plain" data-what="${a}">${t} ${icon('chev',13)}</button>`;
 const roomCode=i=>(floor+1)*100+i+1;
 const when=i=>{const d=new Date(Date.UTC(2027,3,5+i));return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`};
-const desc=['外科住院楼','内科住院楼','门诊医技楼','急诊中心'];
+
 
 let time=0,timer=0;
 function setClock(v){
@@ -766,6 +1192,7 @@ function stop(){
  clearInterval(timer);timer=0;
 }
 function control(){
+ if(page===0){opsControl();return}
  const future=page===4;
  const i=future?day:time, length=future?28:6;
  const current=future?when(i):clocks[i];
@@ -776,6 +1203,12 @@ function control(){
  }else $('overlay').replaceChildren();
 }
 function run(){
+ if(page===0){
+   if(timer){stop();control();return}
+   previewOps=false;if(tickOps===16)tickOps=0;
+   render();
+   timer=setInterval(()=>{tickOps++;if(tickOps===16)stop();render()},2300);control();return;
+ }
  if(timer){stop();control();return}
  const future=page===4;
  function tick(){
@@ -792,15 +1225,133 @@ function heading(label,title,sub,caption){
  $('intro').innerHTML=`<div class="kicker"><span class="counter">0${page+1} / 06</span>${label}</div><h1>${title}</h1><p>${sub}</p>`;
  $('caption').innerHTML=icon('mouse',16)+`<span>${caption}</span>`;
 }
+const levelNames=['平稳','关注','高位'];
+const flag=(level,label=levelNames[level])=>`<span class="level l${level}">${label}</span>`;
+function opsControl(){
+ $('overlay').replaceChildren();
+ if(previewOps){
+   $('clock').innerHTML=`<div class="reviewtime"><div class="flex">${['维持现状','已选方案'].map((s,i)=>`<button data-what="base-${1-i}" aria-pressed="${baseOps===!i}">${s}</button>`).join('')}</div>
+   <div class="flex">${[0,1,2,3,4].map(k=>`<button aria-pressed="${frameOps===k}" data-what="frame-${k}">${opsTime(tickOps+k)}</button>`).join('')}</div></div>`;return;
+ }
+ $('clock').innerHTML=`<button class="ico" data-what="play" aria-label="${timer?'暂停':'播放'}院区回放">${timer?'<svg width="14" height="14" fill="currentColor"><rect x="2" y="1" width="4" height="12"/><rect x="9" y="1" width="4" height="12"/></svg>':'<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8L3 15z"/></svg>'}</button><b>${opsTime(tickOps)}</b><div class="rail"><input type="range" id="time" aria-label="运行回放，每格十五分钟" min="0" max="16" value="${tickOps}" style="--pos:${tickOps/16*100}%"><div class="between">${[0,4,8,12,16].map(t=>`<button data-what="period-${t}" class="${t===tickOps?'at':''}">${opsTime(t)}</button>`).join('')}</div></div>`;
+}
+function opsTop(data){
+ const h=opsHistory[tickOps],s=stations[focusOps],caption=$('caption');
+ caption.innerHTML=focusOps<0?`<button data-what="flows" aria-pressed="${showFlows}" class="flowbtn">${icon('rotate',15)} 门诊流向<span></span></button>`:`<button class="flowbtn" data-what="map">${icon('back')}院区全景</button>`;
+ if(s){
+  $('intro').innerHTML=`<div class="eyebrow">${s.place}　/　${opsTime(tickOps)}</div><h1>${s.name} <span style="color:${signal[data[focusOps].level]}">${data[focusOps].q} ${s.unit}</span></h1><p>区域示意 · ${s.asset} · ${s.team}</p>`;return;
+ }
+ if(previewOps){
+  $('intro').innerHTML=`<div class="eyebrow"><i></i>方案预览　/　${opsTime(tickOps+frameOps)}<span>${!baseOps&&relief.length?'已选 '+relief.length+' 项措施':'维持现状'}</span></div><h1>${frameOps===0?'起始快照':frameOps*15+' 分钟后的院区'}</h1><button class="backnow" data-what="project-0">${icon('back',14)} 返回 ${opsTime(tickOps)} 回放</button>`;return;
+ }
+ const entries=[['门诊签到',h[0].incoming,'人次','unit-0'],['CT 已接检',h[1].total,'人次','unit-1'],['已发药',h[2].total,'人次','unit-2'],['开放床位',total(allFloors).capacity,'床','step-1']];
+ $('intro').innerHTML=`<div class="eyebrow"><i></i>院区运行全景<span>04.04　/　08:00 起累计</span></div>
+ <div class="census">${entries.map(([label,v,u,a])=>`<button data-what="${a}"><small>${label}</small><strong>${v}</strong><em>${u}</em></button>`).join('')}</div>`;
+}
+function spark(data,level){
+ const h=Math.max(...data,1),c=signal[level];
+ const coords=data.map((v,i)=>`${i*75/Math.max(1,data.length-1)},${24-v*20/h}`);
+ return `<svg width="80" height="30" viewBox="-2 0 81 29" aria-hidden="true"><path d="M${coords.join(' L')} V27 H0Z" fill="${c}" opacity=".09"/><polyline fill="none" stroke="${c}" stroke-linejoin="round" stroke-width="1.7" points="${coords.join(' ')}"/><circle r="2.5" cx="${coords.at(-1).split(',')[0]}" cy="${coords.at(-1).split(',')[1]}" fill="${c}"/></svg>`;
+}
+function overview(data,sim){
+ if(previewOps)data=displayOps();
+ const order=[0,1,4,3,2].sort((a,b)=>data[b].level-data[a].level);
+ const count=data.filter(d=>d.level).length;
+ const f=previewOps?frameOps:4;
+ const end=nowOps().filter((d,i)=>alarm(d.path[f],i)).length,after=sim.filter((d,i)=>alarm(d.path[f],i)).length;
+ const more=data.map((d,i)=>({d,i})).filter(r=>r.d.cross>0).sort((a,b)=>a.d.cross-b.d.cross);
+ const watch=more.length?`${opsTime(tickOps+more[0].d.cross)}　${stations[more[0].i].name}预计升至${levelNames[alarm(more[0].d.path[more[0].d.cross],more[0].i)]}区间`:'四个时段内未见新增升级';
+ return `<div class="between alhead"><h2>${previewOps?opsTime(tickOps+frameOps)+' 预警':'运行预警'} <span>${count}</span></h2><button data-what="opr">判定规则 ${icon('chev',13)}</button></div>
+ <div class="oplist">${order.map(i=>{
+  const r=data[i],s=stations[i];
+  return `<button class="oprow" data-what="unit-${i}"><div><strong>${s.name}</strong><small>${s.place}</small></div>${spark(r.history,r.level)}<b>${r.q}<em>${s.unit}</em></b>${flag(r.level)}${icon('chev',14)}</button>`;
+ }).join('')}</div>
+ <div class="opfuture"><div class="between"><b>${previewOps?'推演对照':'未来 60 分钟'}</b><small>${opsTime(tickOps)} — ${opsTime(tickOps+f)}</small></div>
+ <div class="outcome">${relief.length?`原方案与试算预警 <b>${end} → ${after}</b> 处`:`维持现状，期末有 <b>${end}</b> 处预警`}</div>
+ <p>${previewOps?'点击预警可回到当前时点核实依据。':relief.length?'推演独立于回放，当前预警保持原值。':watch}</p>
+ <button class="btn experiment" data-what="joint">跨科室联合推演 ${icon('go')}</button></div>
+ <div class="oplinks"><button data-what="open-A">外科住院楼 ${icon('chev',13)}</button><button data-what="open-B">内科住院楼 ${icon('chev',13)}</button><button data-what="step-3">专科成果 ${icon('chev',13)}</button></div>`;
+}
+function linePlot(before,after,s){
+ const max=Math.max(...before,...after,s.line[1])+1;
+ const x=k=>15+k*72,y=n=>112-92*n/max,points=a=>a.map((v,k)=>`${x(k)},${y(v)}`).join(' ');
+ return `<svg viewBox="0 0 320 137" width="100%" aria-label="待办数趋势，白色虚线为维持现状，青色为模拟方案">
+ ${s.line.map((n,k)=>`<path d="M15 ${y(n)} H303" stroke="${signal[k+1]}" stroke-dasharray="2 4" opacity=".7"/>`).join('')}
+ <polygon points="15,113 ${points(after)} 303,113" fill="#45e0c9" opacity=".09"/>
+ <polyline points="${points(before)}" fill="none" stroke="#e1eafa" stroke-width="1.6" stroke-dasharray="4 3"/>
+ <polyline points="${points(after)}" fill="none" stroke="#3bddc7" stroke-width="2.4"/>
+ ${after.map((v,k)=>`<circle cx="${x(k)}" cy="${y(v)}" r="3.2" fill="#75ffdf"/><text x="${x(k)}" y="${y(v)-8}" fill="#99ffef" font-size="12" text-anchor="middle">${v}</text><text x="${x(k)}" y="131" font-size="10" text-anchor="middle" fill="#afc5dd">${opsTime(tickOps+k)}</text>`).join('')}</svg>`;
+}
+function opsDetail(data,sim){
+ const i=focusOps,r=data[i],s=stations[i],active=relief.includes(i);
+ const test=active?sim[i]:operations(tickOps,[...relief,i],delay)[i];
+ return `<div class="between alhead"><button data-what="map">${icon('back',15)} 全部预警</button>${flag(r.level)}</div>
+ <div class="opdetail"><div class="between"><h2>${s.name}</h2><button data-what="signal-${i}">查看依据 ${icon('chev',13)}</button></div>
+ <p>${s.team} · 当前 ${r.q} ${s.unit} · ${r.level?`自 ${opsTime(r.since)} 起达到${r.level===1?'关注':'高位'}线`:'低于关注线'}</p>
+ <div class="rulepair"><span>关注 ≥ ${s.line[0]} ${s.unit}</span><span>高位 ≥ ${s.line[1]} ${s.unit}</span></div></div>
+ <div class="opchart"><div class="between"><b>未来一小时</b><small>┄ 维持现状　<em>━ 试算方案</em></small></div>
+ ${linePlot(r.path,test.path,s)}
+ <div class="between"><span>${opsTime(tickOps+4)} 待办</span><strong>${r.end} → ${test.end} ${s.unit}</strong></div></div>
+ <div class="opfuture"><div class="between"><b>${s.action}</b><small>${delay*15} 分钟后</small></div>
+ <p>${s.need}。${!active?'曲线已预览此项。':'已加入本次推演。'}${relief.some(n=>i!==n)?'含其他已选措施。':''}</p>
+ <button class="btn experiment" data-what="support-${i}">${active?'移出联合方案':'加入联合方案'} ${icon(active?'minus':'plus')}</button>
+ <button class="comparelink" data-what="joint">查看跨科室影响 ${icon('go',15)}</button></div>`;
+}
+function syncOpPanel(){if(previewOps){previewOps=false;render()}else $('panel').innerHTML=campusInfo()}
+function signalInfo(i){
+ const s=stations[i],d=nowOps()[i],h=opsHistory[tickOps][i],begin=tickOps?opsHistory[tickOps-1][i].q:s.start;
+ show(`${s.name} · 预警依据`,`<h3>${s.place} / ${s.team}</h3><p>模拟来源为${s.source}。${opsTime(tickOps)} 待办 ${d.q} ${s.unit}，关注线 ${s.line[0]}，高位线 ${s.line[1]}。每 15 分钟判断一次。</p>
+ <div class="sourcepaper">${tickOps?`上期 ${begin} ＋ 新增 ${h.arrivals} − 已处理 ${h.done} ＝ 当前 ${h.q} ${s.unit}`:'起始积压 '+s.start+' '+s.unit}</div>
+ <p>按 ${s.asset} 计算，${s.reason}。维持现状，一小时内预计新增 ${d.arrivals} ${s.unit}，处理 ${d.impact} ${s.unit}，期末积压 ${d.end} ${s.unit}。</p>
+ <table><thead><tr><th>时点</th><th>期内新增</th><th>已处理</th><th>待办</th><th>状态</th></tr></thead><tbody>${opsHistory.slice(Math.max(0,tickOps-4),tickOps+1).reverse().map((row,k)=>`<tr><td>${opsTime(tickOps-k)}</td><td>${row[i].arrivals}</td><td>${row[i].done}</td><td>${row[i].q}</td><td>${levelNames[alarm(row[i].q,i)]}</td></tr>`).join('')}</tbody></table>
+ <p class="sub">运营阈值为演示假设，与病情严重程度无关。设备、人员和现场条件需要院方核实。</p>${goLink('opr','查看模型口径')}`);
+}
+function opsRules(){
+ show('运行数据与预警规则',`<p>2027 年 4 月 4 日 08:00 至 12:00 的虚构运行回放，时间步长 15 分钟。期末待办等于上期积压加新增、减去实际处理量。达到关注线显示橙色，达到高位线显示红色。低于关注线恢复平稳。</p>
+ <table><tr><th>区域</th><th>关注</th><th>高位</th><th>每刻钟容量</th></tr>${stations.map(s=>`<tr><td>${s.name}</td><td>${s.line[0]} ${s.unit}</td><td>${s.line[1]} ${s.unit}</td><td>${s.cap} ${s.unit}</td></tr>`).join('')}</table>
+ <h3>如何推演跨科室影响</h3><p>每轮先处理当前队列。上一刻钟完成接诊的人次中，假定约 10% 进入 CT，约 50% 进入药房，分别四舍五入并叠加各自独立到达量。转运只含非紧急工单，手术间按周转任务计。各项单位不同，不对人数和工单求和。</p>
+ <p>迷你曲线在回放中为最近两小时内的待办，初期从八点起算。预览中显示未来一小时。地图箭线表示示例业务流向。剖面仅示意功能区，人物与座椅仅作空间示意，最多显示 20 个候诊座位，人数以标牌为准。诊室和手术间模型展示局部布局。楼层与病区章节有独立的床位回放时钟。</p>
+ <div class="hint">未来一小时按给定到达量和可用容量计算。此处采用队列规则，专科扩容章节另用岭回归。没有接入医院系统，不涉及患者分诊、临床预警或实际派单。</div>`);
+}
+function opsImpact(a,b){
+ const raised=stations.map((s,i)=>b[i].end>a[i].end?`${s.name}多 ${b[i].end-a[i].end} ${s.unit}`:'').filter(Boolean);
+ const count=rows=>rows.filter(r=>r.next>0).length;
+ return `期末预警由 ${count(a)} 处变为 ${count(b)} 处。`+(raised.length?'受上游接诊变化影响，'+raised.join('，')+'。':'五处期末待办均未高于原方案。');
+}
+function planTable(){
+ const a=nowOps(),b=trial();
+ show('跨科室联合推演',`<div class="between"><strong>${opsTime(tickOps)} → ${opsTime(tickOps+4)}</strong><small>同一批外部到达量 · 模拟数据</small></div>
+ <div class="preset flex">${['清空措施','只加门诊','门诊、CT、药房协同'].map((t,i)=>`<button data-what="preset-${i}" class="btn">${t}</button>`).join('')}</div>
+ <div class="between"><small>资源就绪时间</small><div class="seg">${[0,1,2].map(n=>`<button class="${delay===n?'on':''}" data-what="lead-${n}">${n===0?'立即':n*15+' 分钟后'}</button>`).join('')}</div></div>
+ <div class="testrow testhead"><div>拟协调措施</div><span>当前</span><span>原方案</span><span>试算后</span><span>期末</span></div>
+ ${stations.map((s,i)=>`<button class="testrow" data-what="jointpick-${i}" aria-pressed="${relief.includes(i)}"><div><i>${relief.includes(i)?'✓':''}</i><span><b>${s.action}</b><small>${s.name} · ${s.unit}</small></span></div><span>${a[i].q}</span><span>${a[i].end}</span><strong class="${a[i].end>b[i].end?'better':a[i].end<b[i].end?'worse':''}">${b[i].end}</strong>${flag(b[i].next)}</button>`).join('')}
+ <div class="hint">${relief.length?opsImpact(a,b):'选择一项或多项措施，比较一小时后的待办。先试「只加门诊」，再看下游变化。'}</div>
+ <p class="sub">点击各行调整。每批门诊接诊完成后，假设约 10% 进入 CT，约 50% 进入药房。资源就绪后生效，未向院内派单。</p>
+ <div class="dialogactions"><button class="btn" data-what="brief">查看运行简报</button><button class="btn primary" data-what="project-1">在院区预览 ${opsTime(tickOps+4)} ${icon('go')}</button></div>`);
+}
+function shiftNote(){
+ const a=nowOps(),b=trial();
+ const lines=stations.map((s,i)=>[s.name,levelNames[a[i].level],a[i].q+s.unit,a[i].end+s.unit,b[i].end+s.unit,levelNames[b[i].next]]);
+ const heads=['区域','当前状态','当前','原方案','试算后','期末状态'];
+ const title='院区运行简报',pre=`澄湾市人民医院 · 2027 年 4 月 4 日 ${opsTime(tickOps)} 至 ${opsTime(tickOps+4)} · 全部为模拟数据`;
+ const para=[['当前预警',a.map((row,i)=>row.level?`${stations[i].name} ${row.q} ${stations[i].unit}，达到${levelNames[row.level]}线`:'').filter(Boolean).join('。')||'当前各区均低于关注线'],
+ ['一小时后',relief.length?opsImpact(a,b):'未选择额外资源，维持现状。'],
+ ['需核实的资源',relief.length?`假设 ${delay*15} 分钟后就绪。`+relief.map(i=>{const s=stations[i];return `${s.team}拟${s.action}，需核实${i===0?' ':''}${s.need}。`}).join(''):'如需比较措施，可在联合推演中选择。'],
+ ['复核方法','每 15 分钟复核一次积压、到达量与实际处理量。门诊完成接诊后假定约 10% 进入 CT、约 50% 进入药房。预警仅供运营讨论，未进行实际调度。']];
+ const table=`<table><tr>${heads.map(t=>`<th>${t}</th>`).join('')}</tr>${lines.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`;
+ const html=`<div class="briefdoc"><h1>${title}</h1><small>${pre}</small>${table}${para.map(([h,p])=>`<h3>${h}</h3><p>${p}</p>`).join('')}</div>`;
+ const md=['# '+title,pre,[heads,heads.map(()=>'---'),...lines].map(r=>'| '+r.join(' | ')+' |').join('\n'),...para.map(([h,p])=>'## '+h+'\n\n'+p)].join('\n\n')+'\n';
+ return {md,html};
+}
+function opsReport(){
+ const {md,html}=shiftNote();
+ show('运行简报',`<div class="exportbar"><div class="dialogactions"><button class="btn" data-what="joint">联合推演</button><a class="btn" download="运行简报-模拟.md" href="data:text/markdown;charset=utf-8,${encodeURIComponent(md)}">下载 Markdown</a><button class="btn primary" data-what="print">打印 / PDF</button></div></div>${html}`);
+}
+
 function campusInfo(){
- heading('院区全景','从全院规模到专科能力','两栋住院楼 · 一座门诊医技楼 · 一处急诊中心','拖动旋转视角，点选建筑进入');
- const sumAll=total(allFloors);
- return `<div class="between"><h2>全院住院资源</h2><span class="badge">04.04 · ${clocks[time]}</span></div>${stats(sumAll)}
- <div class="divider"></div><div class="between"><h3>院区构成</h3><small>2027 年 4 月 4 日</small></div>
- <div class="list">${desc.map((name,i)=>{
-   const key='ABCD'[i],rows=towers[key],r=rows?total(rows):null;
-   return `<button class="item ${key===building?'on':''}" data-what="open-${key}"><span class="square ${i===1?'blue':i>1?'gray':''}">${key}</span><div><b>${name}</b><small>${r?`${rows.length} 个病区 · 在床 ${r.used}`:i===2?'门诊 · 影像 · 检验':'急救 · 转运'}</small></div>${r?`<strong>${r.capacity}<small>床</small></strong>`:'<span class="grow"></span>'}${icon('chev',16)}</button>`;
- }).join('')}</div><div class="hint"><b>手外科位于 A 座 8 层。</b>全院有 ${sumAll.free} 张可用床，手外科此刻可用 ${towers.A[7].free} 张。跨病区使用还需核对护理和专科条件。</div><div class="camp-actions">${cta('open-A','剖开外科住院楼')}<button class="btn" data-what="step-3">手外科成果</button></div>`;
+ const data=nowOps(),summary=trial();
+ opsTop(data);
+ return focusOps===-1?overview(data,summary):opsDetail(data,summary);
 }
 function floorInfo(){
  const f=currentFloor(),rows=towers[tower],r=total(rows);
@@ -843,6 +1394,11 @@ function forecastInfo(){
  <div class="between planlinks">${goLink('compare','预设对照')}${goLink('step-5','按约束比选')}</div>`;
 }
 function fallback(){
+ if(page===0){
+   const rows=displayOps();
+   host.innerHTML=`<div class="fallback"><h3>区域列表 · 浏览器未启用 WebGL</h3><div class="no3d">${stations.map((s,i)=>`<button data-what="unit-${i}">${s.name} <b style="color:${signal[rows[i].level]}">${rows[i].q} ${s.unit}</b></button>`).join('')}</div></div>`;
+   return;
+ }
  const f=currentFloor();
  const label=page===4?'高需求情景':'静态示意';
  host.innerHTML=`<div class="fallback"><h3>${label} · 当前浏览器未启用 WebGL</h3><div class="map">${page<2?['A','B'].map(id=>`<button data-what="open-${id}">${id} 座${towers[id].map(r=>`<i>${r.dept} ${r.capacity} 床</i>`).join('')}</button>`).join(''):`<div class="rooms">${Array.from({length:f.capacity/4},(_,i)=>`<button data-what="room-${i}" style="width:auto">${roomCode(i)} 室</button>`).join('')}</div>`}</div></div>`;
@@ -998,8 +1554,11 @@ function summary(){
  show('汇报摘要',`<div class="exportbar"><div class="seg briefswitch">${toggle}</div>
  <div class="dialogactions"><a class="btn" download="${file}" href="data:text/markdown;charset=utf-8,${encodeURIComponent(md)}">下载 Markdown</a><button class="btn primary" data-what="print">打印 / 存为 PDF</button></div></div>${html}`);
 }
-window.addEventListener('beforeprint',()=>{$('printout').innerHTML=statement().html});
+window.addEventListener('beforeprint',()=>{$('printout').innerHTML=page===0?shiftNote().html:statement().html});
 function render(){
+ document.body.classList.toggle('operations',page===0);
+ $('summaryTitle').textContent=page===0?'运行简报':'汇报摘要';
+ document.body.classList.toggle('spatial',page===1||page===2||page===4);
  const paper=inReport();
  const main=document.querySelector('main');
  main.classList.toggle('paper',paper);
@@ -1019,8 +1578,8 @@ function render(){
 function go(n){
  if(!chapters[n])return;
  stop();cancelAnimationFrame(anim);
- page=n;
- if(n>=3){building=tower='A';floor=7;day=null}
+ page=n;focusOps=-1;previewOps=false;
+ if(n>=3){tower='A';floor=7;day=null}
  focusRoom=false;room=0;
  resetView();render();
  try{window.history.replaceState(null,'','#'+slugs[page])}catch{}
@@ -1057,7 +1616,7 @@ function compare(){
 }
 function notes(){
  const r=total(allFloors),hand=towers.A[7];
- show('汇报提纲 · 六个画面',`<h3>01　全院规模</h3><p>示例院区有两栋住院楼，16 个病区，共 ${r.capacity} 张开放床位。${clocks[time]} 时，${r.used} 张在床，${r.free} 张可直接使用，${r.turn} 张在周转。</p>
+ show('汇报提纲 · 六个画面',`<h3>01　院区运行</h3><p>上午 10 点，点击门诊候诊，进入联合推演。单独增加接诊量后，比较 CT 和药房的待办变化，再试三处协同。结果属于模拟情景。全院 16 个病区共 ${r.capacity} 张固定床。</p>
  <h3>02　专科分布</h3><p>从 A 座进入第 8 层。外科楼共有 480 床，其中手外科占 48 床。专科保障还取决于人员、设备和协作条件。</p>
  <h3>03　病区承接能力</h3><p>这 48 床分布在 12 间病房。快照中手外科 ${hand.used} 床在用、${hand.free} 床可用、${hand.turn} 床周转。今天的空床数无法说明下周高峰。</p>
  <h3>04　五年专科成果</h3><p>${resultText(chosen())} 覆盖率描述记录的完整程度，无法单独证明功能改善。</p>
@@ -1077,6 +1636,22 @@ function act(a){
  const [type,arg]=a.split('-'),n=Number(arg);
  if(popup.open)popup.close();
  switch(type){
+ case 'map':case 'unit':
+   previewOps=false;focusOps=type==='map'?-1:n;cancelAnimationFrame(anim);resetView();render();$('panel').scrollTop=0;
+   if(innerWidth<=810)window.scrollTo({top:0,behavior:'instant'});break;
+ case 'signal':signalInfo(n);break;
+ case 'opr':opsRules();break;
+ case 'brief':opsReport();break;
+ case 'joint':planTable();break;
+ case 'support':relief=relief.includes(n)?relief.filter(i=>i!==n):[...relief,n];syncOpPanel();break;
+ case 'jointpick':relief=relief.includes(n)?relief.filter(i=>i!==n):[...relief,n];syncOpPanel();planTable();break;
+ case 'preset':relief=n===0?[]:n===1?[0]:[0,1,2];syncOpPanel();planTable();break;
+ case 'lead':delay=n;syncOpPanel();planTable();break;
+ case 'flows':showFlows=!showFlows;opsTop(nowOps());later();break;
+ case 'period':previewOps=false;tickOps=n;render();break;
+ case 'frame':frameOps=n;render();break;
+ case 'base':baseOps=!!n;render();break;
+ case 'project':frameOps=4;baseOps=false;previewOps=!!n;focusOps=-1;resetView();render();$('panel').scrollTop=0;if(innerWidth<=810)window.scrollTo({top:0,behavior:'instant'});break;
  case 'indicator':indicator=arg;render();break;
  case 'year':year=n;render();break;
  case 'window':wide=!!n;render();break;
@@ -1096,7 +1671,7 @@ function act(a){
    const [a,b]=pick.pair;
    customPair=a===0&&(b===0||b===4)?null:pick.pair;spread=b===4;flex=pick.flex;plan=2;go(4);break;
  }
- case 'summary':summary();break;
+ case 'summary':if(page===0)opsReport();else summary();break;
  case 'audience':external=!!n;summary();break;
  case 'print':window.print();break;
  case 'play':run();break;
@@ -1104,8 +1679,7 @@ function act(a){
  case 'next':if(page===5)summary();else go(page+1);break;
  case 'prev':if(page)go(page-1);break;
  case 'open':
-   if(towers[arg]){tower=building=arg;floor=tower==='A'?7:2;go(1)}
-   else show(desc['ABCD'.indexOf(arg)],`<p>${arg==='C'?'院区门诊、影像检查和检验集中于此。示例由医技楼通过连廊连接住院区域。':'急诊中心设独立入口与转运区。图中的屋顶停机坪仅为空间示意。'}</p><p>本栋不计入住院开放床位统计。</p>${cta('open-A','进入外科住院楼')}`);
+   if(towers[arg]){tower=arg;floor=tower==='A'?7:2;go(1)}
    break;
  case 'level':if(floor===n)go(2);else{floor=n;render()}break;
  case 'ward':go(2);break;
@@ -1119,7 +1693,7 @@ function act(a){
  case 'day':day=n;render();break;
  case 'prior':day=(day+27)%28;render();break;
  case 'later':day=(day+1)%28;render();break;
- case 'method':method();break;
+ case 'method':if(page===0)opsRules();else method();break;
  case 'notes':notes();break;
  case 'full':
    present=!present;fullLabel();
@@ -1138,7 +1712,7 @@ document.addEventListener('change',e=>{
  const id=e.target.id,n=Number(e.target.value);
  stop();
  if(id==='auditFilter'){auditRows(e.target.value);return}
- if(id==='time'){if(page===4)day=n;else setClock(n)}
+ if(id==='time'){if(page===0){previewOps=false;tickOps=n;}else if(page===4)day=n;else setClock(n)}
  else if(id==='scheme'){plan=n;day=null}
  else if(id==='recordYear')year=n;
  else if(id==='tolerance')limit=n;

@@ -70,3 +70,99 @@ test('同路径对照与汇报数字一致，协作床不重复计入固定床',
  assert.equal(forecast(2,false,6,0).peak,52);
  assert.equal(total(allFloors).capacity,720);
 });
+const {optimize,evidence,periods}=vm.runInNewContext(src+';({optimize,evidence,periods})');
+test('五年成果由明细汇总，取消手术、仅预约和在研项目不计入相应指标',()=>{
+ assert.deepEqual(Array.from(periods,y=>evidence(y).surgery),[156,173,189,205,226]);
+ for(const year of periods){
+  const e=evidence(year),c=e.counts;
+  assert.equal(new Set(e.entries.map(r=>r.key)).size,e.entries.length);
+  assert.equal(c.cancel,3);
+  assert.equal(e.surgery,e.entries.length-c.cancel);
+  assert.equal(Object.values(c).reduce((x,y)=>x+y),e.entries.length);
+  assert.equal(c.included,e.entries.filter(x=>x.d>=76&&x.d<=104&&x.status==='已匹配').length);
+  assert.equal(e.projects,e.register.filter(r=>r.finished).length);
+  assert.ok(e.entries.filter(r=>r.status==='仅预约').every(r=>r.group==='appointment'));
+ }
+ const e=evidence(2026);
+ assert.deepEqual([e.counts.included,e.coverage,e.projects,e.counts.appointment],[190,84.1,3,9]);
+});
+test('核对和观察窗可单独调整，不改动原始样例和分母',()=>{
+ const base=evidence(2026),ok=evidence(2026,false,'match'),no=evidence(2026,false,'reject');
+ assert.deepEqual([ok.coverage,ok.counts.included,no.coverage,no.counts.rejected],[84.5,191,84.1,1]);
+ for(const how of ['pending','match','reject']){
+  const narrow=evidence(2026,false,how),wide=evidence(2026,true,how);
+  assert.equal(wide.surgery,226);
+  assert.equal(wide.counts.outside,0);
+  assert.equal(wide.counts.included-narrow.counts.included,7);
+ }
+ assert.deepEqual(evidence(2026),base);
+});
+const weekdays=[0,1,2,3,4];
+test('默认 75 个不重复组合，优先达标，再以最低协作床数和平均缺口排序',()=>{
+ const {best,count,candidates}=optimize(6,weekdays,4,2);
+ assert.equal(new Set(candidates.map(x=>[...x.pair,x.flex].join())).size,75);
+ assert.equal(candidates.length,75);
+ assert.equal(count,50);
+ assert.deepEqual([...best.pair,best.flex,best.gap,best.p90],[2,2,1,.4,2]);
+ assert.ok(candidates.filter(c=>c.ok).every(c=>c.flex>best.flex||c.flex===best.flex&&c.raw>=best.raw));
+});
+test('限制可选工作日或禁止借床时，给出有效边界与未达标结果',()=>{
+ const {best,count,candidates}=optimize(6,weekdays,0,2);
+ assert.equal(candidates.length,15);
+ assert.equal(count,0);
+ assert.equal(best.ok,false);
+ assert.equal(best.p90,4);
+ assert.equal(best.p90,Math.min(...candidates.map(c=>c.p90)));
+ const noWed=optimize(6,[0,1,3,4],4,2);
+ assert.deepEqual([noWed.candidates.length,noWed.count,noWed.best.flex,...noWed.best.pair],[50,30,2,0,3]);
+ assert.ok(noWed.candidates.every(c=>!c.pair.includes(2)));
+ assert.throws(()=>optimize(6,[],3,1),/工作日/);
+ const only=optimize(6,[1],2,5);
+ assert.equal(only.candidates.length,3);
+ assert.ok(only.candidates.every(c=>c.pair.every(i=>i===1)));
+});
+test('逐组合验证床日守恒、500 次达标条件、排序与病区回放数值',()=>{
+ for(const stay of [3,6,10]){
+  const {candidates}=optimize(stay,[0,2,4],2,3);
+  assert.equal(candidates.length,18);
+  for(const c of candidates){
+   const f=forecast(2,c.pair,stay,c.flex);
+   assert.deepEqual([c.p90,c.days,c.gap],[f.p90,f.days,f.gap]);
+   assert.equal(f.inc.reduce((a,b)=>a+b),stay*8);
+   const ok=samples.filter(path=>path.reduce((lack,v,i)=>lack+Math.max(0,v+f.inc[i]-f.cap),0)<=3);
+   assert.equal(c.ok,ok.length>=450);
+  }
+ }
+});
+// 只取不依赖浏览器和 WebGL 的状态与摘要生成函数。
+function sampleReport(settings=''){
+ const block=(start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
+ const script=[src,block('let page=0,tower=', 'const inReport='),
+  block('let time=0,timer=', 'function stop(){'),
+  block('function resultText(r){','function changeText('),
+  block('function optionText(opt){','function optionInfo(){'),
+  block('let external=false;', 'function summary(){'),
+  'setClock(0);',settings,'[statement(false),statement(true)]'];
+ return vm.runInNewContext(script.join('\n'));
+}
+test('默认摘要与实际下载的两份 Markdown 逐字一致，对外版不包含院内资源明细',()=>{
+ const [inside,outside]=sampleReport();
+ for(const [file,data] of [['internal',inside],['external',outside]]){
+  assert.equal(data.md,readFileSync(new URL(`../demo/${file}.md`,import.meta.url),'utf8'));
+  assert.doesNotMatch(data.md+data.html,/[SR]20\d\d-\d/);
+  assert.match(data.md,/84.1%/);
+ }
+ assert.match(inside.md,/54 万元/);
+ assert.doesNotMatch(outside.md+outside.html,/在床|周转中|万元|协作床|待核对|缺口|P90/);
+});
+test('两版摘要同步核对与观察窗，当前模拟和未达标的比选分别表述',()=>{
+ const [inside,outside]=sampleReport('wide=true;reviews[2026]="match";ceiling=0;customPair=[1,3];flex=1;setClock(2);');
+ for(const doc of [inside,outside]){
+  assert.match(doc.md,/198 例在术后第 60 至 120 天/);
+  assert.match(doc.html,/87.6%/);
+ }
+ assert.match(inside.md,/周二、周四入院/);
+ assert.match(inside.md,/没有达标方案/);
+ assert.match(inside.md,/暂不据此安排扩容/);
+ assert.doesNotMatch(outside.md,/周二|达标方案|预留/);
+});

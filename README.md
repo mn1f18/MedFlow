@@ -1,12 +1,18 @@
-# MedFlow · 从院区到手外科的三维汇报
+# MedFlow · 手外科建设汇报与病区扩容推演
 
-**全院有 720 张开放床位，手外科有 48 张。如果年手术容量再增加 72 例，住院病区接得住吗？** 医生可以带听众从院区进入外科楼，再到手外科病房，最后现场对照不同建设方案。
+**医生怎么证明五年建设成果？如果年手术容量再增加 72 例，院长需要协调多少床位？** 用同一份离线演示，从三维院区进入手外科，查回数字来源，改变入院条件，再把决策依据带回院务会。
 
-[下载三维汇报版](https://github.com/mn1f18/MedFlow/raw/refs/heads/main/demo/atlas.html)　·　[下载 PowerPoint](https://github.com/mn1f18/MedFlow/raw/refs/heads/main/demo/briefing.pptx)　·　[现场讲解、模型依据与同类案例](sources/atlas.md)　·　[手机预览](demo/atlas-mobile.png)
+[下载新版离线 HTML](https://github.com/mn1f18/MedFlow/raw/refs/heads/main/demo/atlas.html)　·　[八项功能与试点顺序](features.md)　·　[现场讲解、模型依据与同类案例](sources/atlas.md)　·　[手机预览](demo/atlas-mobile.png)
+
+**第一次给医生看，直接从「04 专科成果」开始。** 核对 190 / 226 的分子和分母，再进入「06 方案比选」。把协作床上限调到 0，观察为何没有方案达标。点击「重置」后回放优选方案。打开「汇报摘要」，可切换[院内讨论](demo/internal.md)和[对外交流](demo/external.md)，下载 Markdown 或打印为 PDF。
+
+| [04 专科成果与证据核对](demo/results.png) | [06 计划入院与协作床比选](demo/options.png) |
+|---|---|
+| ![手外科五年建设成果](demo/results.png) | ![比较达标方案](demo/options.png) |
 
 [![院区三维全景](demo/campus.png)](demo/atlas.html)
 
-下载 [atlas.html](demo/atlas.html) 后双击打开。右上角进入全屏，用左右键翻页，拖动旋转，点击建筑、楼层和房间下钻。左下角播放模拟事件或逐日推演。浏览器需支持 WebGL。无三维显示条件时可用[四页静态讲稿](demo/briefing.pptx)，内含演讲者备注。
+下载 [atlas.html](demo/atlas.html) 后双击打开。六章依次为全院布局、楼层分布、病区床位、专科成果、扩容推演和方案比选。右上角进入全屏，用左右键翻页，拖动旋转，点击建筑、楼层和房间下钻。左下角播放模拟事件或逐日推演。三维画面需要 WebGL。刷新会还原初值。另保留[原版四页静态讲稿](demo/briefing.pptx)，不含新增两章。
 
 | [外科楼剖面](demo/floors.png) | [手外科 48 床](demo/ward.png) | [未来 28 天](demo/outlook.png) |
 |---|---|---|
@@ -52,7 +58,7 @@
 
 预算内能达标时选支出最低的组合。不能达标时选容量最高、同容量成本最低的组合。保留零投入和手动超支对照。对每项关键投入逐一改变到位月份或增量，计算单项临界值。模型假定同类病例耗用固定、每月基线相同，未建模急诊峰值、精确时段冲突、跨月住院和其他科室机会成本。真实使用前应由院方用历史数据检验偏差。
 
-在仓库根目录运行 `node --test tests/specialty.test.mjs` 即可检查内嵌测算逻辑，无需安装第三方包。
+在仓库根目录运行 `node --test` 可检查两份 HTML 的内嵌测算逻辑、指标口径和导出样稿，无需安装第三方包。
 
 ## 资料库
 

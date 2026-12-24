@@ -134,6 +134,44 @@ test('逐组合验证床日守恒、500 次达标条件、排序与病区回放�
   }
  }
 });
+test('仅保留有协作需求的日期，默认方案减少预留 18 床日且每条路径缺口不变',()=>{
+ const p=optimize(6,weekdays,4,2).best;
+ const full=forecast(2,p.pair,6,p.flex);
+ const dates=full.curve.map(d=>d.need>0);
+ assert.equal(dates.filter(Boolean).length,10);
+ const reduced=optimize(6,weekdays,4,2,dates).best;
+ assert.deepEqual(reduced,p);
+ assert.equal(reduced.passed,493);
+ assert.equal(reduced.withGap,114);
+ const partial=forecast(2,reduced.pair,6,reduced.flex,dates);
+ for(const [i,d] of partial.curve.entries()){
+  assert.equal(d.cap,dates[i]?49:48);
+  for(const path of samples){
+   const demand=path[i]+partial.inc[i];
+   assert.equal(Math.max(0,demand-d.cap),Math.max(0,demand-full.curve[i].cap));
+  }
+ }
+ assert.deepEqual(Array.from(partial.curve,(d,i)=>d.top>d.cap?i:null).filter(i=>i!==null),[1,23]);
+});
+test('两天停用会改变比选结果，缺口按各日实际可用量独立复算',()=>{
+ const dates=Array.from({length:28},(_,i)=>![1,23].includes(i));
+ const {best,candidates,count}=optimize(6,weekdays,4,2,dates);
+ assert.deepEqual([count,candidates.length,best.p90,best.passed],[0,75,3,425]);
+ for(const c of candidates){
+  const f=forecast(2,c.pair,6,c.flex,dates);
+  const gaps=Array.from(samples,path=>path.reduce((n,v,i)=>n+Math.max(0,v+f.inc[i]-48-(dates[i]?c.flex:0)),0));
+  assert.equal(c.passed,gaps.filter(n=>n<=2).length);
+  assert.equal(c.withGap,gaps.filter(n=>n>0).length);
+  assert.equal(f.p90,gaps.sort((a,b)=>a-b)[449]);
+  assert.equal(f.p90,c.p90);
+  assert.equal(f.curve[23].cap,48);
+  assert.equal(f.curve[24].cap,48+c.flex);
+ }
+ const none=optimize(6,weekdays,4,2,dates.map(()=>false));
+ assert.equal(none.candidates.length,15);
+ assert.ok(none.candidates.every(c=>c.flex===0));
+ assert.equal(total(allFloors).capacity,720);
+});
 // 只取不依赖浏览器和 WebGL 的状态与摘要生成函数。
 function sampleReport(settings=''){
  const block=(start,end)=>html.slice(html.indexOf(start),html.indexOf(end,html.indexOf(start)));
@@ -169,6 +207,14 @@ test('无需协作床和无达标方案分别说明',()=>{
  assert.doesNotMatch(enough.md,/没有达标方案|至少预留 0 张/);
  assert.match(short.md,/没有达标方案/);
  assert.doesNotMatch(short.md,/无需预留协作床/);
+});
+test('协作日期与超限次数仅列入院内摘要，对外交流稿不随日期调整',()=>{
+ const [inside,outside]=sampleReport('coverage=fullCoverage.map((_,i)=>i!==1&&i!==23);');
+ assert.match(inside.md,/不可用日为 4\/6、4\/28/);
+ assert.match(inside.md,/共 26 床日/);
+ assert.match(inside.md,/75 次超限/);
+ assert.match(inside.md,/没有达标方案/);
+ assert.equal(outside.md,sampleReport()[1].md);
 });
 test('默认摘要与实际下载的两份 Markdown 逐字一致，对外版不包含院内资源明细',()=>{
  const [inside,outside]=sampleReport();

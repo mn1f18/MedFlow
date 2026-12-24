@@ -279,9 +279,60 @@ body.operations,body.spatial{background:#091726}
  body>*:not(#printout),dialog[open]{display:none!important}
  dialog::backdrop{background:none}
  #printout{display:block!important}
- .briefdoc h1{font-size:25px}.briefdoc h3{margin-top:13px}.briefdoc p{font-size:14px;margin:4px 0;line-height:1.65}
+ .briefdoc h1{font-size:23px}.briefdoc h3{margin-top:9px;break-after:avoid}.briefdoc p{font-size:13px;margin:3px 0;line-height:1.5}
  .briefdoc table{width:100%;text-align:right;border-collapse:collapse;font-size:13px;margin:12px 0}
- .briefdoc td,.briefdoc th{border-bottom:1px solid #ccc;padding:5px 8px}
+ .briefdoc td,.briefdoc th{border-bottom:1px solid #ccc;padding:4px 8px}
+}
+.dailycap{position:absolute;left:0;right:0;border-top:1.5px dashed #e7f5ff}
+.reserve{padding:13px 22px 12px}
+.resTitle,.calKey,.calKey span,.calPresets{display:flex;align-items:center}
+.resTitle{gap:18px}.reserve .calKey{margin-top:8px;gap:17px;flex-wrap:wrap}
+.calKey span,.calKey small{gap:6px;font-size:12px}.calKey small{margin-left:auto}
+.calKey i{display:inline-block;width:10px;height:10px;background:#4ab7a2;border-radius:3px}
+.calKey span:nth-child(2) i{background:#ed9a47}
+.dateStrip,.calGrid{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:4px;margin-top:9px}
+.dateStrip button{border:1px solid #e2ebf0;border-radius:6px;height:34px;font-weight:520;color:#526979;background:#f2f6f9;font-size:12px}
+.dateStrip .needs{background:#daf4ed;color:#026559;border-color:#a7dcd0}
+.dateStrip .short{background:#ffe6cd;color:#944307;border-color:#f7b778;font-weight:650}
+.calKey span:nth-child(3) i{background-color:#f1f4f6}.dateStrip .off,.calKey span:nth-child(3) i{background-image:repeating-linear-gradient(-45deg,transparent 0 4px,#49657724 4px 6px);border:1px dashed #8c9fac}
+.dateStrip button:hover,.calGrid button:hover{border-color:#017a72;box-shadow:0 0 0 1px #017a72}
+.calPresets{margin:12px 0;gap:7px}.calPresets button{height:32px;font-size:12px;padding:0 12px}
+.calGrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.calGrid>span{font-size:12px;color:#577186}
+.calGrid button{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:9px 8px;color:#6c7782;background:#f3f6f7;border:1px dashed #9baeba;border-radius:7px}
+.calGrid b{font-size:13px;font-weight:600}.calGrid small{font-size:11px;color:inherit}
+.calGrid button[aria-pressed=true]{color:#00695e;background:#e2f6f0;border:1px solid #9cd3c6}
+.calEdit .calHelp,.calPreview p{font-size:12px;color:#4c6375;line-height:1.6;margin:10px 0}
+.calPreview{background:#f0f7f9;border-radius:12px;margin-top:14px;padding:14px 18px}
+.calPreview .between{color:#006f64;font-size:14px}.calPreview.failed .between{color:#944307}
+.calPreview p{margin:5px 0}.calPreview p:last-child{margin:8px 0 0}
+.calStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;color:#597287;border-top:1px solid #d6e6ed;padding-top:8px;margin-top:8px}
+.calStats b{display:block;color:#0b364c;font-size:19px}
+@media(min-width:811px) and (max-height:925px){
+ .optgrid .sheet{padding-block:15px}.optgrid .answer{padding-block:16px}
+ .optgrid .optr{min-height:35px}.optgrid .labels{min-height:25px;margin-top:7px}
+ .optgrid .inputs label{margin-top:18px}.optgrid .hint{top:0}.optgrid .optionsheet p{margin-top:9px;padding-top:8px}
+ .reserve{margin-top:12px}
+}
+@media(min-width:811px) and (max-height:810px){
+ .optgrid .sheet{padding-block:12px}.optgrid .answer{padding-block:10px}
+ .optgrid .optr{min-height:29px}.optgrid .labels{min-height:22px;margin-top:3px}
+ .optgrid .inputs label,.optgrid .blocklabel,.optgrid .inputs .hint{margin-top:10px}
+ .optgrid .inputs input{margin-top:9px}.reserve{padding-block:9px}.dateStrip button{height:29px}
+}
+@media(max-width:1130px){
+ .dateStrip{grid-template-columns:repeat(14,minmax(0,1fr))}
+}
+@media(max-width:810px){
+ .reserve{padding:14px}.resTitle{display:contents}.reserve>.between{flex-wrap:wrap;row-gap:4px}.resTitle span{order:1;width:100%;font-size:12px}
+ .reserve .plain{font-size:12px}.reserve .calKey{gap:4px 12px}.calKey span,.calKey small{font-size:11px}
+ .calKey small{margin-left:0}.dateStrip{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .dateStrip button{height:36px}.calGrid button{flex-direction:column;padding:5px 0;gap:0}
+ .calGrid{gap:4px}.calGrid b{font-size:12px}.calGrid small{font-size:10px}
+ .calPresets{gap:5px;flex-wrap:wrap}.calPresets .btn{font-size:11px;flex:auto;padding:0 4px;height:34px}
+ .calEdit>.between{flex-wrap:wrap;font-size:13px;gap:4px}
+ .calPreview{padding:10px}.calStats{font-size:11px}.calStats b{font-size:16px}
+ .calPreview .between{font-size:13px}.calEdit .dialogactions{gap:5px}
 }
 </style>
 </head>
@@ -448,42 +499,49 @@ const daily=baseline.map((_,i)=>{
  const series=samples.map(path=>path[i]);
  return {mid:quant(series,.5),top:quant(series,.9),series};
 });
-function shortage(inc,cap){
+const fullCoverage=Array.from({length:28},()=>true);
+const capacities=(flex,coverage)=>coverage.map(on=>48+(on?flex:0));
+function shortage(inc,caps){
  const lack=[],days=[];
  for(const path of samples){
    let beds=0,count=0;
    for(let i=0;i<28;i++){
-     const gap=path[i]+inc[i]-cap;
+     const gap=path[i]+inc[i]-caps[i];
      if(gap>0){beds+=gap;count++}
    }
    lack.push(beds);days.push(count);
  }
  return {lack,days};
 }
-function forecast(plan,spread,stay,flex){
+function forecast(plan,spread,stay,flex,coverage=fullCoverage){
  const inc=extraBeds(plan,spread,stay);
- const cap=48+flex;
- const {lack,days}=shortage(inc,cap);
+ const cap=48+flex,caps=capacities(flex,coverage);
+ const {lack,days}=shortage(inc,caps);
  const curve=inc.map((extra,i)=>{
    const {mid,top,series}=daily[i];
-   return {mid:mid+extra,top:top+extra,risk:round(100*series.filter(v=>v+extra>cap).length/series.length)};
+   const cap=caps[i],need=series.filter(v=>v+extra>48).length;
+   return {cap,need,mid:mid+extra,top:top+extra,risk:round(100*series.filter(v=>v+extra>cap).length/series.length)};
  });
  const peak=Math.max(...curve.map(r=>r.top));
- return {inc,cap,curve,peak,index:curve.findIndex(r=>r.top===peak),gap:round(mean(lack)),p90:quant(lack,.9),days:round(mean(days)),chance:round(lack.filter(n=>n>0).length/5)};
+ const maxGap=Math.max(...curve.map(r=>r.top-r.cap));
+ const index=maxGap>0?curve.findIndex(r=>r.top-r.cap===maxGap):curve.findIndex(r=>r.top===peak);
+ return {inc,cap,curve,peak,index,gap:round(mean(lack)),p90:quant(lack,.9),days:round(mean(days)),chance:round(lack.filter(n=>n>0).length/5)};
 }
 // 比较固定扩容目标下的有界策略。只对可调整的计划入院做压力测试。
 const week=['周一','周二','周三','周四','周五'];
 const pairText=p=>p[0]===p[1]?week[p[0]]+'集中':week[p[0]]+'、'+week[p[1]];
-function optimize(stay,enabled,ceiling,limit){
+function optimize(stay,enabled,ceiling,limit,coverage=fullCoverage){
  const allowed=week.map((_,i)=>i).filter(i=>enabled.includes(i));
  if(!allowed.length)throw new RangeError('至少保留一个工作日');
  const candidates=[];
- for(let k=0;k<=ceiling;k++)for(const a of allowed)for(const b of allowed){
+ const capacityByCount=Array.from({length:(coverage.some(Boolean)?ceiling:0)+1},(_,k)=>capacities(k,coverage));
+ for(let k=0;k<capacityByCount.length;k++)for(const a of allowed)for(const b of allowed){
    if(b<a)continue;
    const pair=[a,b],inc=extraBeds(2,pair,stay);
-   const {lack,days}=shortage(inc,48+k);
+   const {lack,days}=shortage(inc,capacityByCount[k]);
    const p90=quant(lack,.9),raw=mean(lack);
-   candidates.push({pair,flex:k,p90,raw,gap:round(raw),days:round(mean(days)),ok:p90<=limit});
+   const passed=lack.filter(n=>n<=limit).length,withGap=lack.filter(n=>n>0).length;
+   candidates.push({pair,flex:k,p90,raw,gap:round(raw),days:round(mean(days)),ok:p90<=limit,passed,withGap});
  }
  // 达标先少占协作床，未达标先降尾部缺口。相同指标时保留工作日枚举顺序。
  candidates.sort((a,b)=>Number(b.ok)-Number(a.ok)||(a.ok?a.flex-b.flex||a.raw-b.raw||a.p90-b.p90:a.p90-b.p90||a.raw-b.raw||a.flex-b.flex));
@@ -577,11 +635,12 @@ let page=0,tower='A',floor=7,room=0,focusRoom=false,plan=2,spread=false,stay=6,f
 const chapters=['运行全景','楼层分布','病区床位','专科成果','扩容推演','方案比选'];
 const slugs=['campus','floors','ward','results','outlook','options'];
 let year=2026,wide=false,indicator='surgery',reviews={},enabled=[0,1,2,3,4],ceiling=4,limit=2,customPair=null;
+let coverage=fullCoverage,calendarDraft=null;
 const pairNow=()=>customPair|| (spread?[0,4]:[0,0]);
 const chosen=()=>evidence(year,wide,reviews[year]);
 const seriesNow=()=>periods.map(y=>evidence(y,wide,reviews[y]));
-const chosenPlan=()=>forecast(plan,pairNow(),stay,flex);
-const findPlan=()=>optimize(stay,enabled,ceiling,limit);
+const chosenPlan=()=>forecast(plan,pairNow(),stay,flex,coverage);
+const findPlan=(dates=coverage)=>optimize(stay,enabled,ceiling,limit,dates);
 const inReport=()=>page===3||page===5;
 const currentFloor=()=>towers[tower][floor];
 let tickOps=8,focusOps=-1,relief=[],delay=1,showFlows=true,previewOps=false,frameOps=4,baseOps=false;
@@ -1037,7 +1096,7 @@ function bed(x,z,side,state,action){
 function ward(){
  const f=currentFloor(), count=f.capacity/8,width=count*7.5, isPlan=page===4;
  const demand=isPlan?result.curve[day].top:0;
- const extra=isPlan?flex:0;
+ const extra=isPlan?result.curve[day].cap-48:0;
  shape(0,-.55,0,width+1.3,.94,20,0xafc8d4);
  shape(0,-.09,0,width+1.18,.2,19.87,white);
  shape(0,.02,0,width+.9,.075,4.95,0xd0e7ea);
@@ -1198,8 +1257,8 @@ function control(){
  const current=future?when(i):clocks[i];
  $('clock').innerHTML=`<button class="ico" data-what="play" aria-label="${timer?'暂停':'播放'}${future?'床位推演':'状态回放'}">${timer?'<svg width="14" height="14" fill="currentColor"><rect x="2" y="1" width="4" height="12"/><rect x="9" y="1" width="4" height="12"/></svg>':'<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5L14 8 3 14.5Z"/></svg>'}</button><span class="wide">${future?'逐日推演':'床位回放'}</span><b>${current}</b><input id="time" type="range" value="${i}" min="0" max="${length-1}" aria-label="${future?'选择预测日期':'选择快照时间'}">`;
  if(future){
-   const n=result.curve[day].top;
-   $('overlay').innerHTML=`<span>手外科 <b>${Math.min(n,48)}</b></span><span>协作病区 <b>${Math.min(flex,Math.max(0,n-48))}</b></span><span class="${n>result.cap?'excess':''}">缺口 <b>${Math.max(0,n-result.cap)}</b> 床</span>`;
+   const {top:n,cap}=result.curve[day];
+   $('overlay').innerHTML=`<span>手外科 <b>${Math.min(n,48)}</b></span><span>协作病区 <b>${coverage[day]?Math.min(cap-48,Math.max(0,n-48)):'不可用'}</b></span><span class="${n>cap?'excess':''}">缺口 <b>${Math.max(0,n-cap)}</b> 床</span>`;
  }else $('overlay').replaceChildren();
 }
 function run(){
@@ -1381,21 +1440,21 @@ function wardInfo(){
 function forecastInfo(){
  result=chosenPlan();
  if(day===null)day=result.index;
- const now=result.curve[day],gap=Math.max(0,now.top-result.cap);
- heading('预测期 28 天','手外科床位需求预测',`2027 年 ${when(day)}　床位需求（P90）${now.top} 张　${gap?'缺口 '+gap+' 张':'无缺口'}`,`手外科开放床位 48 张${flex?' · 预留协作床 '+flex+' 张':''}`);
- const ceiling=Math.max(55,result.peak+2);
+ const now=result.curve[day],gap=Math.max(0,now.top-now.cap),nDays=coverage.filter(Boolean).length;
+ heading('预测期 28 天','手外科床位需求预测',`2027 年 ${when(day)}　床位需求（P90）${now.top} 张　${gap?'缺口 '+gap+' 张':'无缺口'}`,`手外科开放床位 48 张${flex?coverage[day]?' · 当日协作床 '+flex+' 张':' · 当日无协作床':''}`);
+ const ceiling=Math.max(55,result.peak+2),variable=flex>0&&nDays<28;
  const y=n=>(n-32)/(ceiling-32)*100;
  const base=forecast(0,false,stay,0);
  return `<div class="between"><h2>床位供需测算</h2>${goLink('method','预测依据')}</div>
  <label class="sub">建设方案<select id="scheme" aria-label="建设方案">${plans.map((p,i)=>`<option value="${i}" ${plan===i?'selected':''}>${p.name} · ${p.fee} 万元 · 年手术上限 ${p.annual} 例</option>`).join('')}</select></label>
  <div class="between sub"><span>4 月 5 日至 5 月 2 日</span><span>每日需求 P90 · 起点 32 床</span></div>
- <div class="plot">${result.curve.map((p,i)=>`<button class="${i===day?'on':''}" data-what="day-${i}" title="${when(i)}，P90 需求 ${p.top} 床" aria-label="${when(i)}，P90 需求 ${p.top} 床"><i style="height:${Math.max(2,y(p.top))}%;background:${p.top>result.cap?'#e69b47':'#53b2a8'}"></i></button>`).join('')}<div class="capline" style="bottom:${y(result.cap)}%"><span>${result.cap} 床</span></div></div>
+ <div class="plot">${result.curve.map((p,i)=>`<button class="${i===day?'on':''}" data-what="day-${i}" title="${when(i)}，需求 ${p.top} 张，可用 ${p.cap} 张" aria-label="${when(i)}，P90 需求 ${p.top} 张，可用 ${p.cap} 张"><i style="height:${Math.max(2,y(p.top))}%;background:${p.top>p.cap?'#e69b47':'#53b2a8'}"></i>${variable?`<s class="dailycap" style="bottom:${y(p.cap)}%"></s>`:''}</button>`).join('')}${variable?'':`<div class="capline" style="bottom:${y(now.cap)}%"><span>${now.cap} 床</span></div>`}</div>
  <div class="between" style="margin-top:6px"><button class="ico" data-what="prior" aria-label="前一天">${icon('back')}</button><b>${when(day)} · ${gap?`缺口 ${gap} 张`:'无床位缺口'}</b><button class="ico" data-what="later" aria-label="后一天">${icon('go')}</button></div>
  <div class="metric"><div><small>当日需求中位数</small><b>${now.mid} 床</b></div><div><small>模拟超容比例</small><b>${now.risk}%</b></div><div><small>28 天平均缺口</small><b>${result.gap} 床日</b></div></div>
  <div class="between"><b>新增入院</b><div class="seg">${customPair&&plan===2?`<button class="on" data-what="step-5">${pairText(customPair)}</button>`:''}${['周一集中','周一、周五'].map((name,i)=>`<button ${plan!==2?'disabled':''} data-what="spread-${i}" class="${!customPair&&spread===!!i?'on':''}">${name}</button>`).join('')}</div></div>
- <div class="between" style="margin-top:10px"><label for="bedCount">协作病区预留</label><b>${flex} 张</b></div><input id="bedCount" aria-label="协作病区预留" type="range" min="0" max="4" value="${flex}">
+ <div class="between" style="margin-top:10px"><label for="bedCount">协作床预留</label><button class="plain" data-what="step-5" aria-label="协作床可用 ${nDays} 天，查看方案比选与日历">可用 ${nDays} / 28 天 ${icon('chev',13)}</button><b>${flex} 张</b></div><input id="bedCount" aria-label="协作病区预留" type="range" min="0" max="4" value="${flex}" ${nDays?'':'disabled'}>
  <div class="between"><label for="stay">新增病例住院天数</label><b>${stay} 天</b></div><input id="stay" aria-label="新增病例住院天数" type="range" min="3" max="10" value="${stay}" ${plan!==2?'disabled':''}>
- <div class="hint ${gap?'warm':''}">${plan===2?`年手术上限由 ${plans[0].annual} 例增至 ${plans[plan].annual} 例。满负荷期按每周新增 2 例入院测算。`:`年手术上限维持 ${plans[plan].annual} 例，入院量不变。`}${plan===2||flex?`现有配置下平均缺口 ${base.gap} 床日。`:''}${flex?'预留床位待协作病区确认。':''}</div>
+ <div class="hint ${gap?'warm':''}">${plan===2?`年手术上限由 ${plans[0].annual} 例增至 ${plans[plan].annual} 例。满负荷期按每周新增 2 例入院测算。`:`年手术上限维持 ${plans[plan].annual} 例，入院量不变。`}${plan===2||flex?`现有配置下平均缺口 ${base.gap} 床日。`:''}${variable?'白色短线为每日床位上限。':flex?'预留床位待协作病区确认。':''}</div>
  <div class="between planlinks">${goLink('compare','方案对照')}${goLink('step-5','协作床位测算')}</div>`;
 }
 function fallback(){
@@ -1480,17 +1539,43 @@ function reviewItem(){
 function bedRequirement(n){
  return n?`至少预留 ${n} 张协作床`:'无需预留协作床';
 }
+// 所有日期都以 2027 年 4 月 5 日（周一）为起点。可用日期是情景条件，不改变固定床位。
+const shortDate=i=>{const date=new Date(Date.UTC(2027,3,5+i));return `${date.getUTCMonth()+1}/${date.getUTCDate()}`};
+function dateList(indices){
+ const spans=[];
+ for(const i of indices){
+   const last=spans.at(-1);
+   if(last&&i===last[1]+1)last[1]=i;
+   else spans.push([i,i]);
+ }
+ return spans.map(([a,b])=>a===b?shortDate(a):`${shortDate(a)}–${shortDate(b)}`).join('、');
+}
+function coverageInfo(p,dates){
+ const {curve}=forecast(2,p.pair,stay,p.flex,dates);
+ const indices=fn=>curve.flatMap((d,i)=>fn(d,i)?[i]:[]);
+ const open=indices((d,i)=>dates[i]);
+ const need=indices(d=>d.need>0),over=indices(d=>d.top>d.cap);
+ return {curve,open,need,over,reserved:p.flex*open.length};
+}
+function calendarText(p){
+ const {open,need,over,reserved}=coverageInfo(p,coverage);
+ const closed=coverage.flatMap((on,i)=>on?[]:[i]);
+ const availability=!closed.length?'全期可用':!open.length?'全期不可用':open.length<=closed.length?`可用日为 ${dateList(open)}`:`不可用日为 ${dateList(closed)}`;
+ return `协作床${availability}。${p.flex?`按可用日预留，共 ${reserved} 床日。`:''}500 次模拟中，${samples.length-p.withGap} 次无缺口，${p.passed+p.withGap-samples.length} 次有缺口但未超限，${samples.length-p.passed} 次超限。`+
+  (need.length?`有 ${need.length} 天的模拟需求曾超过本科 48 张床。`:'')+
+  (over.length?`按单日需求 P90 测算，${dateList(over)} 存在缺口。`:'按单日需求 P90 测算，各日均无缺口。')+'可用日期为模拟条件，须核实跨日占床和护理安排。';
+}
 function optionText(opt){
  const p=opt.best;
- return (p.ok?`共 ${opt.count} 种方案达标。${pairText(p.pair)}入院，${bedRequirement(p.flex)}。`:`当前条件下没有达标方案。缺口 P90 最低的方案为${pairText(p.pair)}入院，${p.flex?`预留 ${p.flex} 张协作床`:'不预留协作床'}。`)+`28 天平均缺口 ${p.gap} 床日，P90 为 ${p.p90} 床日。`;
+ return (p.ok?`共 ${opt.count} 种方案达标。${pairText(p.pair)}入院，${coverage.includes(false)&&p.flex?'可用日':''}${bedRequirement(p.flex)}。`:`当前条件下没有达标方案。缺口 P90 最低的方案为${pairText(p.pair)}入院，${p.flex?`可用日预留 ${p.flex} 张协作床`:'不预留协作床'}。`)+`28 天平均缺口 ${p.gap} 床日，P90 为 ${p.p90} 床日。`;
 }
 function configText(){
- return `每周新增 2 例，每例占床 ${stay} 天。可安排入院的日期为${enabled.map(i=>week[i]).join('、')}，协作床上限 ${ceiling} 张，28 天缺口 P90 目标不超过 ${limit} 床日。`;
+ return `每周新增 2 例，每例占床 ${stay} 天。可安排入院的日期为${enabled.map(i=>week[i]).join('、')}，协作床每天上限 ${ceiling} 张，可用 ${coverage.filter(Boolean).length} 天。28 天缺口 P90 目标不超过 ${limit} 床日。`;
 }
 function optionInfo(){
  const opt=findPlan(),p=opt.best;
  const ref=forecast(2,[0,0],stay,0);
- const branches=Array.from({length:ceiling+1},(_,f)=>opt.candidates.find(c=>c.flex===f));
+ const branches=Array.from({length:(coverage.some(Boolean)?ceiling:0)+1},(_,f)=>opt.candidates.find(c=>c.flex===f));
  const max=Math.max(limit,...branches.map(c=>c.p90),1)+1;
  const control=(name,label,value,unit,min,max)=>`<label for="${name}" class="between"><span>${label}</span><b>${value} ${unit}</b></label><input type="range" id="${name}" min="${min}" max="${max}" value="${value}">`;
  return `<div class="paperhead between"><div><div class="kicker">06 / 06　手外科 · 年手术上限 312 例</div><h1>入院安排与协作床位测算</h1></div><button class="btn" data-what="rules">比选规则 ${icon('book')}</button></div>
@@ -1499,13 +1584,13 @@ function optionInfo(){
  <div class="blocklabel">可安排新增入院的日期</div>
  <div class="week">${week.map((d,i)=>`<button data-what="weekday-${i}" aria-pressed="${enabled.includes(i)}" ${enabled.length===1&&enabled[0]===i?'disabled':''}>${d}</button>`).join('')}</div><p class="sub">每周新增 2 例，可同日或分两天入院。</p>
  ${control('duration','新增病例住院天数',stay,'天',3,10)}
- ${control('ceiling','协作床上限',ceiling,'张',0,4)}
+ ${control('ceiling','每日协作床上限',ceiling,'张',0,4)}
  ${control('tolerance','累计缺口上限（P90）',limit,'床日',0,12)}
- <div class="hint">500 次模拟中，至少 450 次的 28 天累计缺口需控制在 <b>${limit} 床日</b>以内。</div>
+ <div class="hint">累计缺口不超过 ${limit} 床日的模拟共 <b>${p.passed} 次</b>，达标要求为 500 次中至少 450 次。</div>
  </section>
  <div class="optresult">
  <section class="answer"><div class="between"><span class="statuspill">${p.ok?'符合目标':'未找到达标方案'}</span><span>${opt.count} / ${opt.candidates.length} 种组合达标</span></div>
- <h2>${p.ok?bedRequirement(p.flex):`最低缺口（P90）为 ${p.p90} 床日`}</h2>
+ <h2>${p.ok?(p.flex&&coverage.includes(false)?`可用日预留 ${p.flex} 张协作床`:bedRequirement(p.flex)):`最低缺口（P90）为 ${p.p90} 床日`}</h2>
  <p>${pairText(p.pair)}入院${p.ok?'':p.flex?`，预留 ${p.flex} 张协作床`:'，不预留协作床'}。28 天平均缺口 ${p.gap} 床日，P90 为 ${p.p90} 床日。${p.ok?'':'需重新核实协作条件。'}</p>
  <button class="btn" data-what="simulate-0">在三维病区回放 ${icon('go',15)}</button>
  </section>
@@ -1514,14 +1599,58 @@ function optionInfo(){
  ${branches.map(c=>`<button class="optr ${p===c?'chosen':''}" data-what="simulate-${opt.candidates.indexOf(c)}" aria-label="回放${c.flex}张协作床，${pairText(c.pair)}"><b>${c.flex} 张</b><span>${pairText(c.pair)}</span><span class="bararea"><i><u style="width:${100*c.p90/max}%;background:${c.ok?'#159d91':'#e8a04f'}"></u><s style="left:${100*limit/max}%"></s></i><b>${c.p90}</b></span><span class="${c.ok?'good':'warn'}">${c.ok?'达标':'超出'}</span></button>`).join('')}
  <p class="sub">对照方案为周一集中入院、无协作床位，缺口 P90 为 <b>${ref.p90} 床日</b>。虚线为目标上限，点击任意一行回放。</p></section>
  </div></div>
- <div class="bridge between"><div><b>会前核实事项</b><span>借出病区可用床位、护理人员安排及计划入院日期。</span></div>${goLink('summary','汇报摘要')}</div>`;
+ ${calendarStrip(p)}`;
+}
+function calendarStrip(p){
+ const {curve,open,need,over,reserved}=coverageInfo(p,coverage);
+ const cells=curve.map((d,i)=>{
+   const gap=Math.max(0,d.top-d.cap),date=shortDate(i),number=date.split('/')[1];
+   const text=`${when(i)}，${coverage[i]?'协作床可用':'协作床不可用'}，需求 P90 为 ${d.top} 张，可用 ${d.cap} 张，缺口 ${gap} 张。点击查看病区`;
+   return `<button class="${gap?'short':d.need?'needs':''} ${coverage[i]?'':'off'}" data-what="inspectday-${i}" aria-label="${text}" title="${text}">${!i||number==='1'?date:number}</button>`;
+ }).join('');
+ return `<section class="bridge reserve">
+ <div class="between"><div class="resTitle"><h3>协作床位日历</h3><span>可用 ${open.length} 天　预留 ${reserved} 床日　有协作需求 ${need.length} 天</span></div>
+ <button class="plain" data-what="calendar">调整可用日期 ${icon('chev',14)}</button></div>
+ <div class="dateStrip">${cells}</div>
+ <div class="calKey"><span><i></i>有协作需求，单日 P90 无缺口 ${need.length-over.length} 天</span><span><i></i>单日 P90 有缺口 ${over.length} 天</span>${open.length<28?'<span><i></i>协作床不可用</span>':''}<small>点选日期查看三维病区</small></div>
+ </section>`;
+}
+function calendarBody(){
+ const dates=calendarDraft,opt=findPlan(dates),p=opt.best;
+ const {open,need,over,reserved}=coverageInfo(p,dates);
+ const full=forecast(2,p.pair,stay,p.flex);
+ const saved=p.flex*fullCoverage.length-reserved;
+ const range=fullCoverage.map((on,i)=>`<button data-what="avail-${i}" aria-pressed="${dates[i]}" aria-label="${when(i)} 协作床可用"><b>${shortDate(i)}</b><small>${dates[i]?'可用':'停用'}</small></button>`).join('');
+ return `<div class="calEdit">
+ <div class="between"><b>2027 年 4 月 5 日至 5 月 2 日</b><span class="sub">模拟数据</span></div>
+ <div class="calPresets"><button class="btn" data-what="calset-all">全期可用</button><button class="btn" data-what="calset-week">仅周一至周五</button><button class="btn" data-what="calset-need" ${!p.flex?'disabled':''}>仅保留需求日</button></div>
+ <div class="calGrid">${[...week,'周六','周日'].map(d=>`<span>${d}</span>`).join('')}${range}</div>
+ <p class="calHelp">点选日期可切换状态。「仅保留需求日」从已选日期中筛出模拟需求曾超过 48 张床的日期。筛选和复算使用同一批模拟数据，未核实跨日占床和护理安排。</p>
+ <section class="calPreview ${p.ok?'':'failed'}" aria-live="polite">
+ <div class="between"><b>${opt.count} / ${opt.candidates.length} 种组合达标</b><strong>${open.length} 天可用</strong></div>
+ <p>${p.ok?'优选方案':'最低缺口方案'} · ${pairText(p.pair)}入院，${p.flex?`可用日预留 ${p.flex} 张`:'不预留协作床'}。累计缺口未超限 ${p.passed} 次，达标要求至少 450 次。</p>
+ <div class="calStats"><div>预留床日<b>${reserved}</b></div><div>累计缺口 P90<b>${p.p90} 床日</b></div><div>单日 P90 缺床<b>${over.length} 天</b></div></div>
+ <p>${p.flex?(saved?`同一入院安排和床数下，较全期少预留 ${saved} 床日，累计缺口 P90 ${full.p90===p.p90?'不变':`由 ${full.p90} 增至 ${p.p90} 床日`}。`:`共 ${need.length} 天出现过超出本科床位的模拟需求。`):'当前方案仅使用手外科 48 张床。'}</p>
+ </section>
+ <div class="dialogactions"><button class="btn" data-what="close">取消</button><button class="btn primary" data-what="applycal">应用至预测与比选 ${icon('go',15)}</button></div></div>`;
+}
+function changeCalendar(type,arg){
+ const pos=popup.scrollTop;
+ if(type==='avail')calendarDraft[Number(arg)]=!calendarDraft[Number(arg)];
+ else if(arg==='need'){
+   const {curve}=coverageInfo(findPlan(calendarDraft).best,calendarDraft);
+   calendarDraft=calendarDraft.map((on,i)=>on&&curve[i].need>0);
+ }else calendarDraft=fullCoverage.map((_,i)=>arg==='all'||i%7<5);
+ popup.querySelector('.dialogbody').innerHTML=calendarBody();
+ popup.querySelector(`[data-what="${type}-${arg}"]`)?.focus({preventScroll:true});
+ popup.scrollTop=pos;
 }
 function showRules(){
  show('方案比选规则',`<p>增配团队和手术时段后，年手术上限为 312 例。满负荷期按每周新增 2 例入院测算，4 周共 8 例。</p><h3>入院日期与预留床位组合</h3>
  <p>两例患者可在同一天或分两天入院。若周一至周五均可安排，共有 15 种组合。每种入院安排均从不预留协作床开始，逐张增加至设定上限。各方案使用同一组 500 次模拟结果。</p>
  <h3>排序依据</h3><p>优先满足缺口 P90 上限，再按协作床数从少到多、平均缺口由低到高排序。如果均未达标，先找 P90 最低的组合，再比较平均缺口和预留床数。显示数值保留一位小数，排序使用未舍入值。</p>
- <p>床日缺口按日累计。例如，连续 3 天每天缺 2 张床，累计缺口为 6 床日。P90 表示 500 次模拟结果从小到大排序后的第 450 个值。</p>
- <div class="hint">只比较可调整的计划入院。床位代表容量假设，未核对借出科室负担和质量条件前不能直接用于排班或收治。</div>`);
+ <h3>协作床位日历</h3><p>日历显示上方方案的结果。500 次模拟中至少一次需求超过本科 48 张床的日期，计为有协作需求。其中，绿色表示当日需求 P90 未超过可用床位，橙色表示超过可用床位。斜纹表示当天无法提供协作床。预留床日按可用天数乘以每日预留床数计算。更改日期后，所有组合按新条件重算。协作床全期不可用时仅比较不借床的安排。</p><p>床日缺口按日累计。例如，连续 3 天每天缺 2 张床，累计缺口为 6 床日。P90 表示 500 次模拟结果从小到大排序后的第 450 个值。</p>
+ <div class="hint">仅比较可调整的计划入院。未模拟逐人连续占床、护理排班或借出病区自身需求。须核实科室负担与收治条件，不能直接用于排班或收治。</div>`);
 }
 function allOptions(){
  const opt=findPlan();
@@ -1540,8 +1669,9 @@ function statement(publicCopy=external){
  ]:[
   ['全院及手外科床位使用情况',snapshot],
   ['手外科建设成果',resultText(f)+`${f.counts.pending?f.counts.pending+" 条关联待核对。":"关联核对已完成。"}覆盖率反映资料完整性，不代表治疗效果。`],
-  ['所选方案床位需求',`${plans[plan].name}，年度投入 ${plans[plan].fee} 万元，年手术上限 ${plans[plan].annual} 例。${plan===2?`每周新增 2 例，${pairText(pairNow())}入院，每例占床 ${stay} 天。`:'入院量维持不变。'}${flex?`预留 ${flex} 张协作床`:'未预留协作床'}。28 天平均缺口 ${x.gap} 床日，P90 为 ${x.p90} 床日。`],
+  ['所选方案床位需求',`${plans[plan].name}，年度投入 ${plans[plan].fee} 万元，年手术上限 ${plans[plan].annual} 例。${plan===2?`每周新增 2 例，${pairText(pairNow())}入院，每例占床 ${stay} 天。`:'入院量维持不变。'}${flex?`在 ${coverage.filter(Boolean).length} 个可用日每天预留 ${flex} 张协作床`:'未预留协作床'}。28 天平均缺口 ${x.gap} 床日，P90 为 ${x.p90} 床日。`],
   ['扩容方案比选 · 年手术上限 312 例',configText()+`比较 ${opt.candidates.length} 种组合。`+optionText(opt)],
+  ['协作床位日历 · 比选结果',calendarText(opt.best)],
   ['院务会待议事项',opt.best.ok?`医务科与手术麻醉科核对每周新增 2 例的时段和人员。护理部与病区核实${opt.best.flex?` ${opt.best.flex} 张协作床的预留安排及护理人力`:'高峰期人员配置'}。如开展试行，运营部门在 4 周后复核实际床位缺口、延期例数及对借出科室的影响。`:'当前约束内没有达标方案。医务科先核对可调整的入院日，护理部与病区确认协作余量，再交运营部门复算。暂不据此安排扩容。']
  ];
  const provenance=publicCopy?'统计截止 2027 年 4 月 4 日。资料来自虚构的手术执行记录、康复评估表和结题登记，仅供演示。':'手术、康复评估及结题记录均为模拟数据。预测期为 2027 年 4 月 5 日至 5 月 2 日。基于 420 天模拟历史数据推演 500 次，P90 为累计床位缺口的第 90 百分位数。年手术上限为理论值。';
@@ -1583,11 +1713,11 @@ function render(){
  $('next').innerHTML=(page===5?'汇报摘要':chapters[page+1])+icon('go');
  if(!paper){control();build();later()}
 }
-function go(n){
+function go(n,inspect=null){
  if(!chapters[n])return;
  stop();cancelAnimationFrame(anim);
  page=n;focusOps=-1;previewOps=false;
- if(n>=3){tower='A';floor=7;day=null}
+ if(n>=3){tower='A';floor=7;day=n===4?inspect:null}
  focusRoom=false;room=0;
  resetView();render();
  try{window.history.replaceState(null,'','#'+slugs[page])}catch{}
@@ -1613,14 +1743,14 @@ function method(){
 function compare(){
  const alternatives=[[0,false,0],[1,false,0],[2,false,0],[2,true,0],[2,true,2],[plan,pairNow(),flex]];
  const rows=alternatives.map(([p,s,f],i)=>{
-  const r=forecast(p,s,stay,f);
-  return `<tr class="${i===5?'selected':''}"><td>${i===5?'当前设置':p===2?`扩容 · ${s?'分日':'集中'}`:plans[p].name}</td><td>${f}</td><td>${r.days}</td><td>${r.gap}</td><td>${r.p90}</td></tr>`;
+  const r=forecast(p,s,stay,f,coverage);
+  return `<tr class="${i===5?'selected':''}"><td>${i===5?'当前设置':p===2?`扩容 · ${s?'分日':'集中'}`:plans[p].name}</td><td>${coverage.some(Boolean)?f:0}</td><td>${r.days}</td><td>${r.gap}</td><td>${r.p90}</td></tr>`;
  }).join('');
- const other=forecast(2,true,stay,2);
+ const other=forecast(2,true,stay,2,coverage);
  const direct=forecast(2,false,stay,0);
- show('各方案床位缺口对照',`<h3>同一组 500 次推演 · 未来 28 天</h3><p>使用每例占床 ${stay} 天的假设。各方案使用同一批需求波动，最后一行保留当前设置。</p><table><thead><tr><th>方案</th><th>协作床</th><th>超容天数¹</th><th>缺口床日¹</th><th>P90²</th></tr></thead><tbody>${rows}</tbody></table><small>¹ 500 次的均值。² 28 天缺口床日的第 90 百分位。</small>
- <div class="hint"><b>扩容后年手术上限增加 72 例。</b>按扩容后每周集中新增 2 例试算，28 天平均缺口为 ${direct.gap} 床日。若分两天入院并预留 2 张协作床，模型结果为 ${other.gap} 床日。</div>
- <p>分日仅讨论可调整的计划入院。协作床需由护理部、病区和借出科室确认。人员资质、质量安全和对方损失尚未纳入。以上为虚构压力测试。</p>${cta('try','查看分日与协作床方案')}`);
+ show('各方案床位缺口对照',`<h3>同一组 500 次推演 · 未来 28 天</h3><p>每例占床 ${stay} 天。协作床按所选 ${coverage.filter(Boolean).length} 天计，其余日期为 0 张。各方案使用相同的需求数据。</p><table><thead><tr><th>方案</th><th>每日预留</th><th>超容天数¹</th><th>缺口床日¹</th><th>P90²</th></tr></thead><tbody>${rows}</tbody></table><small>¹ 500 次的均值。² 28 天缺口床日的第 90 百分位。</small>
+ <div class="hint"><b>扩容后年手术上限增加 72 例。</b>按扩容后每周集中新增 2 例试算，28 天平均缺口为 ${direct.gap} 床日。${coverage.some(Boolean)?'分两天入院并在可用日预留 2 张协作床':'协作床全期不可用，改为分两天入院'}，平均缺口为 ${other.gap} 床日。</div>
+ <p>分日仅讨论可调整的计划入院。协作床需由护理部、病区和借出科室确认。人员资质、质量安全和对方损失尚未纳入。以上为虚构压力测试。</p>${cta('try',coverage.some(Boolean)?'查看分日与协作床方案':'查看分日入院方案')}`);
 }
 function notes(){
  const r=total(allFloors),hand=towers.A[7],x=chosenPlan();
@@ -1629,8 +1759,8 @@ function notes(){
  <h3>02　住院床位分布</h3><p>全院 16 个病区共开放 ${r.capacity} 张床位，其中外科楼 ${total(towers.A).capacity} 张。手外科位于外科楼 8 层。</p>
  <h3>03　手外科床位使用情况</h3><p>${clocks[time]}，手外科 12 间病房共开放 ${hand.capacity} 张床位，在床 ${hand.used} 张，可用 ${hand.free} 张，周转中 ${hand.turn} 张。</p>
  <h3>04　手外科建设成果</h3><p>${resultText(chosen())}覆盖率反映评估记录的完整性，不能据此判断康复效果。</p>
- <h3>05　手外科床位需求预测</h3><p>${plans[plan].name}，年手术上限为 ${plans[plan].annual} 例。${plan===2?`满负荷期按每周新增 2 例、${pairText(pairNow())}入院测算，每例住院 ${stay} 天。`:'预计入院量不变。'}${flex?`预留 ${flex} 张协作床`:'未预留协作床'}，28 天平均缺口为 ${x.gap} 床日，P90 为 ${x.p90} 床日。</p>
- <h3>06　入院安排与协作床位测算</h3><p>按年手术上限 312 例测算。${optionText(opt)}${opt.best.flex?'协作床位须经借出科室确认。':''}</p>
+ <h3>05　手外科床位需求预测</h3><p>${plans[plan].name}，年手术上限为 ${plans[plan].annual} 例。${plan===2?`满负荷期按每周新增 2 例、${pairText(pairNow())}入院测算，每例住院 ${stay} 天。`:'预计入院量不变。'}${flex?`在 ${coverage.filter(Boolean).length} 个可用日每天预留 ${flex} 张协作床`:'未预留协作床'}，28 天平均缺口为 ${x.gap} 床日，P90 为 ${x.p90} 床日。</p>
+ <h3>06　入院安排与协作床位测算</h3><p>按年手术上限 312 例测算。${optionText(opt)}${calendarText(opt.best)}</p>
  <div class="hint">以上为模拟数据。对外使用前须经院方核实并替换为正式数据。</div>${goLink('method','查看数据与模型')}`);
 }
 function fullLabel(){
@@ -1641,6 +1771,7 @@ function act(a){
  if(!a)return;
  if(timer&&a!=='play'){stop();control()}
  const [type,arg]=a.split('-'),n=Number(arg);
+ if(type==='avail'||type==='calset'){changeCalendar(type,arg);return}
  if(popup.open)popup.close();
  switch(type){
  case 'map':case 'unit':
@@ -1670,13 +1801,15 @@ function act(a){
  case 'weekday':
    if(enabled.includes(n)&&enabled.length===1)break;
    enabled=enabled.includes(n)?enabled.filter(i=>i!==n):[...enabled,n].sort();render();break;
- case 'resetopt':stay=6;enabled=[0,1,2,3,4];ceiling=4;limit=2;render();break;
+ case 'resetopt':coverage=fullCoverage;stay=6;enabled=[0,1,2,3,4];ceiling=4;limit=2;render();break;
  case 'rules':showRules();break;
  case 'alloptions':allOptions();break;
- case 'simulate':{
-   const pick=findPlan().candidates[n];
+ case 'calendar':calendarDraft=coverage.slice();show('协作床可用日期',calendarBody());break;
+ case 'applycal':coverage=calendarDraft;calendarDraft=null;if(!coverage.some(Boolean))flex=0;render();break;
+ case 'inspectday':case 'simulate':{
+   const pick=findPlan().candidates[type==='inspectday'?0:n];
    const [a,b]=pick.pair;
-   customPair=a===0&&(b===0||b===4)?null:pick.pair;spread=b===4;flex=pick.flex;plan=2;go(4);break;
+   customPair=a===0&&(b===0||b===4)?null:pick.pair;spread=b===4;flex=pick.flex;plan=2;go(4,type==='inspectday'?n:null);break;
  }
  case 'summary':if(page===0)opsReport();else summary();break;
  case 'audience':external=!!n;summary();break;
@@ -1692,10 +1825,10 @@ function act(a){
  case 'ward':go(2);break;
  case 'station':show('病区护士站','<p>病区开放床位已计入在床、可用和周转中三类。图内不展示任何患者信息。</p>');break;
  case 'room':
-   if(page===4){show('高需求情景',`<p>${when(day)}的需求中位数为 ${result.curve[day].mid} 床，P90 为 ${result.curve[day].top} 床。颜色按床位数顺序填充，用于展示压力，不指向具体病房的实际安排。</p>${goLink('method','预测依据')}`);break}
+   if(page===4){show('高需求情景',`<p>${when(day)}的需求中位数为 ${result.curve[day].mid} 床，P90 为 ${result.curve[day].top} 床。本科与协作病区当日可用 ${result.curve[day].cap} 张。床位颜色标示容量，不对应具体病房的收治安排。</p>${goLink('method','预测依据')}`);break}
    room=n;focusRoom=true;render();break;
  case 'flex':case 'compare':compare();break;
- case 'try':plan=2;customPair=null;spread=true;flex=2;day=null;render();break;
+ case 'try':plan=2;customPair=null;spread=true;flex=coverage.some(Boolean)?2:0;day=null;render();break;
  case 'spread':customPair=null;spread=!!n;render();break;
  case 'day':day=n;render();break;
  case 'prior':day=(day+27)%28;render();break;

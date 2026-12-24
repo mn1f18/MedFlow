@@ -334,6 +334,53 @@ body.operations,body.spatial{background:#091726}
  .calPreview{padding:10px}.calStats{font-size:11px}.calStats b{font-size:16px}
  .calPreview .between{font-size:13px}.calEdit .dialogactions{gap:5px}
 }
+.kicker .trail{display:inline-flex;gap:5px;align-items:center;letter-spacing:.03em}
+.trail button{color:inherit;pointer-events:auto;padding:5px 1px;margin:-5px 0}
+.trail button:hover{color:white;text-decoration:underline;text-underline-offset:3px}
+.trail svg{opacity:.66}
+.nav{position:relative}
+.nav .on:before{display:none}
+.nav .marker{pointer-events:none;position:absolute;top:0;left:0;background:#008778;height:3px;border-radius:3px}
+:is(.operations,.spatial) .nav .marker{background:#61ebd6}
+@media(prefers-reduced-motion:no-preference){
+ .nav .marker{transition:transform .32s cubic-bezier(.21,.76,.25,1),width .32s,background-color .22s}
+ .nav button,.nav button span,.reviewtime button,.seg button,.flowbtn{transition:color .2s,background-color .2s,border-color .2s}
+}
+.scene canvas.previousScene{position:absolute;inset:0;pointer-events:none}
+.scene canvas{filter:none}
+.pin{top:0;left:0;will-change:translate;transition:opacity .15s,background .16s,border-color .16s}
+.projection{position:absolute;right:4.5%;top:68px;z-index:2}
+.projection button{background:#102c42e8;color:#c4eafa;border:1px solid #366078;padding:6px 13px;border-radius:8px;font-size:13px}
+.projection button:hover,.projection button[aria-pressed=true]{color:#99ffef;background:#164148}
+@media(max-width:810px){.projection{top:16px;right:14px}.projection button{font-size:11px;padding:4px 9px}}
+@media(prefers-reduced-motion:no-preference){
+ .bararea u,.plot button i,.fl u,.historybar i,.strip i{transition:width .24s ease,height .2s ease,background-color .2s ease,flex .22s ease}
+ .bararea s{transition:left .2s ease}
+ .dateStrip button,.week button,.rooms button,.fl,.optr{transition:background-color .16s,color .16s,border-color .16s}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+.spatial .stage .pin.mapRoom,.stage .pin.mapRoom{transform:translate(-50%,-50%);background:#154254ec;color:#e7fbff;border:1px solid #99bfc7;padding:3px 9px;font-size:12px;border-radius:5px;box-shadow:0 2px 6px #13344f29}
+.pin.mapRoom:before,.pin.mapRoom:after{display:none}
+.spatial .stage .pin.mapRoom.picked,.spatial .stage .pin.mapRoom:hover{color:white;background:#007d78;border-color:#8effec}
+.traceGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0 20px}
+.traceGrid button{display:grid;gap:6px;text-align:center;padding:11px 5px;border:1px solid var(--stroke);border-radius:9px;font-size:13px}
+.traceGrid button[aria-pressed=true],.traceGrid button:hover{border-color:#149687;background:#edf9f7}
+.traceGrid .dots{display:flex;gap:3px;justify-content:center}
+.traceGrid i{display:block;width:15%;height:12px;border-radius:3px}
+.traceRows button{width:100%;display:grid;grid-template-columns:18% 33% 1fr 15px;align-items:center;text-align:left;border-top:1px solid var(--stroke);padding:10px 0;font-size:13px}
+.traceRows button:hover{background:#eef8f7}
+.histCount{display:grid;grid-template-columns:75px 1fr 75px;gap:13px;align-items:center;margin-top:8px;font-size:13px}
+.histCount i{height:12px;border-radius:3px;background:#147f79}
+.histCount .over{background:#d68837}
+.histCount b{text-align:right}.histCount span{color:#486377}.histCount+div.split{border-top:1px dashed #dd9b54;padding-top:9px}
+.histTop{background:#eef6f8;padding:15px;border-radius:10px;margin:12px 0}
+.histTop b{font-size:16px}.histTop p{font-size:13px;margin:2px 0 0}
+@media(max-width:810px){
+ .spatial .stage .pin.mapRoom{font-size:10px;padding:2px 5px}
+ .traceGrid{gap:3px}.traceGrid button{font-size:11px;padding:8px 0}.traceRows button{font-size:11px}
+ .forecast h2{font-size:16px}.forecast .plain{font-size:11px;gap:2px}
+ .histCount{font-size:12px;grid-template-columns:54px 1fr 55px;gap:6px}
+}
 </style>
 </head>
 <body>
@@ -348,6 +395,7 @@ body.operations,body.spatial{background:#091726}
   <div class="intro" id="intro"></div>
   <svg id="flows" aria-hidden="true"></svg><div class="callouts" id="pins"></div>
   <div class="caption" id="caption"></div><div class="clock flex" id="clock"></div><div id="overlay"></div>
+  <div id="projection" class="projection" hidden><button data-what="projection" aria-pressed="false">平面图</button></div>
   <div class="viewtools flex">
    <button class="ico" data-what="left" data-i="rotate" aria-label="旋转视角" title="旋转视角"></button>
    <button class="ico" data-what="minus" data-i="minus" aria-label="缩小" title="缩小"></button>
@@ -527,21 +575,46 @@ function forecast(plan,spread,stay,flex,coverage=fullCoverage){
  const index=maxGap>0?curve.findIndex(r=>r.top-r.cap===maxGap):curve.findIndex(r=>r.top===peak);
  return {inc,cap,curve,peak,index,gap:round(mean(lack)),p90:quant(lack,.9),days:round(mean(days)),chance:round(lack.filter(n=>n>0).length/5)};
 }
+// 同一天、同一组需求路径。切分点取当天实际计入的模拟容量。
+function demandDistribution(prediction,index){
+ const {cap}=prediction.curve[index],bins=new Map();
+ for(const value of daily[index].series){
+   const beds=value+prediction.inc[index];
+   bins.set(beds,(bins.get(beds)||0)+1);
+ }
+ const rows=[...bins].sort((a,b)=>a[0]-b[0]).map(([beds,count])=>({beds,count,gap:Math.max(0,beds-cap)}));
+ const over=sum(rows.filter(r=>r.gap).map(r=>r.count));
+ return {cap,rows,over,total:samples.length,shortage:sum(rows.map(r=>r.gap*r.count))/samples.length};
+}
+const bedHistory=clocks.map((_,i)=>replay(i));
 // 比较固定扩容目标下的有界策略。只对可调整的计划入院做压力测试。
 const week=['周一','周二','周三','周四','周五'];
 const pairText=p=>p[0]===p[1]?week[p[0]]+'集中':week[p[0]]+'、'+week[p[1]];
+// 同一住院天数与可用日历下，切换工作日、床位上限或目标不必重跑 500 条路径。
+const scenarioMemo=new Map();
 function optimize(stay,enabled,ceiling,limit,coverage=fullCoverage){
+ const key=stay+'|'+coverage.map(Number).join('');
+ if(!scenarioMemo.has(key)){
+   if(scenarioMemo.size>=8)scenarioMemo.delete(scenarioMemo.keys().next().value);
+   scenarioMemo.set(key,new Map());
+ }
+ const cache=scenarioMemo.get(key);
  const allowed=week.map((_,i)=>i).filter(i=>enabled.includes(i));
  if(!allowed.length)throw new RangeError('至少保留一个工作日');
  const candidates=[];
  const capacityByCount=Array.from({length:(coverage.some(Boolean)?ceiling:0)+1},(_,k)=>capacities(k,coverage));
  for(let k=0;k<capacityByCount.length;k++)for(const a of allowed)for(const b of allowed){
    if(b<a)continue;
-   const pair=[a,b],inc=extraBeds(2,pair,stay);
-   const {lack,days}=shortage(inc,capacityByCount[k]);
-   const p90=quant(lack,.9),raw=mean(lack);
-   const passed=lack.filter(n=>n<=limit).length,withGap=lack.filter(n=>n>0).length;
-   candidates.push({pair,flex:k,p90,raw,gap:round(raw),days:round(mean(days)),ok:p90<=limit,passed,withGap});
+   const id=k*25+a*5+b,pair=[a,b];
+   if(!cache.has(id)){
+     const {lack,days}=shortage(extraBeds(2,pair,stay),capacityByCount[k]);
+     const raw=mean(lack),p90=quant(lack,.9),withGap=lack.filter(n=>n>0).length;
+     cache.set(id,{lack,stats:{raw,p90,gap:round(raw),days:round(mean(days)),withGap}});
+   }
+   const {lack,stats}=cache.get(id);
+   let passed=0;
+   for(const n of lack)if(n<=limit)passed++;
+   candidates.push({pair,flex:k,...stats,ok:stats.p90<=limit,passed});
  }
  // 达标先少占协作床，未达标先降尾部缺口。相同指标时保留工作日枚举顺序。
  candidates.sort((a,b)=>Number(b.ok)-Number(a.ok)||(a.ok?a.flex-b.flex||a.raw-b.raw||a.p90-b.p90:a.p90-b.p90||a.raw-b.raw||a.flex-b.flex));
@@ -639,9 +712,16 @@ let coverage=fullCoverage,calendarDraft=null;
 const pairNow=()=>customPair|| (spread?[0,4]:[0,0]);
 const chosen=()=>evidence(year,wide,reviews[year]);
 const seriesNow=()=>periods.map(y=>evidence(y,wide,reviews[y]));
-const chosenPlan=()=>forecast(plan,pairNow(),stay,flex,coverage);
+const baseForecast=forecast(0,false,6,0);
+let lastForecast;
+function chosenPlan(){
+ const pair=pairNow(),key=[plan,...pair,stay,flex,coverage.map(Number).join('')].join('/');
+ if(lastForecast?.key!==key)lastForecast={key,value:forecast(plan,pair,stay,flex,coverage)};
+ return lastForecast.value;
+}
 const findPlan=(dates=coverage)=>optimize(stay,enabled,ceiling,limit,dates);
 const inReport=()=>page===3||page===5;
+let lastPage=-1;
 const currentFloor=()=>towers[tower][floor];
 let tickOps=8,focusOps=-1,relief=[],delay=1,showFlows=true,previewOps=false,frameOps=4,baseOps=false;
 const nowOps=()=>operations(tickOps);
@@ -651,9 +731,12 @@ function displayOps(){
  return (baseOps?nowOps():trial()).map((d,i)=>({...d,q:d.path[frameOps],level:alarm(d.path[frameOps],i),history:d.path.slice(0,frameOps+1)}));
 }
 const T=window.THREE,host=$('scene');
-let renderer,scene,cam,group,ray,geos,material,objects,labels=[],batch,stageReady=false,dirty=false;
+let renderer,scene,cam,group,ray,geos,material,objects,labels=[],batch,stageReady=false;
 let sky,keyLight,buildMat,litMat,haloMap,cityLED;
-let yaw=.49,pitch=.56,zoom=1,anim=0;
+let yaw=.49,pitch=.56,zoom=1,panX=0,panZ=0,planView=false;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const scenes=new Map(),motions=new Map();
+let frameId=0,viewKey='',viewGoal=null,shiftX=0,shiftY=0;
 const white=0xf6fcff,stone=0xd6e3e9,glass=0x73a6bd,dark=0x326682,sea=0x008d85,wood=0xd5ad84;
 function init(){
  if(!T)return;
@@ -688,7 +771,8 @@ function init(){
 function shape(x,y,z,w,h,d,c,action='',type='box',angle=0){
  batch[type].push({x,y,z,w,h,d,c,action,angle});
 }
-function combine(){
+function emptyBatch(){return {box:[],round:[],leaf:[],cone:[],light:[],ring:[]}}
+function combine(target=group){
  const obj=new T.Object3D();
  for(const [k,rows] of Object.entries(batch)){
   if(!rows.length)continue;
@@ -696,17 +780,52 @@ function combine(){
   m.castShadow=m.receiveShadow=k!=='light';
   rows.forEach(({x,y,z,w,h,d,c,action,angle},i)=>{
    obj.position.set(x,y,z);obj.scale.set(w,h,d);obj.rotation.set(0,angle,0);obj.updateMatrix();
-   m.setMatrixAt(i,obj.matrix);m.setColorAt(i,new T.Color(c));
+   const dynamic=typeof c==='function',color=dynamic?c():c;
+   m.setMatrixAt(i,obj.matrix);m.setColorAt(i,new T.Color(color));
+   if(dynamic)group.userData.paint.push({mesh:m,index:i,get:c,color});
   });
-  if(k==='light')cityLED=m;
-  m.userData.actions=rows.map(r=>r.action);group.add(m);objects.push(m);
+  if(k==='light'&&group.userData.beacons)cityLED=m;
+  m.userData.actions=rows.map(r=>r.action);target.add(m);objects.push(m);
  }
- renderer.shadowMap.needsUpdate=true;
+ batch=emptyBatch();
 }
+function layer(){
+ const part=new T.Group();group.add(part);combine(part);return part;
+}
+// 床位、房间与候诊标志只改实例颜色，连点时从当前颜色接续。
+function repaint(immediate){
+ const updates=[];
+ for(const record of group.userData.paint){
+   const c=record.get(),{mesh,index}=record;
+   if(c===record.color&&!record.changing)continue;
+   const start=new T.Color();
+   mesh.getColorAt(index,start);
+   updates.push({record,start,end:new T.Color(c)});
+   record.color=c;record.changing=true;
+ }
+ if(!updates.length)return;
+ const color=new T.Color();
+ animate('paint',immediate?0:165,k=>{
+   for(const {record,start,end} of updates){
+     record.mesh.setColorAt(record.index,color.lerpColors(start,end,k));
+     record.mesh.instanceColor.needsUpdate=true;
+     record.changing=k<1;
+   }
+ });
+}
+let pinCursor=0;
 function pin(x,y,z,title,sub,action,style=''){
- const el=document.createElement('button');el.className='pin '+style;el.dataset.what=action;
- el.innerHTML=title+(sub?`<small>${sub}</small>`:'');$('pins').appendChild(el);
- labels.push({v:new T.Vector3(x,y,z),el});
+ let label=labels[pinCursor++];
+ if(!label){
+   label={v:new T.Vector3(),el:document.createElement('button')};
+   labels.push(label);$('pins').appendChild(label.el);
+ }
+ const {el,v}=label,html=title+(sub?`<small>${sub}</small>`:'');
+ v.set(x,y,z);
+ if(el.dataset.what!==action||label.html!==html||el.className!=='pin '+style){
+   el.dataset.what=action;el.className='pin '+style;
+   el.innerHTML=html;label.html=html;label.measured=false;
+ }
 }
 function sign(x,y,z,scale,action=''){
  shape(x,y,z,scale,scale*.32,.18,white,action);
@@ -718,8 +837,8 @@ function halo(x,y,z,size,color,intensity=.68){
  m.position.set(x,y,z);m.scale.set(size,size,1);m.userData.transient=true;group.add(m);return m;
 }
 function letters(text,x,y,z,w,h,color='#e8fffb',floor=false){
- const cv=document.createElement('canvas');cv.width=1024;cv.height=256;
- const p=cv.getContext('2d');p.font='bold 176px "PingFang SC","Microsoft YaHei",sans-serif';p.textBaseline='middle';p.textAlign='center';p.fillStyle=color;p.fillText(text,512,134,980);
+ const cv=document.createElement('canvas');cv.width=512;cv.height=128;
+ const p=cv.getContext('2d');p.font='bold 88px "PingFang SC","Microsoft YaHei",sans-serif';p.textBaseline='middle';p.textAlign='center';p.fillStyle=color;p.fillText(text,256,67,490);
  const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;
  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}));
  m.position.set(x,y,z);if(floor)m.rotation.x=-Math.PI/2;m.userData.transient=true;group.add(m);
@@ -915,7 +1034,6 @@ function refreshCampus(){
    for(const lamp of lamps){lamp.visible=!!data[i].level;lamp.material.color.copy(c)}
  }
  cityLED.instanceColor.needsUpdate=true;
- labels=[];$('pins').replaceChildren();
  for(const i of [0,1,3,4]){
    const [x,y,z]=campusPoints[i],s=stations[i],q=data[i];
    pin(x,y,z,`<i style="--dot:${signal[q.level]}"></i>${s.label}`,`${q.q} ${s.unit}${['候诊','待检','','待转运','待周转'][i]}`,'unit-'+i,'geo level'+q.level);
@@ -929,8 +1047,7 @@ function refreshCampus(){
 function department(){
  const i=focusOps,action='signal-'+i,clinic=i===0,ct=i===1,rx=i===2,transport=i===3,or=i===4;
  const n=[6,3,4,2,3][i],unit=32/n;
- const item=displayOps()[i],s=stations[i];
- const shade=[0x00a89c,0xdd8d30,0xe35442][item.level];
+ const s=stations[i];
  const box=(x,y,z,w,h,d,c,t='box')=>shape(x,y,z,w,h,d,c,action,t);
  box(0,-.59,0,38,1.18,24,0x526f90);
  lit(0,-.81,0,38.14,.11,24.12,0x63e5d6);
@@ -1017,10 +1134,12 @@ function department(){
        box(x+dir*.41,1.56,z-.31,.22,.24,.69,0xd7a790);
      }
    };
-   for(let k=0;k<Math.min(20,item.q);k++){
+   combine();
+   for(let k=0;k<20;k++){
      const index=k*7%20;
      sitter((index%10<5?-12:9.5)+(index%5-2)*1.3,index<10?4.45:7.02,index);
    }
+   group.userData.queue=layer();
  }
  // 低矮候诊座椅和分组的队列信息。座椅不代表患者。
  for(const z of [4.45,7.02])for(const a of [-12,9.5]){
@@ -1031,28 +1150,38 @@ function department(){
   }
  }
  box(-1.5,1.15,7.92,8.17,1.9,2.15,colors[i]);box(-1.5,2.14,7.92,8.4,.23,2.34,white);monitor(-2.72,7.66,2.75);
- for(let j=0;j<18;j++)box(-16.6+j*1.95,.24,10.67,1.57,.092,.31,j<Math.ceil(16*item.q/s.line[1])?shade:0x8eaabd);
+ for(let j=0;j<18;j++)box(-16.6+j*1.95,.24,10.67,1.57,.092,.31,()=>j<Math.ceil(16*group.userData.item.q/s.line[1])?[0x00a89c,0xdd8d30,0xe35442][group.userData.item.level]:0x8eaabd);
+}
+function refreshDepartment(){
+ const i=focusOps,s=stations[i],action='signal-'+i,item=group.userData.item=displayOps()[i];
+ for(const m of group.userData.queue?.children||[]){
+   const count=m.instanceMatrix.count/20*Math.min(20,item.q);
+   if(count!==m.count){m.count=count;m.boundingSphere=null;renderer.shadowMap.needsUpdate=true}
+ }
  pin(0,3.3,7.49,`<i style="--dot:${signal[item.level]}"></i>${s.name} ${item.q} ${s.unit}`,'预警依据',action,'geo level'+item.level);
 }
 function stack(){
+ const storeys=group.userData.storeys=[];
  const floors=towers[tower];
  shape(0,-.48,0,39,.62,19,0xbcd2de);
  shape(0,-.1,0,38.8,.23,18.8,0xe7f0f5);
+ combine();
  floors.forEach((f,i)=>{
-   const selected=i===floor,Y=i*2.47+(i>floor?6.8:i===floor?2.3:0),z=selected?3.7:0;
-   const action='level-'+i, tint=selected?0x10998d:0xc3d7e2;
-   shape(0,Y+.15,z,34,.35,13,selected?tint:0x829bb5,action);
-   shape(0,Y+.33,z,33.94,.14,12.92,selected?0x74d6c1:white,action);
-   if(selected){
+   const Y=0,z=0,action='level-'+i;
+   shape(0,Y+.15,z,34,.35,13,()=>floor===i?0x10998d:0x829bb5,action);
+   shape(0,Y+.33,z,33.94,.14,12.92,()=>floor===i?0x74d6c1:white,action);
+   const base=layer();
+   {
      for(let r=0;r<f.capacity/4;r++){
        const num=f.capacity/8,k=r%num,side=r<num?-1:1,x=(k-(num-1)/2)*31/num;
        shape(x,Y+.5,z+side*3.86,30/num,.18,4.46,0xd6f2eb,action);
        shape(x,Y+1.06,z+side*5.96,31/num,1.18,.18,0x029487,action);
        shape(x-15.5/num,Y+.94,z+side*3.86,.16,.91,4.51,white,action);
-       for(let j=0;j<4;j++)shape(x+(j-1.5)*.94,Y+.82,z+side*4,.69,.48,1.94,colors[f.states[r*4+j]],action);
+       for(let j=0;j<4;j++)shape(x+(j-1.5)*.94,Y+.82,z+side*4,.69,.48,1.94,()=>colors[f.states[r*4+j]],action);
      }
-     pin(10,Y+1.38,z+4.7,(i+1)+'F · '+f.dept,f.capacity+' 床 · 进入病区','ward','hot');
-   }else{
+   }
+   const inside=layer();
+   {
      shape(0,Y+1.28,z,33.1,1.78,12,0x203f61,action);
      lit(0,Y+.44,z,33.89,.068,12.85,tower==='A'?0x6cc6ca:0x7ca7d5,action);
      for(let j=-14;j<=14;j+=2)for(const d of [-1,1]){
@@ -1066,6 +1195,7 @@ function stack(){
      lit(-11.34,Y+1.25,z+6.28,.09,1.95,.08,tower==='A'?0x63efdb:0x96cdfa,action);
      if(i===floors.length-1)medCross(-10,Y+1.25,z+6.36,1.44,0x6dffda,action);
    }
+   storeys.push({base,inside,shell:layer(),height:0,amount:0});
  });
  const y=floors.length*2.47+6.72;
  shape(0,y,0,34.4,.38,13.2,pale);
@@ -1077,9 +1207,10 @@ function stack(){
    shape(3+i*2.7,y+.63,0,2.28,1.02,2.4,stone);
    shape(3+i*2.7,y+1.17,0,1.94,.08,1.94,glass,'','round');
  }
+ group.userData.roof=layer();
 }
 function bed(x,z,side,state,action){
- const c=colors[state];
+ const c=()=>colors[state()];
  shape(x,.47,z,1.06,.26,2.23,0x91b3c4,action);
  shape(x,.68,z,1.08,.27,2.27,white,action);
  shape(x,.86,z-side*.29,1.07,.18,1.61,c,action);
@@ -1095,8 +1226,7 @@ function bed(x,z,side,state,action){
 }
 function ward(){
  const f=currentFloor(), count=f.capacity/8,width=count*7.5, isPlan=page===4;
- const demand=isPlan?result.curve[day].top:0;
- const extra=isPlan?result.curve[day].cap-48:0;
+
  shape(0,-.55,0,width+1.3,.94,20,0xafc8d4);
  shape(0,-.09,0,width+1.18,.2,19.87,white);
  shape(0,.02,0,width+.9,.075,4.95,0xd0e7ea);
@@ -1104,134 +1234,371 @@ function ward(){
    shape(0,.067,side*2.03,width,.035,.12,0x78c3be);
    for(let k=0;k<count;k++){
      const i=k+(side>0?count:0),x=(k-(count-1)/2)*7.5,z=side*5.95,action='room-'+i;
-     const active=focusRoom&&i===room&&!isPlan;
-     shape(x,.056,z,7.49,.1,7.16,active?0x90e1c6:0xe9eef1,action);
-     shape(x,.89,side*9.48,7.5,1.56,.21,active?sea:stone,action);
+     const active=()=>focusRoom&&i===room&&!isPlan;
+     shape(x,.056,z,7.49,.1,7.16,()=>active()?0x90e1c6:0xe9eef1,action);
+     shape(x,.89,side*9.48,7.5,1.56,.21,()=>active()?sea:stone,action);
      shape(x,1.69,side*9.48,7.48,.13,.3,white,action);
      shape(x,1.08,side*9.29,6.92,.37,.17,0x96c6cb,action);
      for(const a of [-1,1]){
        shape(x+a*3.72,.85,z,.14,1.55,7.14,white,action);
-       shape(x+a*2.54,.6,side*2.44,2.4,1.08,.17,active?sea:0xb5cfdc,action);
+       shape(x+a*2.54,.6,side*2.44,2.4,1.08,.17,()=>active()?sea:0xb5cfdc,action);
        shape(x+a*2.54,1.18,side*2.44,2.41,.12,.25,white,action);
        shape(x+a*1.29,1.04,side*2.44,.14,1.95,.25,0x83aebf,action);
      }
      for(let b=0;b<4;b++){
        const j=i*4+b,X=x+(b-1.5)*1.78;
-       const state=isPlan?(j<demand?0:1):f.states[j];
+       const state=()=>isPlan?(j<result.curve[day].top?0:1):f.states[j];
        bed(X,side*7.48,side,state,action);
        shape(X+.7,.62,side*8.41,.32,.96,.82,wood,action);
        shape(X+.7,1.14,side*8.41,.36,.15,.84,white,action);
-       shape(X,1.33,side*9.27,.46,.17,.16,state===0?sea:glass,action);
+       shape(X,1.33,side*9.27,.46,.17,.16,()=>state()===0?sea:glass,action);
      }
      shape(x-2.91,.67,side*3.51,1.04,1.14,1.62,0xb7d1dd,action);
      shape(x-2.91,1.3,side*3.51,1.2,.18,1.72,white,action);
-     if(active)pin(x,1.18,side*4.1,roomCode(i)+' 室','查看床位',action,'hot');
+
    }
  }
  shape(-width*.5-1.2,.6,0,3,1.25,4.5,0x13998d);
  shape(-width*.5-1.25,1.32,0,3.14,.22,4.69,white);
  for(const k of [-1,1])shape(-width*.5-.85,1.83,k*1.19,.2,.83,1.07,dark);
- if(!isPlan&&!focusRoom)pin(-width*.5-1,1.8,0,'护士站','', 'station','flat');
- if(extra){
-   shape(width/2+4,-.34,0,7,.72,9,stone);
-   shape(width/2+4,.05,0,6.78,.14,8.88,0xe5dcfc);
-   for(let i=0;i<extra;i++)bed(width/2+4+(i-(extra-1)/2)*1.48,0,-1,demand>48+i?3:1,'flex');
-   pin(width/2+4,1.4,0,'协作病区','预留 '+extra+' 床','flex','flat');
+ if(isPlan){
+   combine();
+   group.userData.wings=[];
+   for(let n=1;n<=4;n++){
+     shape(width/2+4,-.34,0,7,.72,9,stone);
+     shape(width/2+4,.05,0,6.78,.14,8.88,0xe5dcfc);
+     for(let i=0;i<n;i++)bed(width/2+4+(i-(n-1)/2)*1.48,0,-1,()=>result.curve[day].top>48+i?3:1,'flex');
+     const wing=layer();wing.visible=false;group.userData.wings.push(wing);
+   }
  }
+}
+function refreshStack(changed,entering){
+ const {storeys,roof}=group.userData,f=currentFloor();
+ // 自院区进入时先以整楼呈现。途中改选楼层会从当前高度接续，屋顶同步升降。
+ if(entering){
+   roof.position.y=-6.8;
+   storeys.forEach((part,i)=>{part.height=i*2.47;part.amount=0});
+ }
+ const roofStart=roof.position.y;
+ pin(10,0,0,(floor+1)+'F · '+f.dept,f.capacity+' 床 · 进入病区','ward','hot');
+ const tag=labels[0].v,selectedPart=storeys[floor];
+ const targets=storeys.map(({height,amount},i)=>({
+   height,amount,to:i*2.47+(i>floor?6.8:i===floor?2.3:0),open:Number(i===floor)
+ }));
+ function follow(){
+   tag.set(10,selectedPart.height+1.38,4.7+3.7*selectedPart.amount);
+ }
+ if(!changed&&group.userData.selected===floor){follow();return}
+ group.userData.selected=floor;
+ function lift(k){
+   roof.position.y=roofStart*(1-k);
+   storeys.forEach((part,i)=>{
+     const {base,inside,shell}=part,t=targets[i];
+     part.height=t.height+(t.to-t.height)*k;
+     part.amount=t.amount+(t.open-t.amount)*k;
+     base.position.set(0,part.height,3.7*part.amount);
+     inside.position.copy(base.position);shell.position.copy(base.position);
+     inside.scale.y=Math.max(.001,(part.amount-.25)/.75);
+     shell.scale.y=Math.max(.001,1-part.amount*1.85);
+     inside.visible=inside.scale.y>.01;shell.visible=shell.scale.y>.01;
+   });
+   follow();renderer.shadowMap.needsUpdate=true;
+ }
+ if(entering)lift(0);
+ animate('floors',entering?535:changed?0:395,lift);
+}
+function roomPoint(index){
+ const count=currentFloor().capacity/8;
+ return {x:(index%count-(count-1)/2)*7.5,z:index<count?-1:1};
+}
+// 只移动模拟协作区本身，缩减预留量时不会改变已有病区的空间位置。
+function showWing(extra,anchor){
+ const state=group.userData;
+ if(extra)labels[0].v.x=anchor+state.wings[extra-1].position.x;
+ if(extra===state.extra)return;
+ const wing=state.wings[(extra||state.extra)-1];
+ const current=state.wings.find(m=>m.visible);
+ state.extra=extra;
+ if(!wing)return;
+ const start=current?current.position.x:2.2,end=extra?0:2.2;
+ for(const model of state.wings)model.visible=model===wing;
+ const tag=extra?labels[0].v:null;
+ wing.position.x=start;
+ animate('wing',start===end?0:260,k=>{
+   wing.position.x=start+(end-start)*k;
+   if(tag)tag.x=anchor+wing.position.x;
+   wing.visible=!!extra||k<1;
+   renderer.shadowMap.needsUpdate=true;
+ });
+}
+function refreshWard(){
+ const width=currentFloor().capacity/8*7.5;
+ if(page===4){
+   const extra=result.curve[day].cap-48;
+   if(extra)pin(width/2+4,1.4,0,'协作病区','预留 '+extra+' 床','flex','flat');
+   showWing(extra,width/2+4);
+ }else if(planView){
+   for(let i=0;i<currentFloor().capacity/4;i++){
+     const {x,z}=roomPoint(i);
+     pin(x,.5,z*3.35,String(roomCode(i)),'','room-'+i,'mapRoom'+(focusRoom&&i===room?' picked':''));
+   }
+ }else if(focusRoom){
+   const {x,z}=roomPoint(room);
+   pin(x,1.18,z*4.1,roomCode(room)+' 室','床位变动','history-'+room,'hot');
+ }else pin(-width*.5-1,1.8,0,'护士站','', 'station','flat');
 }
 function drawFlows(w,h){
  const xy=([x,y,z])=>{const p=new T.Vector3(x,y,z).project(cam);return [(1+p.x)*w/2,(1-p.y)*h/2]};
- const svg=$('flows');
+ const svg=$('flows'),motion=!reduceMotion.matches;
  const [x,y]=xy([-20,10,10]);
- svg.innerHTML=[[1,0,'#70eeff'],[2,1,'#86ffce']].map(([index,k,c])=>{
-   const [X,Y]=xy(campusPoints[index]),bend=Math.min(87,Math.abs(x-X)*.52);
-   const d=`M${x},${y} Q${(x+X)/2},${Math.min(Y,y)-bend} ${X},${Y}`;
-   const dot=(r,t)=>`<circle r="${r}" fill="${c}" opacity="${r>3?.24:1}"><animateMotion dur="${t}s" repeatCount="indefinite" path="${d}"/></circle>`;
-   return `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-opacity=".13"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="5 4"/>`+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':dot(7,2.6-k*.4)+dot(3,2.6-k*.4));
- }).join('');
+ if(!svg.firstChild||svg.dataset.motion!==String(motion)){
+   svg.dataset.motion=String(motion);
+   svg.innerHTML=['#70eeff','#86ffce'].map((c,k)=>{
+     const dot=r=>`<circle r="${r}" fill="${c}" opacity="${r>3?.24:1}"><animateMotion dur="${2.6-k*.4}s" repeatCount="indefinite"><mpath href="#route${k}"/></animateMotion></circle>`;
+     return `<g><path id="route${k}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="5 4"/><use href="#route${k}" opacity=".16"/>${motion?dot(7)+dot(3):''}</g>`;
+   }).join('');
+ }
+ for(const k of [0,1]){
+   const [X,Y]=xy(campusPoints[k+1]),bend=Math.min(87,Math.abs(x-X)*.52);
+   const path=$('route'+k),d=`M${x},${y} Q${(x+X)/2},${Math.min(Y,y)-bend} ${X},${Y}`;
+   if(path.getAttribute('d')!==d)path.setAttribute('d',d);
+ }
+}
+// 所有镜头与楼层共用一条按需刷新队列。相同操作再次触发时替换目标，不排队。
+function later(){
+ if(stageReady&&!frameId&&!inReport())frameId=requestAnimationFrame(paintFrame);
+}
+function paintFrame(now){
+ frameId=0;
+ if(inReport())return;
+ for(const [id,m] of motions){
+   const t=reduceMotion.matches?1:Math.min(1,Math.max(0,(now-m.start)/m.ms));
+   m.apply(m.ease(t));
+   if(t===1)motions.delete(id);
+ }
+ draw();
+ if(motions.size)later();
+}
+function animate(id,ms,apply,ease=t=>t*t*(3-2*t)){
+ motions.delete(id);
+ if(!ms||!stageReady||reduceMotion.matches)apply(1);
+ else motions.set(id,{start:performance.now(),ms,apply,ease});
+ later();
+}
+function stopCamera(){
+ motions.delete('camera');viewGoal=null;
+}
+function cameraPose(){
+ return {yaw,pitch,zoom,panX,panZ};
+}
+function homePose(){
+ return {yaw:[focusOps<0?.52:.32,.59,.27,0,.24,0][page],pitch:[focusOps<0?.49:.75,.39,.94,0,.95,0][page],zoom:1,panX:0,panZ:0};
+}
+function toView(goal,ms=340,ease){
+ const from=cameraPose();
+ viewGoal=goal;
+ const delta=goal.yaw-from.yaw,arc=Math.atan2(Math.sin(delta),Math.cos(delta));
+ animate('camera',ms,k=>{
+   yaw=from.yaw+arc*k;
+   pitch=from.pitch+(goal.pitch-from.pitch)*k;
+   zoom=from.zoom+(goal.zoom-from.zoom)*k;
+   panX=from.panX+(goal.panX-from.panX)*k;
+   panZ=from.panZ+(goal.panZ-from.panZ)*k;
+   if(k===1){yaw=goal.yaw;viewGoal=null}
+ },ease);
 }
 function resetView(){
- yaw=[focusOps<0?.52:.32,.59,.27,0,.24,0][page];pitch=[focusOps<0?.49:.75,.39,.94,0,.95,0][page];zoom=1;
+ planView=false;toView(homePose(),0);
+}
+function focusWard(){
+ const target=homePose();
+ if(planView){target.yaw=0;target.pitch=Math.PI/2-.0001;target.zoom=1.08}
+ if(focusRoom){
+   const {x,z}=roomPoint(room);
+   target.panX=x*.55;target.panZ=z*3.1;target.zoom=1.43;
+ }
+ toView(target,360);
+}
+function rotate(){
+ const aim=viewGoal||cameraPose();
+ toView({...aim,yaw:aim.yaw+Math.PI/2},410);
+}
+function zoomBy(ratio){
+ const aim=viewGoal||cameraPose();
+ toView({...aim,zoom:Math.max(.68,Math.min(2.2,aim.zoom*ratio))},180);
 }
 function resize(){
- if(!stageReady)return;
- const w=host.clientWidth,h=host.clientHeight;
- if(!w||!h)return;
- renderer.setSize(w,h,false);draw();
+ if(!stageReady||inReport())return;
+ for(const label of labels)label.measured=false;
+ later();
 }
 function draw(){
  if(!stageReady||!group||inReport())return;
  const w=host.clientWidth,h=host.clientHeight;
  if(w<1||h<1)return;
+ const canvas=renderer.domElement,dpr=renderer.getPixelRatio();
+ if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr))renderer.setSize(w,h,false);
  const small=w<540,city=page===0&&focusOps<0;
  const top=page===0?(small?99:118):small?115:112,bottom=page===0?(small?54:83):small?55:74;
- const center=page===1?[0,tower==='A'?16:11,0]:page===0?(city?[0,6.6,0]:[0,1.7,0]):[0,0,0];
+ const center=page===1?[0,tower==='A'?16:11,0]:page===0?(city?[0,6.6,0]:[0,1.7,0]):[panX,0,panZ];
  const span=page===0?(city?[95,59]:[47,31]):page===1?[52,43]:[59,38];
- const scale=Math.min(w/span[0],(h-top-bottom)/span[1])*zoom;
+ const scale=Math.max(.1,Math.min(w/span[0],(h-top-bottom)/span[1])*zoom);
  const dx=w/scale/2,dy=h/scale/2,offset=(top-bottom)/scale/2;
- Object.assign(cam,{left:-dx,right:dx,top:dy+offset,bottom:-dy+offset});
+ const ox=-dx*shiftX,oy=-dy*shiftY;
+ Object.assign(cam,{left:ox-dx,right:ox+dx,top:oy+dy+offset,bottom:oy-dy+offset});
  const [x,y,z]=center;
  cam.position.set(x+130*Math.cos(pitch)*Math.sin(yaw),y+130*Math.sin(pitch),z+130*Math.cos(pitch)*Math.cos(yaw));
  cam.lookAt(x,y,z);cam.updateProjectionMatrix();
  renderer.render(scene,cam);
- const placed=[];
- for(const {el,v} of labels){
-   const p=v.clone().project(cam),X=(1+p.x)*w/2,Y=(1-p.y)*h/2;
-   el.style.left=X+'px';el.style.top=Y+'px';
-   const b=el.getBoundingClientRect();
-   const hide=Y-b.height<(page===0?(small?80:105):small?87:85)||X-b.width/2<0||X+b.width/2>w||Y>h-27||placed.some(t=>b.left<t.right+3&&b.right+3>t.left&&b.top<t.bottom+3&&b.bottom+3>t.top);
-   el.style.visibility=hide?'hidden':'visible';if(!hide)placed.push(b);
+ if(!viewGoal&&(city||page===1))group.userData.pose=cameraPose();
+ if(startFade){startFade();startFade=null}
+ // 标签尺寸只在内容或容器变化时读取，先读后写，避免每个标签各触发布局。
+ for(const label of labels)if(!label.measured){
+   label.width=label.el.offsetWidth;label.height=label.el.offsetHeight;label.measured=true;
  }
- if(city&&showFlows)drawFlows(w,h);else $('flows').replaceChildren();
+ const placed=[],p=new T.Vector3();
+ for(const label of labels){
+   const {el,v,width,height}=label;
+   p.copy(v).project(cam);
+   const X=(1+p.x)*w/2,Y=(1-p.y)*h/2;
+   const b={left:X-width/2,right:X+width/2,top:Y-height,bottom:Y};
+   const hide=b.top<(page===0?(small?80:105):small?87:85)||b.left<0||b.right>w||Y>h-27||placed.some(t=>b.left<t.right+3&&b.right+3>t.left&&b.top<t.bottom+3&&b.bottom+3>t.top);
+   el.style.translate=X.toFixed(2)+'px '+Y.toFixed(2)+'px';
+   el.style.visibility=hide?'hidden':'visible';if(!hide&&width)placed.push(b);
+ }
+ if(city&&showFlows)drawFlows(w,h);else if($('flows').firstChild)$('flows').replaceChildren();
 }
-function later(){if(!dirty){dirty=true;requestAnimationFrame(()=>{dirty=false;draw()})}}
+function releaseModel(model){
+ for(const m of model.objects)m.dispose();
+ for(const m of model.group.children)if(m.userData.transient){
+   if(m.material.map!==haloMap)m.material.map?.dispose();
+   m.material.dispose();if(m.isMesh)m.geometry.dispose();
+ }
+}
+function clearMotion(){
+ stopCamera();
+ for(const m of motions.values())m.apply(1);
+ motions.clear();
+ if(frameId)cancelAnimationFrame(frameId);
+ frameId=0;
+}
+// 不同空间交接时保留一帧，直到新场景完成第一次绘制。楼层与同病区的变动由三维实例直接完成。
+let outgoing=null,startFade=null;
+function handoff(){
+ startFade=null;outgoing?.remove();outgoing=null;
+ if(!viewKey||reduceMotion.matches||!renderer.domElement.width)return;
+ const prev=renderer.domElement,copy=document.createElement('canvas');
+ copy.width=prev.width;copy.height=prev.height;copy.className='previousScene';
+ copy.getContext('2d')?.drawImage(prev,0,0);
+ host.appendChild(copy);outgoing=copy;
+}
+// 用上一幅画面的投影位置定出进入方向，返回时沿用该空间上次停留的视角。
+function entryAnchor(previous){
+ let point;
+ if(previous==='ops-1'){
+   if(page===0&&focusOps>=0)point=campusPoints[focusOps];
+   if(page===1||page===2)point=tower==='A'?[-27,13,-7]:[15,13,-13];
+ }else if(previous==='tower'+tower&&page===2){
+   const part=group.userData.storeys[floor];
+   if(part)point=[0,part.height,3.7*part.amount];
+ }
+ if(!point)return {x:0,y:0};
+ const p=new T.Vector3(...point).project(cam);
+ return {x:T.MathUtils.clamp(p.x,-.78,.78),y:T.MathUtils.clamp(p.y,-.65,.65)};
+}
+function arrive(previous,anchor){
+ const back=(viewKey==='ops-1'&&previous)||(page===1&&previous.startsWith('ward'));
+ const goal=(back&&group.userData.pose)||cameraPose();
+ if(reduceMotion.matches||!previous){
+   toView(goal,0);return;
+ }
+ const duration=back?410:460;
+ const ease=t=>1-(1-t)**3;
+ yaw=goal.yaw+(back?.035:-.08);
+ pitch=goal.pitch*(back?1.05:.86);
+ zoom=goal.zoom*(back?1.115:.81);
+ toView(goal,duration,ease);
+ const move=k=>{shiftX=anchor.x*.38*(1-k);shiftY=anchor.y*.38*(1-k)};
+ move(0);animate('arrival',duration,move,ease);
+ const old=outgoing;
+ startFade=()=>{
+   const opt={duration:245,easing:'ease-out'};
+   for(const el of [renderer.domElement,$('pins'),$('flows')]){
+     el.getAnimations().forEach(a=>a.cancel());
+     el.animate([{opacity:0},{opacity:1}],opt);
+   }
+   if(!old)return;
+   old.style.transformOrigin=`${(1+anchor.x)*50}% ${(1-anchor.y)*50}%`;
+   const fade=old.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:`scale(${back?.9:1.14})`}],{...opt,fill:'forwards'});
+   fade.onfinish=()=>{old.remove();if(outgoing===old)outgoing=null};
+ };
+}
 function build(){
  if(!stageReady){fallback();return}
  const city=page===0&&focusOps<0;
- // 切换时刻和试算条件只更新指示灯与标签，建筑无需重新建模。
- if(city&&group?.userData.beacons){refreshCampus();draw();return}
- if(group){scene.remove(group);objects.forEach(m=>m.dispose());for(const m of group.children)if(m.userData.transient){if(m.material.map!==haloMap)m.material.map.dispose();m.material.dispose();if(m.isMesh)m.geometry.dispose()}}
- group=new T.Group();scene.add(group);
- objects=[];labels=[];$('pins').replaceChildren();
- batch={box:[],round:[],leaf:[],cone:[],light:[],ring:[]};
- sky.color.set(city?0xadc7ff:0xffffff);sky.groundColor.set(city?0x4e7599:0xd2e3ef);sky.intensity=city?1.42:1.96;
- keyLight.color.set(city?0xd0eaff:0xfff9ef);keyLight.intensity=city?1.72:2.15;
- if(city)campus();else if(page===0)department();else if(page===1)stack();else ward();
- combine();if(city)refreshCampus();draw();
-}
-function rotate(){
- cancelAnimationFrame(anim);
- const initial=yaw,start=performance.now();
- const tick=t=>{
-   const k=Math.min(1,(t-start)/580);
-   yaw=initial+Math.PI/2*(1-(1-k)**3);draw();if(k<1)anim=requestAnimationFrame(tick);
- };
- anim=requestAnimationFrame(tick);
+ const id=page===0?'ops'+focusOps:page===1?'tower'+tower:page===2?'ward'+tower+floor:'forecast';
+ const previous=viewKey,changed=previous!==id;
+ const anchor=changed?entryAnchor(previous):null;
+ if(changed){
+   clearMotion();handoff();
+   if(group)scene.remove(group);
+   labels=[];$('pins').replaceChildren();
+   const cached=scenes.get(id);
+   if(cached){
+     ({group,objects,cityLED}=cached);scenes.delete(id);
+   }else{
+     group=new T.Group();objects=[];cityLED=null;batch=emptyBatch();
+     group.userData.paint=[];
+     if(city)campus();
+     else if(page===0){group.userData.item=displayOps()[focusOps];department()}
+     else if(page===1)stack();
+     else ward();
+     combine();
+   }
+   scene.add(group);scenes.set(id,{group,objects,cityLED});viewKey=id;
+   if(scenes.size>5){
+     const oldest=scenes.keys().next().value;
+     releaseModel(scenes.get(oldest));scenes.delete(oldest);
+   }
+   sky.color.set(city?0xadc7ff:0xffffff);sky.groundColor.set(city?0x4e7599:0xd2e3ef);sky.intensity=city?1.42:1.96;
+   keyLight.color.set(city?0xd0eaff:0xfff9ef);keyLight.intensity=city?1.72:2.15;
+   renderer.shadowMap.needsUpdate=true;
+ }
+ pinCursor=0;
+ if(city)refreshCampus();
+ else if(page===0)refreshDepartment();
+ else if(page===1)refreshStack(changed,changed&&previous.startsWith('ops'));
+ else refreshWard();
+ for(const extra of labels.splice(pinCursor))extra.el.remove();
+ repaint(changed);
+ if(changed)arrive(previous,anchor);
+ later();
 }
 let drag;
 host.addEventListener('pointerdown',e=>{
- if(!stageReady)return;
- cancelAnimationFrame(anim);
- host.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw,pitch,move:false};
+ if(!stageReady||!e.isPrimary||e.button!==0||inReport())return;
+ host.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,id:e.pointerId,move:false};
 });
 host.addEventListener('pointermove',e=>{
- if(!drag)return;
+ if(!drag||drag.id!==e.pointerId)return;
  const a=e.clientX-drag.x,b=e.clientY-drag.y;
- if(Math.abs(a)+Math.abs(b)>4)drag.move=true;
- if(drag.move){yaw=drag.yaw-a*.008;pitch=Math.max(.19,Math.min(1.48,drag.pitch+b*.006));later()}
+ if(!drag.move&&Math.abs(a)+Math.abs(b)>4){
+   stopCamera();Object.assign(drag,{move:true,yaw,pitch});
+ }
+ if(drag.move){if(planView){planView=false;syncProjection();pinCursor=0;refreshWard();for(const extra of labels.splice(pinCursor))extra.el.remove()}yaw=drag.yaw-a*.008;pitch=Math.max(.19,Math.min(1.48,drag.pitch+b*.006));later()}
 });
 host.addEventListener('pointercancel',()=>drag=null);
 host.addEventListener('pointerup',e=>{
- if(!drag)return;
+ if(!drag||drag.id!==e.pointerId||inReport())return;
  const click=!drag.move;drag=null;if(!click)return;
  const box=host.getBoundingClientRect();
  ray.setFromCamera({x:2*(e.clientX-box.left)/box.width-1,y:1-2*(e.clientY-box.top)/box.height},cam);
- const hit=ray.intersectObjects(objects,false)[0];
+ const hit=ray.intersectObjects(objects.filter(m=>m.parent.visible&&m.visible&&m.count>0),false)[0];
  if(hit){const a=hit.object.userData.actions[hit.instanceId];if(a)act(a)}
 });
 host.addEventListener('wheel',e=>{
  if(!e.ctrlKey&&!e.metaKey)return;
- e.preventDefault();zoom=Math.max(.68,Math.min(2.2,zoom*Math.exp(-e.deltaY*.004)));later();
+ e.preventDefault();stopCamera();zoom=Math.max(.68,Math.min(2.2,zoom*Math.exp(-e.deltaY*.004)));later();
 },{passive:false});
 
 
@@ -1245,7 +1612,7 @@ const when=i=>{const d=new Date(Date.UTC(2027,3,5+i));return `${d.getUTCMonth()+
 let time=0,timer=0;
 function setClock(v){
  time=v;
- replay(v).forEach((row,i)=>Object.assign(allFloors[i],row));
+ bedHistory[v].forEach((row,i)=>Object.assign(allFloors[i],row));
 }
 function stop(){
  clearInterval(timer);timer=0;
@@ -1255,7 +1622,7 @@ function control(){
  const future=page===4;
  const i=future?day:time, length=future?28:6;
  const current=future?when(i):clocks[i];
- $('clock').innerHTML=`<button class="ico" data-what="play" aria-label="${timer?'暂停':'播放'}${future?'床位推演':'状态回放'}">${timer?'<svg width="14" height="14" fill="currentColor"><rect x="2" y="1" width="4" height="12"/><rect x="9" y="1" width="4" height="12"/></svg>':'<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5L14 8 3 14.5Z"/></svg>'}</button><span class="wide">${future?'逐日推演':'床位回放'}</span><b>${current}</b><input id="time" type="range" value="${i}" min="0" max="${length-1}" aria-label="${future?'选择预测日期':'选择快照时间'}">`;
+ patchMarkup($('clock'),`<button class="ico" data-what="play" aria-label="${timer?'暂停':'播放'}${future?'床位推演':'状态回放'}">${timer?'<svg width="14" height="14" fill="currentColor"><rect x="2" y="1" width="4" height="12"/><rect x="9" y="1" width="4" height="12"/></svg>':'<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5L14 8 3 14.5Z"/></svg>'}</button><span class="wide">${future?'逐日推演':'床位回放'}</span><b>${current}</b><input id="time" type="range" value="${i}" min="0" max="${length-1}" aria-label="${future?'选择预测日期':'选择快照时间'}">`);
  if(future){
    const {top:n,cap}=result.curve[day];
    $('overlay').innerHTML=`<span>手外科 <b>${Math.min(n,48)}</b></span><span>协作病区 <b>${coverage[day]?Math.min(cap-48,Math.max(0,n-48)):'不可用'}</b></span><span class="${n>cap?'excess':''}">缺口 <b>${Math.max(0,n-cap)}</b> 床</span>`;
@@ -1281,18 +1648,23 @@ function run(){
  else control();
 }
 function heading(label,title,sub,caption){
- $('intro').innerHTML=`<div class="kicker"><span class="counter">0${page+1} / 06</span>${label}</div><h1>${title}</h1><p>${sub}</p>`;
- $('caption').innerHTML=icon('mouse',16)+`<span>${caption}</span>`;
+ if(page===1||page===2){
+   const link=(a,t)=>`<button data-what="step-${a}">${t}</button>${icon('chev',12)}`;
+   const path=link(0,'院区')+(page===2?link(1,tower+' 座')+(floor+1)+'F':label);
+   label=`<span class="trail">${path}</span>`;
+ }
+ patchMarkup($('intro'),`<div class="kicker"><span class="counter">0${page+1} / 06</span>${label}</div><h1>${title}</h1><p>${sub}</p>`);
+ patchMarkup($('caption'),icon('mouse',16)+`<span>${caption}</span>`);
 }
 const levelNames=['平稳','关注','高位'];
 const flag=(level,label=levelNames[level])=>`<span class="level l${level}">${label}</span>`;
 function opsControl(){
  $('overlay').replaceChildren();
  if(previewOps){
-   $('clock').innerHTML=`<div class="reviewtime"><div class="flex">${['维持现状','已选方案'].map((s,i)=>`<button data-what="base-${1-i}" aria-pressed="${baseOps===!i}">${s}</button>`).join('')}</div>
-   <div class="flex">${[0,1,2,3,4].map(k=>`<button aria-pressed="${frameOps===k}" data-what="frame-${k}">${opsTime(tickOps+k)}</button>`).join('')}</div></div>`;return;
+   patchMarkup($('clock'),`<div class="reviewtime"><div class="flex">${['维持现状','已选方案'].map((s,i)=>`<button data-what="base-${1-i}" aria-pressed="${baseOps===!i}">${s}</button>`).join('')}</div>
+   <div class="flex">${[0,1,2,3,4].map(k=>`<button aria-pressed="${frameOps===k}" data-what="frame-${k}">${opsTime(tickOps+k)}</button>`).join('')}</div></div>`);return;
  }
- $('clock').innerHTML=`<button class="ico" data-what="play" aria-label="${timer?'暂停':'播放'}院区回放">${timer?'<svg width="14" height="14" fill="currentColor"><rect x="2" y="1" width="4" height="12"/><rect x="9" y="1" width="4" height="12"/></svg>':'<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8L3 15z"/></svg>'}</button><b>${opsTime(tickOps)}</b><div class="rail"><input type="range" id="time" aria-label="运行回放，每格十五分钟" min="0" max="16" value="${tickOps}" style="--pos:${tickOps/16*100}%"><div class="between">${[0,4,8,12,16].map(t=>`<button data-what="period-${t}" class="${t===tickOps?'at':''}">${opsTime(t)}</button>`).join('')}</div></div>`;
+ patchMarkup($('clock'),`<button class="ico" data-what="play" aria-label="${timer?'暂停':'播放'}院区回放">${timer?'<svg width="14" height="14" fill="currentColor"><rect x="2" y="1" width="4" height="12"/><rect x="9" y="1" width="4" height="12"/></svg>':'<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8L3 15z"/></svg>'}</button><b>${opsTime(tickOps)}</b><div class="rail"><input type="range" id="time" aria-label="运行回放，每格十五分钟" min="0" max="16" value="${tickOps}" style="--pos:${tickOps/16*100}%"><div class="between">${[0,4,8,12,16].map(t=>`<button data-what="period-${t}" class="${t===tickOps?'at':''}">${opsTime(t)}</button>`).join('')}</div></div>`);
 }
 function opsTop(data){
  const h=opsHistory[tickOps],s=stations[focusOps],caption=$('caption');
@@ -1356,7 +1728,7 @@ function opsDetail(data,sim){
  <button class="btn experiment" data-what="support-${i}">${active?'移出联合方案':'加入联合方案'} ${icon(active?'minus':'plus')}</button>
  <button class="comparelink" data-what="joint">查看跨科室影响 ${icon('go',15)}</button></div>`;
 }
-function syncOpPanel(){if(previewOps){previewOps=false;render()}else $('panel').innerHTML=campusInfo()}
+function syncOpPanel(){if(previewOps){previewOps=false;render()}else patchMarkup($('panel'),campusInfo())}
 function signalInfo(i){
  const s=stations[i],d=nowOps()[i],h=opsHistory[tickOps][i],begin=tickOps?opsHistory[tickOps-1][i].q:s.start;
  show(`${s.name} · 预警依据`,`<h3>${s.place} / ${s.team}</h3><p>模拟来源为${s.source}。${opsTime(tickOps)} 待办 ${d.q} ${s.unit}，关注线 ${s.line[0]}，高位线 ${s.line[1]}。每 15 分钟判断一次。</p>
@@ -1432,10 +1804,40 @@ function wardInfo(){
  const rooms=Array.from({length:f.capacity/4},(_,i)=>f.states.slice(i*4,i*4+4));
  const labels=['在床','可用','周转中'];
  return `<div class="between"><h2>病区床位分布</h2>${goLink('step-1','切换楼层')}</div>${stats(f)}<div class="divider"></div>
- <div class="between"><h3>病房索引</h3><small>每格对应一张床</small></div>
+ <div class="between"><h3>病房索引</h3>${goLink('history',focusRoom?`${roomCode(room)} 室床位变动`:'病区床位变动')}</div>
  <div class="rooms">${rooms.map((states,i)=>`<button class="${focusRoom&&i===room?'on':''}" data-what="room-${i}" aria-label="${roomCode(i)} 室，${states.filter(x=>!x).length} 张在床">${roomCode(i)}<span class="dots">${states.map(k=>`<i style="background:${colors[k]}"></i>`).join('')}</span></button>`).join('')}</div>
  <div class="hint">${focusRoom?`<b>${roomCode(room)} 室</b><br>${rooms[room].map((k,i)=>`${i+1} 床${labels[k]}`).join('　')}`:`<b>当前可用床位 ${f.free} 张</b><br>另有 ${f.turn} 张床正在周转，计入开放床位。`}</div>
  ${cta('step-3',f.dept==='手外科'?'查看手外科五年成果':'查看手外科成果')}`;
+}
+function wardHistory(){
+ const idx=allFloors.indexOf(currentFloor()),series=bedHistory.map(s=>s[idx]),names=['在床','可用','周转中'];
+ const events=series.at(-1).events.filter(e=>!focusRoom||Math.floor(e.idx/4)===room);
+ const buttons=series.map((f,i)=>{
+   const states=f.states.slice(room*4,room*4+4);
+   const detail=focusRoom?`<span class="dots">${states.map(v=>`<i style="background:${colors[v]}"></i>`).join('')}</span>`:`<strong>可用 ${f.free}</strong>`;
+   return `<button data-what="${focusRoom?'trace-'+i+'-'+room:'wardtime-'+i}" aria-pressed="${time===i}">${clocks[i]}${detail}</button>`;
+ }).join('');
+ const list=events.map(e=>{
+   const index=Math.floor(e.idx/4);
+   return `<button data-what="trace-${e.at}-${index}"><b>${clocks[e.at]}</b><span>${roomCode(index)} 室 · ${e.idx%4+1} 床</span><span>${names[e.from]} → ${names[e.to]}</span>${icon('chev',14)}</button>`;
+ }).join('');
+ show(focusRoom?`${roomCode(room)} 室床位变动`:`${currentFloor().dept}床位变动`,`
+ <div class="between"><small>2027 年 4 月 4 日 · 模拟回放</small>${focusRoom?goLink('wardlog','全部病房'):''}</div>
+ <div class="traceGrid">${buttons}</div>
+ ${focusRoom?'<p class="sub">从左至右为 1 至 4 床。绿色为在床，蓝色为可用，橙色为周转中。</p>':''}
+ <div class="between"><h3>当日变动 · ${events.length} 次</h3><small>点击记录定位病房</small></div>
+ <div class="traceRows">${list||'<p>本室在回放期间无床位变动。</p>'}</div>
+ <p class="sub">时刻为两小时一次的模拟快照，同一床位在一个时段内可能有多次变动。定位后显示当期末状态。</p>`);
+}
+function showDistribution(){
+ const {rows,cap,over,total,shortage}=demandDistribution(result,day);
+ const peak=Math.max(...rows.map(r=>r.count)),d=result.curve[day];
+ const bars=rows.map(({beds,count,gap},i)=>`<div class="histCount ${gap&&!rows[i-1]?.gap?'split':''}"><span>${beds} 张</span><i class="${gap?'over':''}" style="width:${count/peak*100}%"></i><b>${count} 次</b></div>`).join('');
+ show('当日床位需求分布',`<div class="between"><button class="ico" aria-label="前一天" data-what="distday-0">${icon('back')}</button><h3>2027 年 ${when(day)}</h3><button class="ico" aria-label="后一天" data-what="distday-1">${icon('go')}</button></div>
+ <div class="histTop"><b>可用 ${cap} 张　需求中位数 ${d.mid} 张　P90 为 ${d.top} 张</b>
+ <p>${total} 次模拟中有 ${over} 次需求超过可用床位（${d.risk}%）。当日平均缺口 ${round(shortage)} 张。</p></div>
+ <div class="between"><small>需求床位数</small><small>橙色表示超出当日容量</small><small>模拟次数</small></div>
+ ${bars}<p class="sub">当日容量包括本科 48 张和协作床 ${cap-48} 张。三维图按需求 P90 显示，颜色指示模拟占用量。模拟次数占比不能作为实际发生概率。</p>`);
 }
 function forecastInfo(){
  result=chosenPlan();
@@ -1444,8 +1846,8 @@ function forecastInfo(){
  heading('预测期 28 天','手外科床位需求预测',`2027 年 ${when(day)}　床位需求（P90）${now.top} 张　${gap?'缺口 '+gap+' 张':'无缺口'}`,`手外科开放床位 48 张${flex?coverage[day]?' · 当日协作床 '+flex+' 张':' · 当日无协作床':''}`);
  const ceiling=Math.max(55,result.peak+2),variable=flex>0&&nDays<28;
  const y=n=>(n-32)/(ceiling-32)*100;
- const base=forecast(0,false,stay,0);
- return `<div class="between"><h2>床位供需测算</h2>${goLink('method','预测依据')}</div>
+ const base=baseForecast;
+ return `<div class="between"><h2>床位供需测算</h2><div class="flex">${goLink('distribution','需求分布')}${goLink('method','预测依据')}</div></div>
  <label class="sub">建设方案<select id="scheme" aria-label="建设方案">${plans.map((p,i)=>`<option value="${i}" ${plan===i?'selected':''}>${p.name} · ${p.fee} 万元 · 年手术上限 ${p.annual} 例</option>`).join('')}</select></label>
  <div class="between sub"><span>4 月 5 日至 5 月 2 日</span><span>每日需求 P90 · 起点 32 床</span></div>
  <div class="plot">${result.curve.map((p,i)=>`<button class="${i===day?'on':''}" data-what="day-${i}" title="${when(i)}，需求 ${p.top} 张，可用 ${p.cap} 张" aria-label="${when(i)}，P90 需求 ${p.top} 张，可用 ${p.cap} 张"><i style="height:${Math.max(2,y(p.top))}%;background:${p.top>p.cap?'#e69b47':'#53b2a8'}"></i>${variable?`<s class="dailycap" style="bottom:${y(p.cap)}%"></s>`:''}</button>`).join('')}${variable?'':`<div class="capline" style="bottom:${y(now.cap)}%"><span>${now.cap} 床</span></div>`}</div>
@@ -1693,6 +2095,52 @@ function summary(){
  <div class="dialogactions"><a class="btn" download="${file}" href="data:text/markdown;charset=utf-8,${encodeURIComponent(md)}">下载 Markdown</a><button class="btn primary" data-what="print">打印 / 存为 PDF</button></div></div>${html}`);
 }
 window.addEventListener('beforeprint',()=>{$('printout').innerHTML=page===0?shiftNote().html:statement().html});
+// 同一页的滑杆、按钮和图表保留 DOM 节点，避免失去焦点或重新播放入场动画。
+function patchMarkup(target,markup){
+ if(lastPage!==page||!target.firstChild){target.innerHTML=markup;return}
+ const template=document.createElement('template');
+ template.innerHTML=markup;
+ function sync(node,source){
+   if(node.nodeType===3){if(node.data!==source.data)node.data=source.data;return}
+   if(node.nodeType===1){
+     if(node.isEqualNode(source)&&node.tagName!=='INPUT'&&node.tagName!=='SELECT')return;
+     for(const attr of [...node.attributes])if(!source.hasAttribute(attr.name))node.removeAttribute(attr.name);
+     for(const {name,value} of source.attributes)if(node.getAttribute(name)!==value)node.setAttribute(name,value);
+     if(node.tagName==='INPUT'&&node.value!==source.value)node.value=source.value;
+   }
+   const desired=Array.from(source.childNodes);
+   for(let i=0;i<desired.length;i++){
+     const prev=node.childNodes[i],next=desired[i];
+     if(!prev)node.appendChild(next);
+     else if(prev.nodeName!==next.nodeName||prev.id!==next.id)prev.replaceWith(next);
+     else sync(prev,next);
+   }
+   while(node.childNodes.length>desired.length)node.lastChild.remove();
+   if(node.tagName==='SELECT'&&node.value!==source.value)node.value=source.value;
+ }
+ // 只同步子项，保留容器自身的状态与无障碍属性。
+ const wrapper=target.cloneNode(false);
+ wrapper.appendChild(template.content);
+ sync(target,wrapper);
+}
+const nav=$('nav');
+nav.innerHTML=chapters.map((c,i)=>`<button data-what="step-${i}"><span>0${i+1}</span>${c}</button>`).join('')+'<i class="marker" aria-hidden="true"></i>';
+function alignChapter(){
+ const active=nav.children[page],mark=nav.lastElementChild,w=active.offsetWidth;
+ const inset=innerWidth<=810?w*.19:0;
+ mark.style.width=(w-2*inset)+'px';
+ mark.style.transform=`translateX(${active.offsetLeft+inset}px)`;
+}
+new ResizeObserver(alignChapter).observe(nav);
+function selectChapter(){
+ if(lastPage>=0){
+   nav.children[lastPage].classList.remove('on');
+   nav.children[lastPage].removeAttribute('aria-current');
+ }
+ nav.children[page].classList.add('on');
+ nav.children[page].setAttribute('aria-current','step');
+ alignChapter();
+}
 function render(){
  document.body.classList.toggle('operations',page===0);
  $('summaryTitle').textContent=page===0?'运行简报':'汇报摘要';
@@ -1703,19 +2151,34 @@ function render(){
  $('workspace').hidden=!paper;
  $('panel').className=page===4?'forecast':'';
  if(paper){
-   $('workspace').innerHTML=page===3?researchInfo():optionInfo();
+   patchMarkup($('workspace'),page===3?researchInfo():optionInfo());
  }else{
    $('workspace').replaceChildren();
-   $('panel').innerHTML=[campusInfo,floorInfo,wardInfo,null,forecastInfo][page]();
+   patchMarkup($('panel'),[campusInfo,floorInfo,wardInfo,null,forecastInfo][page]());
  }
- $('nav').innerHTML=chapters.map((c,i)=>`<button data-what="step-${i}" class="${i===page?'on':''}" ${i===page?'aria-current="step"':''}><span>0${i+1}</span>${c}</button>`).join('');
+ if(lastPage!==page)selectChapter();
  $('prev').disabled=page===0;
  $('next').innerHTML=(page===5?'汇报摘要':chapters[page+1])+icon('go');
- if(!paper){control();build();later()}
+ const spatialChange=!paper&&((page===0&&viewKey!=='ops'+focusOps)||(page===1&&viewKey!=='tower'+tower));
+ if(lastPage!==page||spatialChange){
+   if(lastPage>=0&&!reduceMotion.matches){
+     const direction=lastPage>page||(lastPage===page&&page===0&&focusOps<0)?-1:1;
+     const enter=paper?$('workspace'):$('panel');
+     for(const node of paper?[enter]:[enter,$('intro')]){
+       node.getAnimations().forEach(anim=>anim.cancel());
+       const from=node===enter?'translateY(8px)':`translateX(${direction*14}px)`;
+       node.animate([{opacity:.45,transform:from},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.7,.25,1)'});
+     }
+   }
+   lastPage=page;
+ }
+ syncProjection();
+ if(!paper){control();build()}
+ else{clearMotion();viewKey='';startFade=null;outgoing?.remove();outgoing=null}
 }
 function go(n,inspect=null){
  if(!chapters[n])return;
- stop();cancelAnimationFrame(anim);
+ stop();stopCamera();drag=null;
  page=n;focusOps=-1;previewOps=false;
  if(n>=3){tower='A';floor=7;day=n===4?inspect:null}
  focusRoom=false;room=0;
@@ -1737,7 +2200,7 @@ function method(){
  <table><tr><th>留出期预测方式</th><th>平均绝对误差</th></tr><tr><td>过去四周同星期均值</td><td>${reference} 床</td></tr><tr class="selected"><td>岭回归</td><td>${mae(hold)} 床</td></tr></table>
  <p>校准期按整周抽取预测误差，重复 500 次，得到 500 条未来 28 天路径。曲线取每天预测分布的第 90 百分位，选中日期的超容比例为该日需求高于可用容量的模拟路径占比。它不等于未来实际发生概率。</p>
  <h3>手术容量与新增入院量</h3><p>现有团队每年最多可完成 240 例手术。仅增购设备时，年手术上限不变。增配团队和时段后，前三个月每月 20 例，后九个月每月 28 例，合计 312 例。满负荷期按每 4 周新增 8 例入院测算，预设为周一集中或周一、周五分日，也可在方案比选中指定可用工作日。按周循环，计入上周期尚未出院的占床。</p>
- <p>柱状图纵轴起点为 32 床，虚线标出手外科与协作病区合计容量。每条路径逐日把超出可用床位的部分相加，以 500 次平均值报告缺口床日。院方需核实资源到位时间、护理人力、患者构成及对其他科室的影响。演示未连接院内系统。</p>
+ <p>柱状图纵轴起点为 32 床，虚线标出手外科与协作病区每日合计容量。点选病房可查看当日全部模拟需求的分布。每条路径逐日把超出可用床位的部分相加，以 500 次平均值报告缺口床日。院方需核实资源到位时间、护理人力、患者构成及对其他科室的影响。演示未连接院内系统。</p>
  <div class="hint">模型和误差都基于同一套模拟机制，只用于展示训练、回测与方案对照方法，不能推断真实预测效果。</div>`);
 }
 function compare(){
@@ -1763,6 +2226,12 @@ function notes(){
  <h3>06　入院安排与协作床位测算</h3><p>按年手术上限 312 例测算。${optionText(opt)}${calendarText(opt.best)}</p>
  <div class="hint">以上为模拟数据。对外使用前须经院方核实并替换为正式数据。</div>${goLink('method','查看数据与模型')}`);
 }
+function syncProjection(){
+ const el=$('projection');
+ el.hidden=page!==2||!stageReady;
+ el.firstElementChild.setAttribute('aria-pressed',String(planView));
+ el.firstElementChild.textContent=planView?'三维视图':'平面图';
+}
 function fullLabel(){
  $('full').innerHTML=icon(present?'close':'full')+`<span>${present?'退出汇报':'全屏汇报'}</span>`;
  document.body.classList.toggle('present',present);
@@ -1775,7 +2244,7 @@ function act(a){
  if(popup.open)popup.close();
  switch(type){
  case 'map':case 'unit':
-   previewOps=false;focusOps=type==='map'?-1:n;cancelAnimationFrame(anim);resetView();render();$('panel').scrollTop=0;
+   previewOps=false;focusOps=type==='map'?-1:n;stopCamera();resetView();render();$('panel').scrollTop=0;
    if(innerWidth<=810)window.scrollTo({top:0,behavior:'instant'});break;
  case 'signal':signalInfo(n);break;
  case 'opr':opsRules();break;
@@ -1789,7 +2258,7 @@ function act(a){
  case 'period':previewOps=false;tickOps=n;render();break;
  case 'frame':frameOps=n;render();break;
  case 'base':baseOps=!!n;render();break;
- case 'project':frameOps=4;baseOps=false;previewOps=!!n;focusOps=-1;resetView();render();$('panel').scrollTop=0;if(innerWidth<=810)window.scrollTo({top:0,behavior:'instant'});break;
+ case 'project':frameOps=4;baseOps=false;previewOps=!!n;focusOps=-1;if(viewKey!=='ops-1')resetView();render();$('panel').scrollTop=0;if(innerWidth<=810)window.scrollTo({top:0,behavior:'instant'});break;
  case 'indicator':indicator=arg;render();break;
  case 'year':year=n;render();break;
  case 'window':wide=!!n;render();break;
@@ -1815,18 +2284,27 @@ function act(a){
  case 'audience':external=!!n;summary();break;
  case 'print':window.print();break;
  case 'play':run();break;
- case 'step':go(n);break;
+ case 'step':if(page!==n||n===0&&(focusOps!==-1||previewOps))go(n);break;
  case 'next':if(page===5)summary();else go(page+1);break;
  case 'prev':if(page)go(page-1);break;
  case 'open':
-   if(towers[arg]){tower=arg;floor=tower==='A'?7:2;go(1)}
+   if(towers[arg]&&(page!==1||tower!==arg)){tower=arg;floor=tower==='A'?7:2;go(1)}
    break;
  case 'level':if(floor===n)go(2);else{floor=n;render()}break;
  case 'ward':go(2);break;
  case 'station':show('病区护士站','<p>病区开放床位已计入在床、可用和周转中三类。图内不展示任何患者信息。</p>');break;
+ case 'history':wardHistory();break;
+ case 'wardlog':focusRoom=false;render();focusWard();wardHistory();break;
+ case 'wardtime':setClock(n);render();break;
+ case 'trace':{
+   const [,at,index]=a.split('-').map(Number);
+   setClock(at);room=index;focusRoom=true;render();focusWard();break;
+ }
+ case 'distribution':showDistribution();break;
+ case 'distday':day=(day+(n?1:27))%28;render();showDistribution();break;
  case 'room':
-   if(page===4){show('高需求情景',`<p>${when(day)}的需求中位数为 ${result.curve[day].mid} 床，P90 为 ${result.curve[day].top} 床。本科与协作病区当日可用 ${result.curve[day].cap} 张。床位颜色标示容量，不对应具体病房的收治安排。</p>${goLink('method','预测依据')}`);break}
-   room=n;focusRoom=true;render();break;
+   if(page===4){showDistribution();break}
+   focusRoom=room!==n||!focusRoom;room=n;render();focusWard();break;
  case 'flex':case 'compare':compare();break;
  case 'try':plan=2;customPair=null;spread=true;flex=coverage.some(Boolean)?2:0;day=null;render();break;
  case 'spread':customPair=null;spread=!!n;render();break;
@@ -1840,18 +2318,35 @@ function act(a){
    if(present)document.documentElement.requestFullscreen?.().catch(()=>{});
    else if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
    break;
- case 'plus':zoom=Math.min(2.2,zoom*1.16);later();break;
- case 'minus':zoom=Math.max(.68,zoom/1.16);later();break;
- case 'home':cancelAnimationFrame(anim);resetView();later();break;
+ case 'plus':zoomBy(1.16);break;
+ case 'minus':zoomBy(1/1.16);break;
+ case 'home':planView=false;if(page===2){focusRoom=false;render()}syncProjection();toView(homePose());break;
+ case 'projection':planView=!planView;render();focusWard();break;
  case 'left':rotate();break;
  }
 }
 document.addEventListener('fullscreenchange',()=>{present=!!document.fullscreenElement;fullLabel()});
 document.addEventListener('click',e=>act(e.target.closest('[data-what]')?.dataset.what));
+// 拖动时保留滑杆节点与指针捕获。每帧最多计算一次，松手时提交最后一个值。
+let pendingRange=0,rangeTarget=null;
+document.addEventListener('input',e=>{
+ if(e.target.type!=='range')return;
+ stop();rangeTarget=e.target;
+ if(!pendingRange)pendingRange=requestAnimationFrame(()=>{
+   pendingRange=0;
+   if(rangeTarget?.isConnected)applyControl(rangeTarget);
+ });
+});
 document.addEventListener('change',e=>{
- const id=e.target.id,n=Number(e.target.value);
+ if(e.target===rangeTarget){
+   cancelAnimationFrame(pendingRange);pendingRange=0;rangeTarget=null;
+ }
+ applyControl(e.target);
+});
+function applyControl(input){
+ const id=input.id,n=Number(input.value);
  stop();
- if(id==='auditFilter'){auditRows(e.target.value);return}
+ if(id==='auditFilter'){auditRows(input.value);return}
  if(id==='time'){if(page===0){previewOps=false;tickOps=n;}else if(page===4)day=n;else setClock(n)}
  else if(id==='scheme'){plan=n;day=null}
  else if(id==='recordYear')year=n;
@@ -1860,8 +2355,8 @@ document.addEventListener('change',e=>{
  else if(id==='stay'||id==='duration')stay=n;
  else if(id==='bedCount')flex=n;
  else return;
- render();$(id).focus({preventScroll:true});
-});
+ render();
+}
 document.addEventListener('keydown',e=>{
  if(popup.open||['INPUT','SELECT'].includes(e.target.tagName))return;
  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();act('next')}

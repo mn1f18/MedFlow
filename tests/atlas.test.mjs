@@ -36,6 +36,66 @@ test('每批模拟事件逐床核对，时间倒退可还原，空床不可直�
  assert.equal(replay(1)[7].used,41);
  assert.equal(replay(0)[7].used,44);
 });
+test('病房记录和六个回放时点逐床一致，可直接定位 808 室十点的两次状态变动',()=>{
+ const {bedHistory,replay}=vm.runInNewContext(src+';({bedHistory,replay})');
+ assert.equal(bedHistory.length,6);
+ bedHistory.forEach((snapshot,i)=>assert.deepEqual(snapshot,replay(i)));
+ const snapshots=bedHistory.map(rows=>rows[7]);
+ assert.deepEqual([...snapshots[0].states.slice(29,31)],[2,0]);
+ assert.deepEqual([...snapshots[1].states.slice(29,31)],[1,2]);
+ assert.equal(snapshots[5].events.filter(e=>e.at===1&&Math.floor(e.idx/4)===7).length,2);
+});
+test('每日需求分布与 500 条路径逐条相符，协作床仅在日历开放日计入',()=>{
+ const {demandDistribution}=vm.runInNewContext(src+';({demandDistribution})');
+ const availability=Array.from({length:28},(_,i)=>i%3!==1);
+ const run=forecast(2,false,6,3,availability);
+ for(const [i,d] of run.curve.entries()){
+   const {cap,rows,over,total,shortage}=demandDistribution(run,i);
+   assert.equal(total,500);
+   assert.equal(cap,availability[i]?51:48);
+   const needs=samples.map(path=>path[i]+run.inc[i]);
+   assert.deepEqual(Array.from(rows,r=>r.beds),[...new Set(needs)].sort((a,b)=>a-b));
+   for(const row of rows)assert.equal(row.count,needs.filter(n=>n===row.beds).length);
+   assert.equal(over,needs.filter(n=>n>cap).length);
+   assert.equal(d.risk,over/5);
+   assert.equal(shortage,needs.reduce((n,x)=>n+Math.max(0,x-cap),0)/total);
+ }
+ assert.equal(demandDistribution(run,1).over,375);
+ assert.equal(demandDistribution(forecast(2,false,6,2),1).over,133);
+});
+test('连续调整镜头只保留最新目标，楼层与镜头在同一帧绘制，减少动态效果时直接到位',()=>{
+ const motion=html.slice(html.indexOf('function later(){'),html.indexOf('function resetView(){'));
+ let now=0,scheduled=null,draws=0;
+ const animator=vm.runInNewContext(motion+`
+   const motions=new Map(),inReport=()=>false,stageReady=true,reduceMotion={matches:false};
+   let frameId=0,viewGoal=null,yaw=0,pitch=0,zoom=1,panX=0,panZ=0;
+   ({motions,animate,toView,cameraPose,reduceMotion})`,{
+   performance:{now:()=>now},
+   draw:()=>draws++,
+   requestAnimationFrame:fn=>{assert.equal(scheduled,null);scheduled=fn;return 1}
+ });
+ function frame(t){now=t;const fn=scheduled;scheduled=null;fn(t)}
+ let lift=0;
+ animator.animate('floors',400,k=>lift=k);
+ animator.toView({...animator.cameraPose(),zoom:2},400);
+ frame(200);
+ assert.equal(draws,1);
+ assert.equal(lift,.5);
+ assert.equal(animator.cameraPose().zoom,1.5);
+ animator.toView({...animator.cameraPose(),zoom:1.2},200);
+ assert.equal(animator.motions.size,2);
+ assert.equal(animator.cameraPose().zoom,1.5);
+ frame(400);
+ assert.equal(animator.cameraPose().zoom,1.2);
+ assert.equal(lift,1);
+ assert.equal(animator.motions.size,0);
+ assert.equal(scheduled,null);
+ animator.reduceMotion.matches=true;
+ animator.toView({...animator.cameraPose(),zoom:1},400);
+ assert.equal(animator.cameraPose().zoom,1);
+ frame(410);
+ assert.equal(scheduled,null);
+});
 test('三种方案和年度测算默认参数一致',()=>{
  const old=readFileSync(new URL('../demo/index.html',import.meta.url),'utf8').match(/<script id="model">([\s\S]*?)<\/script>/)[1];
  const x=vm.runInNewContext(old+';solve(defaults())');
